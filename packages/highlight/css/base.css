@@ -1,0 +1,162 @@
+/* Generado por scripts/build-themes.ts. No editar a mano. */
+.sol {
+  margin: 0;
+  overflow-x: auto;
+  padding: var(--sol-padding, 1rem);
+  border-radius: var(--sol-radius, 0.5rem);
+  background: var(--sol-bg);
+  color: var(--sol-fg);
+  font-family: var(--sol-font, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+  font-size: var(--sol-font-size, 0.875rem);
+  line-height: var(--sol-line-height, 1.6);
+  tab-size: 2;
+}
+.sol code { font: inherit; }
+.sol-line { display: inline-block; min-width: 100%; }
+.sol-line-on { background: var(--sol-line-highlight, color-mix(in srgb, var(--sol-fg) 10%, transparent)); }
+.sol-line[data-line]::before {
+  content: attr(data-line);
+  display: inline-block;
+  width: 3ch;
+  margin-right: 2ch;
+  text-align: right;
+  color: var(--sol-line-number, var(--sol-comment));
+}
+.sol ::selection { background: var(--sol-selection, Highlight); }
+.sol-comment { color: var(--sol-comment, var(--sol-fg)); font-style: var(--sol-comment-style, normal); font-weight: var(--sol-comment-weight, normal); }
+.sol-keyword { color: var(--sol-keyword, var(--sol-fg)); font-style: var(--sol-keyword-style, normal); font-weight: var(--sol-keyword-weight, normal); }
+.sol-string { color: var(--sol-string, var(--sol-fg)); font-style: var(--sol-string-style, normal); font-weight: var(--sol-string-weight, normal); }
+.sol-number { color: var(--sol-number, var(--sol-fg)); font-style: var(--sol-number-style, normal); font-weight: var(--sol-number-weight, normal); }
+.sol-function { color: var(--sol-function, var(--sol-fg)); font-style: var(--sol-function-style, normal); font-weight: var(--sol-function-weight, normal); }
+.sol-type { color: var(--sol-type, var(--sol-fg)); font-style: var(--sol-type-style, normal); font-weight: var(--sol-type-weight, normal); }
+.sol-variable { color: var(--sol-variable, var(--sol-fg)); font-style: var(--sol-variable-style, normal); font-weight: var(--sol-variable-weight, normal); }
+.sol-parameter { color: var(--sol-parameter, var(--sol-variable, var(--sol-fg))); font-style: var(--sol-parameter-style, normal); font-weight: var(--sol-parameter-weight, normal); }
+.sol-property { color: var(--sol-property, var(--sol-variable, var(--sol-fg))); font-style: var(--sol-property-style, normal); font-weight: var(--sol-property-weight, normal); }
+.sol-language-variable { color: var(--sol-language-variable, var(--sol-variable, var(--sol-fg))); font-style: var(--sol-language-variable-style, normal); font-weight: var(--sol-language-variable-weight, normal); }
+.sol-constant-variable { color: var(--sol-constant-variable, var(--sol-variable, var(--sol-fg))); font-style: var(--sol-constant-variable-style, normal); font-weight: var(--sol-constant-variable-weight, normal); }
+.sol-object-key { color: var(--sol-object-key, var(--sol-property, var(--sol-variable, var(--sol-fg)))); font-style: var(--sol-object-key-style, normal); font-weight: var(--sol-object-key-weight, normal); }
+.sol-json-key { color: var(--sol-json-key, var(--sol-property, var(--sol-variable, var(--sol-fg)))); font-style: var(--sol-json-key-style, normal); font-weight: var(--sol-json-key-weight, normal); }
+.sol-attribute { color: var(--sol-attribute, var(--sol-property, var(--sol-variable, var(--sol-fg)))); font-style: var(--sol-attribute-style, normal); font-weight: var(--sol-attribute-weight, normal); }
+.sol-constant { color: var(--sol-constant, var(--sol-number, var(--sol-fg))); font-style: var(--sol-constant-style, normal); font-weight: var(--sol-constant-weight, normal); }
+.sol-escape { color: var(--sol-escape, var(--sol-constant, var(--sol-number, var(--sol-fg)))); font-style: var(--sol-escape-style, normal); font-weight: var(--sol-escape-weight, normal); }
+.sol-builtin { color: var(--sol-builtin, var(--sol-type, var(--sol-fg))); font-style: var(--sol-builtin-style, normal); font-weight: var(--sol-builtin-weight, normal); }
+.sol-namespace { color: var(--sol-namespace, var(--sol-type, var(--sol-fg))); font-style: var(--sol-namespace-style, normal); font-weight: var(--sol-namespace-weight, normal); }
+.sol-storage { color: var(--sol-storage, var(--sol-keyword, var(--sol-fg))); font-style: var(--sol-storage-style, normal); font-weight: var(--sol-storage-weight, normal); }
+.sol-operator { color: var(--sol-operator, var(--sol-keyword, var(--sol-fg))); font-style: var(--sol-operator-style, normal); font-weight: var(--sol-operator-weight, normal); }
+.sol-tag { color: var(--sol-tag, var(--sol-keyword, var(--sol-fg))); font-style: var(--sol-tag-style, normal); font-weight: var(--sol-tag-weight, normal); }
+.sol-heading { color: var(--sol-heading, var(--sol-keyword, var(--sol-fg))); font-style: var(--sol-heading-style, normal); font-weight: var(--sol-heading-weight, normal); }
+.sol-punctuation { color: var(--sol-punctuation, var(--sol-fg)); font-style: var(--sol-punctuation-style, normal); font-weight: var(--sol-punctuation-weight, normal); }
+.sol-string-punctuation { color: var(--sol-string-punctuation, var(--sol-string, var(--sol-fg))); font-style: var(--sol-string-punctuation-style, normal); font-weight: var(--sol-string-punctuation-weight, normal); }
+.sol-regex { color: var(--sol-regex, var(--sol-string, var(--sol-fg))); font-style: var(--sol-regex-style, normal); font-weight: var(--sol-regex-weight, normal); }
+.sol-link { color: var(--sol-link, var(--sol-string, var(--sol-fg))); font-style: var(--sol-link-style, normal); font-weight: var(--sol-link-weight, normal); }
+.sol-code { color: var(--sol-code, var(--sol-string, var(--sol-fg))); font-style: var(--sol-code-style, normal); font-weight: var(--sol-code-weight, normal); }
+.sol-inserted { color: var(--sol-inserted, var(--sol-string, var(--sol-fg))); font-style: var(--sol-inserted-style, normal); font-weight: var(--sol-inserted-weight, normal); }
+.sol-decorator { color: var(--sol-decorator, var(--sol-function, var(--sol-fg))); font-style: var(--sol-decorator-style, normal); font-weight: var(--sol-decorator-weight, normal); }
+.sol-deleted { color: var(--sol-deleted, var(--sol-keyword, var(--sol-fg))); font-style: var(--sol-deleted-style, normal); font-weight: var(--sol-deleted-weight, normal); }
+.sol-invalid { color: var(--sol-invalid, var(--sol-deleted, var(--sol-keyword, var(--sol-fg)))); font-style: var(--sol-invalid-style, normal); font-weight: var(--sol-invalid-weight, normal); }
+.sol-bold { color: var(--sol-bold, var(--sol-fg)); font-style: var(--sol-bold-style, normal); font-weight: var(--sol-bold-weight, bold); }
+.sol-italic { color: var(--sol-italic, var(--sol-fg)); font-style: var(--sol-italic-style, italic); font-weight: var(--sol-italic-weight, normal); }
+.sol-object { color: var(--sol-object, var(--sol-variable, var(--sol-fg))); font-style: var(--sol-object-style, normal); font-weight: var(--sol-object-weight, normal); }
+.sol-component { color: var(--sol-component, var(--sol-tag, var(--sol-keyword, var(--sol-fg)))); font-style: var(--sol-component-style, normal); font-weight: var(--sol-component-weight, normal); }
+.sol-bracket { color: var(--sol-bracket, var(--sol-punctuation, var(--sol-fg))); font-style: var(--sol-bracket-style, normal); font-weight: var(--sol-bracket-weight, normal); }
+.sol-accessor { color: var(--sol-accessor, var(--sol-punctuation, var(--sol-fg))); font-style: var(--sol-accessor-style, normal); font-weight: var(--sol-accessor-weight, normal); }
+.sol-tag-punctuation { color: var(--sol-tag-punctuation, var(--sol-punctuation, var(--sol-fg))); font-style: var(--sol-tag-punctuation-style, normal); font-weight: var(--sol-tag-punctuation-weight, normal); }
+.sol-entity { color: var(--sol-entity, var(--sol-constant, var(--sol-number, var(--sol-fg)))); font-style: var(--sol-entity-style, normal); font-weight: var(--sol-entity-weight, normal); }
+.sol-json-string { color: var(--sol-json-string, var(--sol-string, var(--sol-fg))); font-style: var(--sol-json-string-style, normal); font-weight: var(--sol-json-string-weight, normal); }
+.sol-json-key-punctuation { color: var(--sol-json-key-punctuation, var(--sol-json-key, var(--sol-property, var(--sol-variable, var(--sol-fg))))); font-style: var(--sol-json-key-punctuation-style, normal); font-weight: var(--sol-json-key-punctuation-weight, normal); }
+.sol-css-property { color: var(--sol-css-property, var(--sol-property, var(--sol-variable, var(--sol-fg)))); font-style: var(--sol-css-property-style, normal); font-weight: var(--sol-css-property-weight, normal); }
+.sol-css-value { color: var(--sol-css-value, var(--sol-constant, var(--sol-number, var(--sol-fg)))); font-style: var(--sol-css-value-style, normal); font-weight: var(--sol-css-value-weight, normal); }
+.sol-css-variable { color: var(--sol-css-variable, var(--sol-variable, var(--sol-fg))); font-style: var(--sol-css-variable-style, normal); font-weight: var(--sol-css-variable-weight, normal); }
+.sol-css-function { color: var(--sol-css-function, var(--sol-function, var(--sol-fg))); font-style: var(--sol-css-function-style, normal); font-weight: var(--sol-css-function-weight, normal); }
+.sol-css-unit { color: var(--sol-css-unit, var(--sol-number, var(--sol-fg))); font-style: var(--sol-css-unit-style, normal); font-weight: var(--sol-css-unit-weight, normal); }
+.sol-css-punctuation { color: var(--sol-css-punctuation, var(--sol-punctuation, var(--sol-fg))); font-style: var(--sol-css-punctuation-style, normal); font-weight: var(--sol-css-punctuation-weight, normal); }
+.sol-css-class { color: var(--sol-css-class, var(--sol-attribute, var(--sol-property, var(--sol-variable, var(--sol-fg))))); font-style: var(--sol-css-class-style, normal); font-weight: var(--sol-css-class-weight, normal); }
+.sol-css-id { color: var(--sol-css-id, var(--sol-css-class, var(--sol-attribute, var(--sol-property, var(--sol-variable, var(--sol-fg)))))); font-style: var(--sol-css-id-style, normal); font-weight: var(--sol-css-id-weight, normal); }
+.sol-css-tag { color: var(--sol-css-tag, var(--sol-tag, var(--sol-keyword, var(--sol-fg)))); font-style: var(--sol-css-tag-style, normal); font-weight: var(--sol-css-tag-weight, normal); }
+.sol-prose { color: var(--sol-prose, var(--sol-fg)); font-style: var(--sol-prose-style, normal); font-weight: var(--sol-prose-weight, normal); }
+.sol-link-text { color: var(--sol-link-text, var(--sol-link, var(--sol-string, var(--sol-fg)))); font-style: var(--sol-link-text-style, normal); font-weight: var(--sol-link-text-weight, normal); }
+.sol-import { color: var(--sol-import, var(--sol-keyword, var(--sol-fg))); font-style: var(--sol-import-style, normal); font-weight: var(--sol-import-weight, normal); }
+.sol-field { color: var(--sol-field, var(--sol-property, var(--sol-variable, var(--sol-fg)))); font-style: var(--sol-field-style, normal); font-weight: var(--sol-field-weight, normal); }
+.sol-jsx-attribute { color: var(--sol-jsx-attribute, var(--sol-attribute, var(--sol-property, var(--sol-variable, var(--sol-fg))))); font-style: var(--sol-jsx-attribute-style, normal); font-weight: var(--sol-jsx-attribute-weight, normal); }
+.sol-doc-tag { color: var(--sol-doc-tag, var(--sol-keyword, var(--sol-fg))); font-style: var(--sol-doc-tag-style, normal); font-weight: var(--sol-doc-tag-weight, normal); }
+.sol-css-color { color: var(--sol-css-color, var(--sol-css-value, var(--sol-constant, var(--sol-number, var(--sol-fg))))); font-style: var(--sol-css-color-style, normal); font-weight: var(--sol-css-color-weight, normal); }
+.sol-css-pseudo { color: var(--sol-css-pseudo, var(--sol-css-class, var(--sol-attribute, var(--sol-property, var(--sol-variable, var(--sol-fg)))))); font-style: var(--sol-css-pseudo-style, normal); font-weight: var(--sol-css-pseudo-weight, normal); }
+.sol-css-pseudo-element { color: var(--sol-css-pseudo-element, var(--sol-css-pseudo, var(--sol-css-class, var(--sol-attribute, var(--sol-property, var(--sol-variable, var(--sol-fg))))))); font-style: var(--sol-css-pseudo-element-style, normal); font-weight: var(--sol-css-pseudo-element-weight, normal); }
+.sol-css-argument { color: var(--sol-css-argument, var(--sol-css-variable, var(--sol-variable, var(--sol-fg)))); font-style: var(--sol-css-argument-style, normal); font-weight: var(--sol-css-argument-weight, normal); }
+.sol-css-selector-punctuation { color: var(--sol-css-selector-punctuation, var(--sol-css-class, var(--sol-attribute, var(--sol-property, var(--sol-variable, var(--sol-fg)))))); font-style: var(--sol-css-selector-punctuation-style, normal); font-weight: var(--sol-css-selector-punctuation-weight, normal); }
+.sol-heading-2 { color: var(--sol-heading-2, var(--sol-heading, var(--sol-keyword, var(--sol-fg)))); font-style: var(--sol-heading-2-style, normal); font-weight: var(--sol-heading-2-weight, normal); }
+.sol-heading-3 { color: var(--sol-heading-3, var(--sol-heading, var(--sol-keyword, var(--sol-fg)))); font-style: var(--sol-heading-3-style, normal); font-weight: var(--sol-heading-3-weight, normal); }
+.sol-quote { color: var(--sol-quote, var(--sol-prose, var(--sol-fg))); font-style: var(--sol-quote-style, normal); font-weight: var(--sol-quote-weight, normal); }
+.sol-list-marker { color: var(--sol-list-marker, var(--sol-punctuation, var(--sol-fg))); font-style: var(--sol-list-marker-style, normal); font-weight: var(--sol-list-marker-weight, normal); }
+.sol-markup-punctuation { color: var(--sol-markup-punctuation, var(--sol-punctuation, var(--sol-fg))); font-style: var(--sol-markup-punctuation-style, normal); font-weight: var(--sol-markup-punctuation-weight, normal); }
+.sol-html-text { color: var(--sol-html-text, var(--sol-fg)); font-style: var(--sol-html-text-style, normal); font-weight: var(--sol-html-text-weight, normal); }
+.sol-list-text { color: var(--sol-list-text, var(--sol-prose, var(--sol-fg))); font-style: var(--sol-list-text-style, normal); font-weight: var(--sol-list-text-weight, normal); }
+.sol-json-key-nested { color: var(--sol-json-key-nested, var(--sol-json-key, var(--sol-property, var(--sol-variable, var(--sol-fg))))); font-style: var(--sol-json-key-nested-style, normal); font-weight: var(--sol-json-key-nested-weight, normal); }
+.sol-type-operator { color: var(--sol-type-operator, var(--sol-operator, var(--sol-keyword, var(--sol-fg)))); font-style: var(--sol-type-operator-style, normal); font-weight: var(--sol-type-operator-weight, normal); }
+.sol-interpolation { color: var(--sol-interpolation, var(--sol-punctuation, var(--sol-fg))); font-style: var(--sol-interpolation-style, normal); font-weight: var(--sol-interpolation-weight, normal); }
+.sol-doc-type { color: var(--sol-doc-type, var(--sol-type, var(--sol-fg))); font-style: var(--sol-doc-type-style, normal); font-weight: var(--sol-doc-type-weight, normal); }
+.sol-attribute-value { color: var(--sol-attribute-value, var(--sol-string, var(--sol-fg))); font-style: var(--sol-attribute-value-style, normal); font-weight: var(--sol-attribute-value-weight, normal); }
+.sol-css-bracket { color: var(--sol-css-bracket, var(--sol-css-punctuation, var(--sol-punctuation, var(--sol-fg)))); font-style: var(--sol-css-bracket-style, normal); font-weight: var(--sol-css-bracket-weight, normal); }
+.sol-css-url { color: var(--sol-css-url, var(--sol-string, var(--sol-fg))); font-style: var(--sol-css-url-style, normal); font-weight: var(--sol-css-url-weight, normal); }
+.sol-builtin-function { color: var(--sol-builtin-function, var(--sol-function, var(--sol-fg))); font-style: var(--sol-builtin-function-style, normal); font-weight: var(--sol-builtin-function-weight, normal); }
+.sol-shell-builtin { color: var(--sol-shell-builtin, var(--sol-builtin-function, var(--sol-function, var(--sol-fg)))); font-style: var(--sol-shell-builtin-style, normal); font-weight: var(--sol-shell-builtin-weight, normal); }
+.sol-shell-alias { color: var(--sol-shell-alias, var(--sol-storage, var(--sol-keyword, var(--sol-fg)))); font-style: var(--sol-shell-alias-style, normal); font-weight: var(--sol-shell-alias-weight, normal); }
+.sol-shell-expansion-brace { color: var(--sol-shell-expansion-brace, var(--sol-string, var(--sol-fg))); font-style: var(--sol-shell-expansion-brace-style, normal); font-weight: var(--sol-shell-expansion-brace-weight, normal); }
+.sol-shell-unquoted-expansion-brace { color: var(--sol-shell-unquoted-expansion-brace, var(--sol-punctuation, var(--sol-fg))); font-style: var(--sol-shell-unquoted-expansion-brace-style, normal); font-weight: var(--sol-shell-unquoted-expansion-brace-weight, normal); }
+.sol-shell-quoted-index { color: var(--sol-shell-quoted-index, var(--sol-variable, var(--sol-fg))); font-style: var(--sol-shell-quoted-index-style, normal); font-weight: var(--sol-shell-quoted-index-weight, normal); }
+.sol-shell-redirect { color: var(--sol-shell-redirect, var(--sol-operator, var(--sol-keyword, var(--sol-fg)))); font-style: var(--sol-shell-redirect-style, normal); font-weight: var(--sol-shell-redirect-weight, normal); }
+.sol-shell-unset-variable { color: var(--sol-shell-unset-variable, var(--sol-variable, var(--sol-fg))); font-style: var(--sol-shell-unset-variable-style, normal); font-weight: var(--sol-shell-unset-variable-weight, normal); }
+.sol-library-class { color: var(--sol-library-class, var(--sol-type, var(--sol-fg))); font-style: var(--sol-library-class-style, normal); font-weight: var(--sol-library-class-weight, normal); }
+.sol-library-type { color: var(--sol-library-type, var(--sol-type, var(--sol-fg))); font-style: var(--sol-library-type-style, normal); font-weight: var(--sol-library-type-weight, normal); }
+.sol-class-name { color: var(--sol-class-name, var(--sol-type, var(--sol-fg))); font-style: var(--sol-class-name-style, normal); font-weight: var(--sol-class-name-weight, normal); }
+.sol-java-annotation { color: var(--sol-java-annotation, var(--sol-type, var(--sol-fg))); font-style: var(--sol-java-annotation-style, normal); font-weight: var(--sol-java-annotation-weight, normal); }
+.sol-java-constructor { color: var(--sol-java-constructor, var(--sol-function, var(--sol-fg))); font-style: var(--sol-java-constructor-style, normal); font-weight: var(--sol-java-constructor-weight, normal); }
+.sol-call { color: var(--sol-call, var(--sol-function, var(--sol-fg))); font-style: var(--sol-call-style, normal); font-weight: var(--sol-call-weight, normal); }
+.sol-import-path { color: var(--sol-import-path, var(--sol-fg)); font-style: var(--sol-import-path-style, normal); font-weight: var(--sol-import-path-weight, normal); }
+.sol-attribute-macro { color: var(--sol-attribute-macro, var(--sol-fg)); font-style: var(--sol-attribute-macro-style, normal); font-weight: var(--sol-attribute-macro-weight, normal); }
+.sol-rust-boolean { color: var(--sol-rust-boolean, var(--sol-constant, var(--sol-number, var(--sol-fg)))); font-style: var(--sol-rust-boolean-style, normal); font-weight: var(--sol-rust-boolean-weight, normal); }
+.sol-rust-constant { color: var(--sol-rust-constant, var(--sol-constant-variable, var(--sol-variable, var(--sol-fg)))); font-style: var(--sol-rust-constant-style, normal); font-weight: var(--sol-rust-constant-weight, normal); }
+.sol-rust-field { color: var(--sol-rust-field, var(--sol-fg)); font-style: var(--sol-rust-field-style, normal); font-weight: var(--sol-rust-field-weight, normal); }
+.sol-rust-lifetime { color: var(--sol-rust-lifetime, var(--sol-type, var(--sol-fg))); font-style: var(--sol-rust-lifetime-style, normal); font-weight: var(--sol-rust-lifetime-weight, normal); }
+.sol-rust-namespace { color: var(--sol-rust-namespace, var(--sol-namespace, var(--sol-type, var(--sol-fg)))); font-style: var(--sol-rust-namespace-style, normal); font-weight: var(--sol-rust-namespace-weight, normal); }
+.sol-function-parameter { color: var(--sol-function-parameter, var(--sol-parameter, var(--sol-variable, var(--sol-fg)))); font-style: var(--sol-function-parameter-style, normal); font-weight: var(--sol-function-parameter-weight, normal); }
+.sol-indexed-name { color: var(--sol-indexed-name, var(--sol-fg)); font-style: var(--sol-indexed-name-style, normal); font-weight: var(--sol-indexed-name-weight, normal); }
+.sol-doc-name { color: var(--sol-doc-name, var(--sol-tag, var(--sol-keyword, var(--sol-fg)))); font-style: var(--sol-doc-name-style, normal); font-weight: var(--sol-doc-name-weight, normal); }
+.sol-doc-string { color: var(--sol-doc-string, var(--sol-string, var(--sol-fg))); font-style: var(--sol-doc-string-style, normal); font-weight: var(--sol-doc-string-weight, normal); }
+.sol-doc-punctuation { color: var(--sol-doc-punctuation, var(--sol-comment, var(--sol-fg))); font-style: var(--sol-doc-punctuation-style, normal); font-weight: var(--sol-doc-punctuation-weight, normal); }
+.sol-symbol { color: var(--sol-symbol, var(--sol-language-variable, var(--sol-variable, var(--sol-fg)))); font-style: var(--sol-symbol-style, normal); font-weight: var(--sol-symbol-weight, normal); }
+.sol-builtin-type { color: var(--sol-builtin-type, var(--sol-builtin, var(--sol-type, var(--sol-fg)))); font-style: var(--sol-builtin-type-style, normal); font-weight: var(--sol-builtin-type-weight, normal); }
+.sol-native-function { color: var(--sol-native-function, var(--sol-builtin-function, var(--sol-function, var(--sol-fg)))); font-style: var(--sol-native-function-style, normal); font-weight: var(--sol-native-function-weight, normal); }
+.sol-exception { color: var(--sol-exception, var(--sol-library-type, var(--sol-type, var(--sol-fg)))); font-style: var(--sol-exception-style, normal); font-weight: var(--sol-exception-weight, normal); }
+.sol-decorator-name { color: var(--sol-decorator-name, var(--sol-function, var(--sol-fg))); font-style: var(--sol-decorator-name-style, normal); font-weight: var(--sol-decorator-name-weight, normal); }
+.sol-python-caps { color: var(--sol-python-caps, var(--sol-constant-variable, var(--sol-variable, var(--sol-fg)))); font-style: var(--sol-python-caps-style, normal); font-weight: var(--sol-python-caps-weight, normal); }
+.sol-system-operator { color: var(--sol-system-operator, var(--sol-operator, var(--sol-keyword, var(--sol-fg)))); font-style: var(--sol-system-operator-style, normal); font-weight: var(--sol-system-operator-weight, normal); }
+.sol-macro-name { color: var(--sol-macro-name, var(--sol-function, var(--sol-fg))); font-style: var(--sol-macro-name-style, normal); font-weight: var(--sol-macro-name-weight, normal); }
+.sol-scope-name { color: var(--sol-scope-name, var(--sol-type, var(--sol-fg))); font-style: var(--sol-scope-name-style, normal); font-weight: var(--sol-scope-name-weight, normal); }
+.sol-member { color: var(--sol-member, var(--sol-variable, var(--sol-fg))); font-style: var(--sol-member-style, normal); font-weight: var(--sol-member-weight, normal); }
+.sol-reserved-type { color: var(--sol-reserved-type, var(--sol-library-type, var(--sol-type, var(--sol-fg)))); font-style: var(--sol-reserved-type-style, normal); font-weight: var(--sol-reserved-type-weight, normal); }
+.sol-c-type { color: var(--sol-c-type, var(--sol-fg)); font-style: var(--sol-c-type-style, normal); font-weight: var(--sol-c-type-weight, normal); }
+.sol-c-parameter-type { color: var(--sol-c-parameter-type, var(--sol-c-type, var(--sol-fg))); font-style: var(--sol-c-parameter-type-style, normal); font-weight: var(--sol-c-parameter-type-weight, normal); }
+.sol-hex-color { color: var(--sol-hex-color, var(--sol-css-value, var(--sol-constant, var(--sol-number, var(--sol-fg))))); font-style: var(--sol-hex-color-style, normal); font-weight: var(--sol-hex-color-weight, normal); }
+.sol-macro-text { color: var(--sol-macro-text, var(--sol-fg)); font-style: var(--sol-macro-text-style, normal); font-weight: var(--sol-macro-text-weight, normal); }
+.sol-schema-field { color: var(--sol-schema-field, var(--sol-field, var(--sol-property, var(--sol-variable, var(--sol-fg))))); font-style: var(--sol-schema-field-style, normal); font-weight: var(--sol-schema-field-weight, normal); }
+.sol-table-field { color: var(--sol-table-field, var(--sol-property, var(--sol-variable, var(--sol-fg)))); font-style: var(--sol-table-field-style, normal); font-weight: var(--sol-table-field-weight, normal); }
+.sol-library-method { color: var(--sol-library-method, var(--sol-function, var(--sol-fg))); font-style: var(--sol-library-method-style, normal); font-weight: var(--sol-library-method-weight, normal); }
+.sol-enum-value { color: var(--sol-enum-value, var(--sol-constant, var(--sol-number, var(--sol-fg)))); font-style: var(--sol-enum-value-style, normal); font-weight: var(--sol-enum-value-weight, normal); }
+.sol-schema-string { color: var(--sol-schema-string, var(--sol-string, var(--sol-fg))); font-style: var(--sol-schema-string-style, normal); font-weight: var(--sol-schema-string-weight, normal); }
+.sol-native-type { color: var(--sol-native-type, var(--sol-storage, var(--sol-keyword, var(--sol-fg)))); font-style: var(--sol-native-type-style, normal); font-weight: var(--sol-native-type-weight, normal); }
+.sol-directive { color: var(--sol-directive, var(--sol-keyword, var(--sol-fg))); font-style: var(--sol-directive-style, normal); font-weight: var(--sol-directive-weight, normal); }
+.sol-doc-attribute { color: var(--sol-doc-attribute, var(--sol-attribute, var(--sol-property, var(--sol-variable, var(--sol-fg))))); font-style: var(--sol-doc-attribute-style, normal); font-weight: var(--sol-doc-attribute-weight, normal); }
+.sol-doc-class { color: var(--sol-doc-class, var(--sol-library-class, var(--sol-type, var(--sol-fg)))); font-style: var(--sol-doc-class-style, normal); font-weight: var(--sol-doc-class-weight, normal); }
+.sol-constant-name { color: var(--sol-constant-name, var(--sol-constant-variable, var(--sol-variable, var(--sol-fg)))); font-style: var(--sol-constant-name-style, normal); font-weight: var(--sol-constant-name-weight, normal); }
+.sol-package { color: var(--sol-package, var(--sol-namespace, var(--sol-type, var(--sol-fg)))); font-style: var(--sol-package-style, normal); font-weight: var(--sol-package-weight, normal); }
+.sol-declared-variable { color: var(--sol-declared-variable, var(--sol-variable, var(--sol-fg))); font-style: var(--sol-declared-variable-style, normal); font-weight: var(--sol-declared-variable-weight, normal); }
+.sol-csharp-parameter { color: var(--sol-csharp-parameter, var(--sol-parameter, var(--sol-variable, var(--sol-fg)))); font-style: var(--sol-csharp-parameter-style, normal); font-weight: var(--sol-csharp-parameter-weight, normal); }
+.sol-csharp-null { color: var(--sol-csharp-null, var(--sol-language-variable, var(--sol-variable, var(--sol-fg)))); font-style: var(--sol-csharp-null-style, normal); font-weight: var(--sol-csharp-null-weight, normal); }
+.sol-doc-comment { color: var(--sol-doc-comment, var(--sol-comment, var(--sol-fg))); font-style: var(--sol-doc-comment-style, normal); font-weight: var(--sol-doc-comment-weight, normal); }
+.sol-section { color: var(--sol-section, var(--sol-function, var(--sol-fg))); font-style: var(--sol-section-style, normal); font-weight: var(--sol-section-weight, normal); }
+.sol-config-section { color: var(--sol-config-section, var(--sol-section, var(--sol-function, var(--sol-fg)))); font-style: var(--sol-config-section-style, normal); font-weight: var(--sol-config-section-weight, normal); }
+.sol-config-value { color: var(--sol-config-value, var(--sol-string, var(--sol-fg))); font-style: var(--sol-config-value-style, normal); font-weight: var(--sol-config-value-weight, normal); }
+.sol-diff-header { color: var(--sol-diff-header, var(--sol-keyword, var(--sol-fg))); font-style: var(--sol-diff-header-style, normal); font-weight: var(--sol-diff-header-weight, normal); }
+.sol-diff-from { color: var(--sol-diff-from, var(--sol-deleted, var(--sol-keyword, var(--sol-fg)))); font-style: var(--sol-diff-from-style, normal); font-weight: var(--sol-diff-from-weight, normal); }
+.sol-diff-to { color: var(--sol-diff-to, var(--sol-inserted, var(--sol-string, var(--sol-fg)))); font-style: var(--sol-diff-to-style, normal); font-weight: var(--sol-diff-to-weight, normal); }
