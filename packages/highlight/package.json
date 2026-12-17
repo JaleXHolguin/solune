@@ -5,6 +5,15 @@
   "description": "Resaltador de sintaxis liviano y síncrono con los temas de Shiki en CSS",
   "type": "module",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JaleXHolguin/solune.git",
+    "directory": "packages/highlight"
+  },
+  "homepage": "https://solune-highlight.vercel.app",
+  "bugs": {
+    "url": "https://github.com/JaleXHolguin/solune/issues"
+  },
   "engines": {
     "node": ">=20"
   },
@@ -18,11 +27,61 @@
     "hast",
     "rehype"
   ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "files": [
+    "dist",
+    "CHANGELOG.md"
+  ],
+  "types": "./dist/core/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/core/index.d.ts",
+      "default": "./dist/core/index.js"
+    },
+    "./define": {
+      "types": "./dist/define/index.d.ts",
+      "default": "./dist/define/index.js"
+    },
+    "./langs/shared": null,
+    "./langs/jsx-states": null,
+    "./langs/*": {
+      "types": "./dist/langs/*.d.ts",
+      "default": "./dist/langs/*.js"
+    },
+    "./base.css": "./dist/css/base.css",
+    "./themes/*.css": "./dist/css/themes/*.css",
+    "./package.json": "./package.json"
+  },
   "scripts": {
-    "typecheck": "tsc --noEmit"
+    "test": "vitest run",
+    "test:fuzz": "node scripts/fuzz.ts",
+    "size": "node scripts/size.ts",
+    "typecheck": "tsc --noEmit",
+    "corpus": "node scripts/fetch-corpus.ts",
+    "themes:build": "node scripts/build-themes.ts",
+    "compare": "node compare/cli.ts",
+    "new-lang": "node scripts/new-lang.ts",
+    "build": "node scripts/build.ts",
+    "bench": "node bench/cli.ts",
+    "prepack": "node scripts/build.ts",
+    "playground": "pnpm --filter docs dev"
   },
   "devDependencies": {
+    "@shikijs/vscode-textmate": "10.1.0",
     "@types/node": "^26.6.12",
-    "typescript": "^7.0.2"
+    "@types/prismjs": "^1.26.6",
+    "highlight.js": "^11.12.0",
+    "playwright-core": "1.65.0",
+    "prismjs": "^1.30.0",
+    "rolldown": "^1.5.0",
+    "shiki": "^4.6.1",
+    "tm-themes": "^1.12.12",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

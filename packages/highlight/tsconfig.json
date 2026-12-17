@@ -3,9 +3,21 @@
   "compilerOptions": {
     "types": [
       "node"
-    ]
+    ],
+    "paths": {
+      "@solune/highlight": [
+        "./src/core/index.ts"
+      ],
+      "@solune/highlight/langs/*": [
+        "./src/langs/*.ts"
+      ]
+    }
   },
   "include": [
-    "src"
+    "src",
+    "scripts",
+    "compare",
+    "tests",
+    "bench"
   ]
 }

@@ -7,6 +7,10 @@
     "node": ">=20"
   },
   "scripts": {
-    "typecheck": "pnpm -r typecheck"
+    "test": "pnpm -r test",
+    "typecheck": "pnpm -r typecheck",
+    "build": "pnpm -r build",
+    "dev": "pnpm --filter docs dev",
+    "highlight": "pnpm --filter @solune/highlight"
   }
 }
