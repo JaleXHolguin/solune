@@ -1,0 +1,12 @@
+{
+  "name": "solune",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "typecheck": "pnpm -r typecheck"
+  }
+}

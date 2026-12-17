@@ -1,0 +1,5 @@
+node_modules/
+dist/
+packages/highlight/compare/corpus/
+packages/highlight/compare/.cache/
+packages/highlight/compare/report/

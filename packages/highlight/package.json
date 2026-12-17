@@ -1,0 +1,28 @@
+{
+  "name": "@solune/highlight",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Resaltador de sintaxis liviano y síncrono con los temas de Shiki en CSS",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "syntax-highlighting",
+    "highlighter",
+    "shiki",
+    "themes",
+    "css-variables",
+    "synchronous",
+    "hast",
+    "rehype"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.0.2"
+  }
+}
