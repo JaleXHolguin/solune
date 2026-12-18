@@ -2,7 +2,7 @@
 
 Este proyecto sigue [SemVer](https://semver.org/lang/es/). La API, los nombres de tokens (`--sol-*`, `.sol-*`) y los nombres de temas y lenguajes son públicos.
 
-## 0.1.0 (sin publicar)
+## 0.1.0 (2026-12-17)
 
 Primera versión.
 
