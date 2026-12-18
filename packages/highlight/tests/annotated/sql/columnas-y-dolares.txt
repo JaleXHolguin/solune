@@ -1,0 +1,18 @@
+select status, o.oid as owner from t where status = $1
+//     ^^^^^^ texto
+//                      ^^^^^ texto
+//                                                   ^ number
+create table t (key text, data jsonb)
+//              ^^^ texto
+//                  ^^^^ storage
+//                        ^^^^ texto
+//                             ^^^^^ storage
+returns text as $$
+//              ^^ texto
+comment on table t is 'x'
+// <- storage
+select array['abc', 1], [mi columna], true
+//            ^^^ string
+//                  ^ number
+//                     ^^^^^^^^^^^^ texto
+//                                    ^^^^ constant

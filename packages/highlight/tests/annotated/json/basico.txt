@@ -1,0 +1,12 @@
+// comentario
+// <- comment
+{
+  "a": [1, true, "x\n"],
+// ^ json-key
+//      ^ number
+//         ^^^^ constant
+//                 ^^ escape
+  "b": { "c": "d" }
+//        ^ json-key-nested
+//             ^ json-string
+}

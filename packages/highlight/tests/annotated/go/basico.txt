@@ -1,0 +1,33 @@
+package main
+// <- storage
+//      ^^^^ type
+import "fmt" // nota
+// <- keyword
+//      ^^^ string
+//           ^^^^^^^ comment
+type Foo struct {
+// <- storage
+//   ^^^ type
+//       ^^^^^^ storage
+	Nombre string `json:"n"`
+//^^^^^ variable
+//      ^^^^^^ keyword
+}
+func (f *Foo) Run(x int) (string, error) {
+// <- storage
+//    ^ parameter
+//            ^^^ function
+//                ^ parameter
+//                  ^^^ keyword
+//                                ^^^^^ keyword
+	if x != nil { return fmt.Sprintf("%d\n", x), nil }
+//^ keyword
+//       ^^^ language-variable
+//             ^^^^^^ keyword
+//                        ^^^^^^^ function
+//                                 ^^ number
+//                                   ^^ escape
+	m := map[string]int{"a": 0x1F}
+//    ^^^ storage
+//                        ^^^^ number
+}

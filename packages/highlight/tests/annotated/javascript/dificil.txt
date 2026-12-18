@@ -1,0 +1,29 @@
+const x = `a ${ { k: "}" }.k } b`;
+//         ^^ string
+//           ^^ interpolation
+//                ^ object-key
+//                   ^ string-punctuation
+//                    ^ string
+//                           ^ interpolation
+//                             ^ string
+const r = /[/`"]\/*/g;
+//        ^^^^^^^^^^^ regex
+let c = 1;
+// <- storage
+a / b / c;
+//^ operator
+//  ^ variable
+(a + b) / 2;
+//      ^ operator
+//        ^ number
+x.map((v) => !/^\/[/*]/.test(v));
+//     ^ parameter
+//            ^^^^^^^^^ regex
+//                      ^^^^ function
+/* uno
+// <- comment
+dos */ let d;
+//^ comment
+//     ^^^ storage
+"a\"b\n";
+//^^ escape

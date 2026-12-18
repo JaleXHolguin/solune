@@ -1,0 +1,16 @@
+Ver <a href="https://a.com/">el sitio</a> &mdash; en https://b.com/c. Fin
+//   ^ tag
+//     ^^^^ attribute
+//           ^^^^^^^^^^^^^^ attribute-value
+//                           ^^^^^^^^ prose
+//                                        ^^^^^^^ entity
+//                                                   ^^^^^^^^^^^^^^^ link
+//                                                                  ^^^^^ prose
+
+> 1. uno
+//^^ list-marker
+//   ^^^ quote
+
+- [f(a, [b])](#c)
+//  ^^^^^^^^ link-text
+//            ^^ link

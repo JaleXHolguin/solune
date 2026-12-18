@@ -1,0 +1,11 @@
+{ok && <img src="a.png">} fin
+//      ^^^ tag
+//                      ^ interpolation
+//                        ^^^ texto
+{ok && (<div><!-- x --><br>texto</div>)} fin
+//           ^^^^^^^^^^ comment
+//                      ^^ tag
+//                         ^^^^^ texto
+//                                ^^^ tag
+//                                     ^ interpolation
+//                                       ^^^ texto

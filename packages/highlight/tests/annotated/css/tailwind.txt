@@ -1,0 +1,66 @@
+@import "tailwindcss" prefix(tw);
+// <- keyword
+//       ^^^^^^^^^^^ string
+//                    ^^^^^^ css-function
+@tailwind base;
+// <- keyword
+//        ^^^^ css-value
+@source not "../a";
+// <- keyword
+//      ^^^ operator
+//           ^^^^ string
+@plugin "@tailwindcss/forms";
+// <- keyword
+//       ^^^^^^^^^^^^^^^^^^ string
+@theme inline {
+// <- keyword
+//     ^^^^^^ css-value
+  --color-*: initial;
+//^^^^^^^^^ css-variable
+//           ^^^^^^^ css-value
+  --ancho: --spacing(4);
+//^^^^^^^ css-variable
+//         ^^^^^^^^^ css-function
+//                   ^ number
+}
+@custom-variant dark (&:where(.dark, .dark *));
+// <- keyword
+//              ^^^^ css-pseudo
+//                      ^^^^^ css-pseudo
+//                             ^^^^ css-class
+@utility tab-* { tab-size: --value(--tab-size-*, integer); }
+// <- keyword
+//       ^^^^^ css-class
+//               ^^^^^^^^ css-property
+//                         ^^^^^^^ css-function
+//                                 ^^^^^^^^^^^^ css-argument
+.boton {
+//^^^^ css-class
+  @apply px-4 py-2.5 hover:bg-blue-500/50 !important;
+//^^^^^^ keyword
+//       ^^^^ css-class
+//            ^^^^^^ css-class
+//                   ^^^^^ css-pseudo
+//                         ^^^^^^^^^^^^^^ css-class
+//                                        ^^^^^^^^^^ storage
+  @apply data-[state=open]:p-[2px] bg-(--fondo)
+//       ^^^^^^^^^^^^^^^^^ css-pseudo
+//                         ^^ css-class
+//                                 ^^^ css-class
+//                                     ^^^^^^^ css-argument
+    dark:md:flex! /* nota */;
+//  ^^^^ css-pseudo
+//       ^^ css-pseudo
+//          ^^^^ css-class
+//              ^ operator
+//                ^^^^^^^^^^ comment
+  color: theme(colors.blue.500 / 50%);
+//^^^^^ css-property
+//       ^^^^^ css-function
+//             ^^^^^^^^^^^^^^^ css-argument
+//                               ^^ number
+  @variant dark { top: 0 }
+//^^^^^^^^ keyword
+//         ^^^^ css-pseudo
+//                ^^^ css-property
+}

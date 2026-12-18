@@ -1,0 +1,13 @@
+.a {
+  @apply flex p-[2px
+//^^^^^^ keyword
+//       ^^^^ css-class
+  color: red;
+//^^^^^ css-property
+//       ^^^ css-value
+  @apply hover:
+//^^^^^^ keyword
+//       ^^^^^ css-pseudo
+}
+.b { top: 0 }
+//   ^^^ css-property

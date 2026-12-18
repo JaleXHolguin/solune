@@ -1,0 +1,15 @@
+.card {
+  a:hover { top: 0 }
+//^ css-tag
+// ^ css-selector-punctuation
+//  ^^^^^ css-pseudo
+//          ^^^ css-property
+  animation: giro 2s linear;
+//           ^^^^ texto
+//                   ^^^^^^ css-value
+  color: red
+  margin: 0;
+//^^^^^^ css-property
+}
+@keyframes giro { from { top: 0 } }
+//         ^^^^ parameter

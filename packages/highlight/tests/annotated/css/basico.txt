@@ -1,0 +1,20 @@
+@media (max-width: 10px) {
+// <- keyword
+//      ^^^^^^^^^ css-property
+//                 ^^ number
+//                   ^^ css-unit
+  .a > li:hover { color: #fff !important; }
+//^ css-selector-punctuation
+// ^ css-class
+//   ^ operator
+//     ^^ css-tag
+//        ^^^^^ css-pseudo
+//                ^^^^^ css-property
+//                       ^^^^ css-color
+//                            ^^^^^^^^^^ storage
+}
+a { --x: 1; width: calc(var(--x) * 2); background: url(a.png) }
+//  ^^^ css-variable
+//                 ^^^^ css-function
+//                          ^^^ css-argument
+//                                                     ^^^^^ css-url

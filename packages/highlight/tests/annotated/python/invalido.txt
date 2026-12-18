@@ -1,0 +1,12 @@
+def f(a, b
+// <- storage
+//  ^ function
+//    ^ function-parameter
+def g():
+// <- storage
+//  ^ function
+x = "sin cerrar
+//   ^^^^^^^^^^ string
+return 1
+// <- keyword
+//     ^ number

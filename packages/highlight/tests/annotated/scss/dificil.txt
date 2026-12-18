@@ -1,0 +1,21 @@
+$mapa: (
+// <- css-argument
+  rojo: #f00,
+//^^^^ library-type
+//       ^^^ css-color
+);
+@each $k, $v in $mapa {
+// <- keyword
+//    ^^ css-variable
+//           ^^ keyword
+  .m-#{$k} { margin: $v }
+// ^^ css-class
+//   ^^ css-variable
+//           ^^^^^^ css-property
+}
+.a { color: "sin cerrar
+//   ^^^^^ css-property
+//           ^^^^^^^^^^ string
+  top: 1px;
+//^^^ css-property
+}

@@ -1,0 +1,12 @@
+<?php
+$a = <<<FIN
+// <- variable
+hola $b
+// <- string
+//   ^^ variable
+FIN;
+$c = 'sin cerrar
+// <- variable
+//    ^^^^^^^^^^ string
+return
+// <- string

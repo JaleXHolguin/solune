@@ -1,0 +1,38 @@
+if (e instanceof Error) f(a?.[0])
+//               ^^^^^ type
+//                         ^^ accessor
+switch (a) {
+  case 'B': {
+    const b = c.filter((d) => {
+//              ^^^^^^ function
+      return d
+    })
+    if (b.length === 0) {
+//  ^^ keyword
+//        ^^^^^^ property
+    }
+  }
+}
+  functions.push(from)
+//^^^^^^^^^ object
+//               ^^^^ variable
+x = { a: function (req, res) {} }
+//                 ^^^ parameter
+//                      ^^^ parameter
+class A { b = new Map(c); d = async () => 1 }
+//        ^ field
+//                ^^^ function
+//                    ^ variable
+//                            ^^^^^ storage
+const v = (
+  other.thing + 1
+//^^^^^ object
+//      ^^^^^ property
+)
+const s = styled.h1`a`
+//               ^^ function
+throw { foo: 1 }
+//      ^^^ object-key
+const { 'a-b': c2, ...d } = e
+//       ^^^ string
+//             ^^ constant-variable

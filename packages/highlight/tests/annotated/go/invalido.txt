@@ -1,0 +1,8 @@
+a := `cruda
+//    ^^^^^ string
+sigue`
+// <- string
+b := "sin cerrar
+//    ^^^^^^^^^^ string
+return
+// <- keyword

@@ -1,0 +1,6 @@
+<p class="a {b</p>
+// ^^^^^ attribute
+<script>function f() { return 1 }</script><b>
+//      ^^^^^^^^ storage
+//                     ^^^^^^ keyword
+//                            ^ number

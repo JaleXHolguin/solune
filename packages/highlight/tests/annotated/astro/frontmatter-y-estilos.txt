@@ -1,0 +1,28 @@
+---
+const banner = `
+--- parte del texto
+// <- string
+`;
+---
+<style
+  lang="scss"
+//^^^^ attribute
+//      ^^^^ string
+>
+$gap: 1rem;
+// <- css-argument
+.item { gap: $gap; }
+//           ^^^^ css-argument
+</style>
+<style data-demo=" lang=scss">
+.wide { & .item { width: 100%; } }
+//      ^ operator
+//                ^^^^^ css-property
+</style>
+<style.Widget {banner}><p>Hola</p></style.Widget>
+// <- tag-punctuation
+//            ^ interpolation
+//             ^^^^^^ variable
+//                        ^^^^ texto
+<script.Widget />
+// <- tag-punctuation

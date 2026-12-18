@@ -1,0 +1,51 @@
+#!/usr/bin/env lua
+//^^^^^^^^^^^^^^^^ comment
+-- nota
+// <- comment
+--[==[ a ]] b
+// <- comment
+c ]==] local x = 0xFF
+// <- comment
+//     ^^^^^ storage
+//           ^ variable
+//               ^^^^ number
+---@param a tabla
+// ^^^^^^ doc-tag
+//        ^ doc-attribute
+//          ^^^^^ library-class
+function M.cola:push(a, ...)
+// <- keyword
+//              ^^^^ function
+//                   ^ function-parameter
+  if not self.items then return nil end
+//^^ keyword
+//   ^^^ operator
+//       ^^^^ language-variable
+//            ^^^^^ table-field
+//                  ^^^^ keyword
+//                              ^^^ constant
+  self:lista { a = 1.5e3 }
+//     ^^^^^ library-method
+//             ^ variable
+//                 ^^^^^ number
+  table.insert(t, #a)
+//^^^^^^^^^^^^ builtin-function
+//                ^ type-operator
+  print("a\n" .. 'b\x41')
+//^^^^^ builtin-function
+//       ^ string
+//        ^^ escape
+//            ^^ type-operator
+//                ^ string
+//                 ^^^^ escape
+end
+// <- keyword
+local s = [=[ uno
+// <- storage
+//            ^^^ string
+]] dos ]=] goto fin
+// <- string
+//         ^^^^ keyword
+//              ^^^ string
+::fin::
+//^^^ string

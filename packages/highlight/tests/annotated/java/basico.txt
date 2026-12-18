@@ -1,0 +1,30 @@
+package a.b;
+// <- storage
+/** @param x nota */
+//  ^^^^^^ doc-tag
+@Override
+//^^^^^^^ java-annotation
+public class Foo<T> extends Bar {
+// <- storage
+//     ^^^^^ storage
+//           ^^^ type
+//                  ^^^^^^^ storage
+//                          ^^^ type
+  private final List<String> xs = new ArrayList<>();
+//^^^^^^^ storage
+//              ^^^^ class-name
+//                   ^^^^^^ builtin
+//                           ^^ variable
+//                                ^^^ keyword
+  int suma(int a, String b) throws E { return this.n + 1; }
+//^^^ keyword
+//    ^^^^ function
+//                       ^ parameter
+//                          ^^^^^^ storage
+//                                     ^^^^^^ keyword
+//                                            ^^^^ language-variable
+//                                                     ^ number
+  Object f = x -> null;
+//             ^^ storage
+//                ^^^^ language-variable
+}

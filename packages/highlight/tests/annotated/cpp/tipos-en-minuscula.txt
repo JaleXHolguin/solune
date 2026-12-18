@@ -1,0 +1,8 @@
+void write(buffer &out,
+           color_mode mode);
+//         ^^^^^^^^^^ type
+int f() { return a and b; }
+//        ^^^^^^ keyword
+//               ^ variable
+auto g() const -> int;
+//       ^^^^^ storage

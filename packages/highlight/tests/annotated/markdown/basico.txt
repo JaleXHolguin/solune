@@ -1,0 +1,20 @@
+---
+titulo: x
+---
+# Título `x`
+// <- heading
+//^^^^^^ heading
+//       ^^^ code
+Un **fuerte** y *suave* con `código` y [enlace](https://a.b).
+// ^^ markup-punctuation
+//   ^^^^^^ bold
+//               ^^^^^ italic
+//                          ^^^^^^^^ code
+//                                      ^^^^^^ link-text
+//                                              ^^^^^^^^^^^ link
+- punto
+// <- list-marker
+//^^^^^ list-text
+> cita
+// <- quote
+//^^^^ quote

@@ -1,0 +1,23 @@
+# nota
+// <- comment
+type A implements B {
+// <- storage
+//   ^ library-type
+//     ^^^^^^^^^^ storage
+  campo(x: Int = 1): [String!]! @deprecated
+//^^^^^ schema-field
+//      ^ parameter
+//         ^^^ library-type
+//               ^ number
+//                    ^^^^^^ library-type
+//                              ^^^^^^^^^^^ function
+}
+query Q($id: ID) { a(b: $id) { ...F } }
+// <- storage
+//    ^ function
+//                 ^ schema-field
+//                             ^^^ operator
+enum E { UNO DOS }
+// <- storage
+//   ^ library-type
+//       ^^^ enum-value

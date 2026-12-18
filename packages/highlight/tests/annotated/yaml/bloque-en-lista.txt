@@ -1,0 +1,8 @@
+args:
+  - |
+    uno: &
+//  ^^^^^^ string
+    "dos
+//  ^^^^ string
+fin: 1
+// <- tag

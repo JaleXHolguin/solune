@@ -1,0 +1,10 @@
+const a = <div className="b">Hola {c} / fin</div>;
+//         ^^^ tag
+//             ^^^^^^^^^ jsx-attribute
+//                           ^^^^ texto
+//                                 ^ variable
+//                                    ^^^^^ texto
+const d = e < f && g > h;
+//        ^ variable
+//          ^ operator
+//            ^ variable

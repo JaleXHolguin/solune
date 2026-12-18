@@ -1,0 +1,33 @@
+  #panel.panel:hover { color: #abc; width: calc(10px - 2px); }
+//^ css-selector-punctuation
+// ^^^^^ css-id
+//       ^^^^^ css-class
+//             ^^^^^ css-pseudo
+//                            ^^^^ css-color
+//                                                   ^ operator
+  #-panel, #--panel, #\31 23, .hover\:ready { opacity: 1 }
+// ^^^^^^ css-id
+//          ^^^^^^^ css-id
+//                    ^^^^^^ css-id
+//                             ^^^^^^^^^^^^ css-class
+  #über, .español, sección#🌿 { color: red }
+// ^^^^ css-id
+//        ^^^^^^^ css-class
+//                 ^^^^^^^ css-tag
+//                         ^ css-id
+
+@media (hover: hover) {
+  button:not(:disabled):hover,
+//^^^^^^ css-tag
+//       ^^^ css-pseudo
+//            ^^^^^^^^ css-pseudo
+  .pure input[type="text"]:focus,
+// ^^^^ css-class
+//      ^^^^^ css-tag
+//            ^^^^ attribute
+//                         ^^^^^ css-pseudo
+  input::placeholder { color: gray }
+//^^^^^ css-tag
+//     ^^^^^^^^^^^^^ css-pseudo
+//                     ^^^^^ css-property
+}

@@ -1,0 +1,33 @@
+# nota
+// <- comment
+require 'json'
+// <- storage
+//       ^^^^ string
+module A
+// <- keyword
+//     ^ type
+  class Foo < Bar
+//^^^^^ keyword
+//      ^^^ type
+//            ^^^ type
+    attr_reader :x
+//  ^^^^^^^^^^^ storage
+//               ^ symbol
+    def suma(a, b: 1)
+//  ^^^ keyword
+//      ^^^^ function
+//           ^ function-parameter
+//                 ^ number
+      @y = "hola #{a + 1}\n"
+//    ^^ variable
+//          ^^^^ string
+//               ^^ interpolation
+//                       ^^ escape
+      xs.each { |z| puts z } if nil
+//       ^^^^ function
+//               ^ variable
+//                  ^^^^ builtin-function
+//                           ^^ keyword
+//                              ^^^ language-variable
+    end
+//  ^^^ keyword

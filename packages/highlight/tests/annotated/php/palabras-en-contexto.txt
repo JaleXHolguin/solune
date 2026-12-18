@@ -1,0 +1,9 @@
+<?php
+declare(strict_types=1);
+//      ^^^^^^^^^^^^ texto
+$a = new static($b);
+//       ^^^^^^ storage
+$c = new class implements Foo {
+//             ^^^^^^^^^^ storage
+require_once __DIR__;
+// <- keyword

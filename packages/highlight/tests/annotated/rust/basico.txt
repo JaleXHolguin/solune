@@ -1,0 +1,25 @@
+// nota
+// <- comment
+#[derive(Debug)]
+//^^^^^^ attribute-macro
+//       ^^^^^ type
+pub fn foo<'a>(x: &'a str) -> Option<u32> {
+// <- storage
+//  ^^ storage
+//     ^^^ function
+//             ^ variable
+//                    ^^^ type
+//                            ^^^^^^ type
+//                                   ^^^ type
+    let mut y = 1_000u32;
+//  ^^^ storage
+//      ^^^ storage
+//          ^ variable
+    println!("{} \n", y);
+//  ^^^^^^^^ function
+//               ^^ escape
+    match self.b { Some(_) => true, _ => false }
+//  ^^^^^ keyword
+//        ^^^^ language-variable
+//                            ^^^^ rust-boolean
+}

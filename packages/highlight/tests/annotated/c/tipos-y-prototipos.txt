@@ -1,0 +1,27 @@
+  static struct Entry *find_entry(Key key, size_t count) {
+//              ^^^^^ c-type
+//                     ^^^^^^^^^^ function
+//                                ^^^ c-parameter-type
+//                                    ^^^ parameter
+//                                         ^^^^^^ storage
+//                                                ^^^^^ parameter
+  return NULL;
+//^^^^^^ keyword
+  }
+  int inspect(Location, Bucket *, handle_t handle);
+//            ^^^^^^^^ c-parameter-type
+//                      ^^^^^^ c-parameter-type
+//                                ^^^^^^^^ reserved-type
+//                                         ^^^^^^ parameter
+  typedef struct Entry Entry;
+//               ^^^^^ c-type
+//                     ^^^^^ c-type
+  const Entry* item = find_entry(key, count);
+//      ^^^^^ c-type
+//                    ^^^^^^^^^^ function
+//                               ^^^ texto
+  #define NEXT(p) ((struct Entry*) (p)->next)
+//                         ^^^^^ c-type
+//                                      ^^^^ variable
+  goto cleanup;
+//     ^^^^^^^ texto

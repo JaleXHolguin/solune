@@ -1,0 +1,12 @@
+#if !NET4X && (DEBUG)
+//  ^ operator
+//   ^^^^^ package
+//         ^^ operator
+  var x = where.Trim();
+//        ^^^^^ variable
+  var y = typeof (DateTime);
+//                ^^^^^^^^ type
+  var q = from a in b where a.Ok select a;
+//        ^^^^ type-operator
+//                    ^^^^^ storage
+//                               ^^^^^^ type-operator

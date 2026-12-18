@@ -1,0 +1,30 @@
+# nota
+// <- comment
+from a import b
+// <- keyword
+//     ^^^^^^ keyword
+@app.route("/x")
+//^^ decorator-name
+//          ^^ string
+class Foo(Base):
+// <- storage
+//    ^^^ type
+//        ^^^^ type
+    def __init__(self, x: int = 1, *args):
+//  ^^^ storage
+//      ^^^^^^^^ builtin-function
+//                     ^ function-parameter
+//                        ^^^ builtin-type
+//                              ^ number
+        self.x = None
+//      ^^^^ language-variable
+//               ^^^^ constant
+        return foo(x, clave=True)
+//      ^^^^^^ keyword
+//             ^^^ call
+//                    ^^^^^ parameter
+//                          ^^^^ constant
+raise ValueError(len(x))
+// <- keyword
+//    ^^^^^^^^^^ exception
+//               ^^^ native-function

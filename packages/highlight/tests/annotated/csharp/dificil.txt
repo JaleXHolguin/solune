@@ -1,0 +1,16 @@
+var a = $"x {b.C:N2} {{no}}";
+// <- storage
+//        ^ string
+//             ^ object
+//              ^^^ string
+var d = @"C:\a ""b"" \n";
+//        ^^^^ string
+//             ^^ escape
+var e = "sin cerrar
+//       ^^^^^^^^^^ string
+#region Cosas
+//^^^^^ storage
+int f = 1;
+// <- storage
+//  ^ declared-variable
+//      ^ number

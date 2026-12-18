@@ -1,0 +1,54 @@
+---
+title: Hola
+//^^^ tag
+---
+import { A } from "./a";
+//^^^^ import
+//       ^ variable
+export const meta = {
+//     ^^^^^ storage
+//           ^^^^ constant-variable
+  a: 1,
+//^ object-key
+
+  b: 2,
+//^ object-key
+};
+
+# Titulo {props.x}
+//^^^^^^ heading
+//        ^^^^^ object
+
+Texto **b** `c` {1 + 2} <b>hola</b> a < b &nbsp;
+//^^^ prose
+//      ^ bold
+//          ^^^ code
+//              ^ interpolation
+//               ^ number
+//                       ^ tag
+//                         ^^^^ prose
+//                                  ^^^^^ prose
+//                                        ^^^^^^ entity
+
+<A
+  prop={{ a: 1 }}
+//^^^^ jsx-attribute
+//        ^ object-key
+>
+// <- tag-punctuation
+  Texto **negrita** <B.C />
+//^^^^^ prose
+//        ^^^^^^^ bold
+//                   ^^^ component
+</A>
+
+- uno {/* nota */}
+//^^^ prose
+//     ^^^^^^^^^^ comment
+  import no es código
+//^^^^^^ prose
+
+```js
+const a = 1
+//^^^ storage
+```

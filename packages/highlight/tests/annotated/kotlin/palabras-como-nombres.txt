@@ -1,0 +1,10 @@
+caja.set(value)
+//   ^^^ function
+//       ^^^^^ texto
+val data = otra.value + 1
+//  ^^^^ texto
+//              ^^^^^ texto
+data class Punto(val x: Int)
+// <- storage
+Reloj::class
+//     ^^^^^ storage

@@ -1,0 +1,9 @@
+{
+// <- punctuation
+  // nota
+//^^^^^^^ comment
+  "a": 1, /* b */ "c": [true]
+//     ^ number
+//        ^^^^^^^ comment
+//                      ^^^^ constant
+}

@@ -1,0 +1,54 @@
+const o = { a: b ? c : d, e: f };
+//          ^ object-key
+//                 ^ variable
+//                     ^ variable
+//                        ^ object-key
+const m = new Map<string, Caja>();
+//            ^^^ function
+//                ^^^^^^ builtin
+//                        ^^^^ type
+if (a < b) c();
+//  ^ variable
+//    ^ operator
+//      ^ variable
+type U =
+  | { tipo: "x" }
+//    ^^^^ field
+//           ^ string
+  | typeof valor;
+//  ^^^^^^ storage
+//         ^^^^^ variable
+let z = 1;
+// <- storage
+//      ^ number
+const g = <T,>(x: T): x is T => x;
+//    ^ function
+//             ^ parameter
+//                      ^^ storage
+//                              ^ variable
+const w = { abrir: (x) => h(x), 'b-c': 1 };
+//          ^^^^^ function
+//                  ^ parameter
+//                        ^ function
+//                          ^ variable
+//                                   ^ accessor
+leer<{
+//^^ function
+  a: string
+//^ field
+}>(x);
+//^ bracket
+// ^ variable
+import {
+  a as b,
+  type C as D,
+//^^^^ import
+//       ^^ import
+  e,
+//^ variable
+} from "m";
+const h2 = <T,>({
+  dato,
+//^^^^ parameter
+}: P<T>) => dato;
+//          ^^^^ variable

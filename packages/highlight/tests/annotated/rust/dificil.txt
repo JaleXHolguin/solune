@@ -1,0 +1,12 @@
+/* a /* b */ sigue */ let z = 'x';
+// <- comment
+//                    ^^^ storage
+//                            ^^^ string
+let r = r#"a "b" c"#;
+// <- storage
+//         ^^^^^^^ string
+let l: &'static str = "a
+//       ^^^^^^ rust-lifetime
+//                     ^ string
+b";
+// <- string

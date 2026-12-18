@@ -1,0 +1,19 @@
+a = f"hola {x + 1:>10} {{no}}"
+//  ^ storage
+//    ^^^^ string
+//            ^ operator
+//              ^ number
+//                     ^^ constant
+b = r"\d+" + b'\x00'
+//    ^^^ regex
+//             ^^^^ escape
+c = """doc
+//     ^^^ string
+sigue # no"""
+// <- string
+d = lambda y: y * 2
+//  ^^^^^^ storage
+//         ^ parameter
+//                ^ number
+"%s %(a)s" % z
+//^ constant

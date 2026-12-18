@@ -1,0 +1,29 @@
+for ((i=0; i<4; i++)); do
+// <- keyword
+//  ^^ punctuation
+//    ^ variable
+//         ^ variable
+//           ^ number
+//               ^^ operator
+//                 ^^ punctuation
+  echo "${items[$offset + 2]:-fallback/path}"
+//        ^^^^^ variable
+//              ^^^^^^^ variable
+//                        ^ number
+//                          ^^ operator
+//                            ^^^^^^^^^^^^^ string
+done
+// <- keyword
+value=${missing:-$(printf %s hello)/a-b}
+//      ^^^^^^^ variable
+//                 ^^^^^^ shell-builtin
+//                                 ^^^^ string
+[[ $value =~ ^(foo|bar)[0-9]+$ ]] && echo yes
+//        ^^ operator
+//           ^^^^^^^^^^^^^^^^^ regex
+//                             ^^ punctuation
+//                                   ^^^^ shell-builtin
+printf %s ok | \
+//             ^ escape
+  grep ok
+//^^^^ function

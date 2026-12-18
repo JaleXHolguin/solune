@@ -1,0 +1,26 @@
+#include <stdio.h>
+//^^^^^^ directive
+//       ^^^^^^^^^ string
+#define MAX(a, b) ((a) > (b))
+//^^^^^ directive
+//      ^^^ macro-name
+static int suma(const char *s, size_t n) { // nota
+// <- storage
+//     ^^^ storage
+//         ^^^^ function
+//                                    ^ parameter
+//                             ^^^^^^ storage
+//                                         ^^^^^^^ comment
+  struct foo *p = NULL;
+//^^^^^^ storage
+//                ^^^^ language-variable
+  printf("%d\n", p->x + 0xFF);
+//^^^^^^ function
+//        ^^ number
+//          ^^ escape
+//               ^ object
+//                  ^ variable
+  return sizeof(p);
+//^^^^^^ keyword
+//       ^^^^^^ storage
+}

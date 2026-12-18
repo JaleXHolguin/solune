@@ -1,0 +1,31 @@
+const App = () => <Caja ancho={2} alto="3">
+//    ^^^ function
+//                ^ tag-punctuation
+//                 ^^^^ component
+//                      ^^^^^ jsx-attribute
+//                            ^ interpolation
+//                             ^ number
+//                                ^^^^ jsx-attribute
+//                                      ^ string
+  Hola, if "x" {nombre} <b>ya</b> &amp;
+//^^^^^^^^^^^^ texto
+//             ^ interpolation
+//              ^^^^^^ variable
+//                      ^ tag-punctuation
+//                       ^ tag
+//                         ^^ texto
+//                                ^^^^^ entity
+</Caja>;
+// <- tag-punctuation
+//^^^^ component
+//     ^ punctuation
+const y = a < b;
+//          ^ operator
+//            ^ variable
+const id = <T,>(x: T) => <></>;
+//          ^ type
+//                       ^^^^^ tag-punctuation
+{lista.map((i) => <Fila key={i.id} {...i} />)}
+//                 ^^^^ component
+//                             ^^ property
+//                                        ^^ tag-punctuation

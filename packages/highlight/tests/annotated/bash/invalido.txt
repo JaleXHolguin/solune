@@ -1,0 +1,6 @@
+echo ${A ) done
+// <- shell-builtin
+if [ -z x
+// <- keyword
+ls
+// <- function

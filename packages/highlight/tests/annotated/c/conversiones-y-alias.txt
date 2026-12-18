@@ -1,0 +1,37 @@
+  typedef struct {
+  Entry **items;
+//^^^^^ c-type
+  struct Nested { Ref *ref; } child;
+//       ^^^^^^ c-type
+//                ^^^ c-type
+  int (*select)(Entry *item);
+//      ^^^^^^ variable
+//              ^^^^^ c-parameter-type
+//                     ^^^^ parameter
+  } Bucket, *BucketPtr;
+//  ^^^^^^ c-type
+//           ^^^^^^^^^ c-type
+  Entry *make_entry(int value) {
+//^^^^^ c-type
+//       ^^^^^^^^^^ function
+  return (Entry*)value;
+//        ^^^^^ c-type
+  }
+  int verify(void) {
+  left *right;
+//^^^^ c-type
+//      ^^^^^ texto
+  if (ready) submit();
+//    ^^^^^ texto
+  return (Result)value;
+//        ^^^^^^ c-type
+  return (Entry){0};
+//        ^^^^^ c-type
+  return (callback)(arg);
+//        ^^^^^^^^ texto
+  }
+  enum Size {
+    OVERALL =
+      WIDTH *HEIGHT,
+//    ^^^^^ texto
+  };

@@ -1,0 +1,46 @@
+const total = sumar(precio, 2); // calcular
+// <- storage
+//    ^^^^^ constant-variable
+//            ^^^^^ function
+//                  ^^^^^^ variable
+//                          ^ number
+//                              ^^^^^^^^^^^ comment
+let año = this.valor ?? null;
+//  ^^^ variable
+//        ^^^^ language-variable
+//             ^^^^^ property
+//                      ^^^^ constant
+const suma = (a, b = 1) => a + b;
+//    ^^^^ function
+//            ^ parameter
+//               ^ parameter
+//                   ^ number
+//                         ^ variable
+if (a) return { clave: a ? b : c };
+// <- keyword
+//              ^^^^^ object-key
+//                         ^ variable
+//                           ^ operator
+import { uno as dos } from "modulo";
+// <- import
+//       ^^^ variable
+//           ^^ import
+//                    ^^^^ import
+//                          ^^^^^^ string
+class Perro extends Animal {
+// <- storage
+//    ^^^^^ type
+//          ^^^^^^^ storage
+//                  ^^^^^^ type
+  static #edad = 0xff;
+//^^^^^^ storage
+//       ^^^^^ field
+//               ^^^^ number
+  ladrar(veces) {}
+//^^^^^^ function
+//       ^^^^^ parameter
+}
+/** @param {string} nombre */
+//  ^^^^^^ doc-tag
+//         ^^^^^^^^ doc-type
+//                  ^^^^^^ variable

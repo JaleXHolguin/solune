@@ -1,0 +1,8 @@
+type A {
+// <- storage
+  a: String
+//^ schema-field
+""" sin cerrar
+// <- comment
+type B
+// <- comment

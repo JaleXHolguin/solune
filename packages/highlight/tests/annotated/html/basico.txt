@@ -1,0 +1,10 @@
+<!-- nota -->
+// <- comment
+<a href="x&amp;y" data-n=1>hola &lt;</a>
+// <- tag-punctuation
+// ^^^^ attribute
+//       ^ attribute-value
+//        ^^^^^ entity
+//                       ^ attribute-value
+//                         ^^^^ html-text
+//                              ^^^^ entity

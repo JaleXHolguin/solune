@@ -1,0 +1,30 @@
+  MAX_RETRIES = config.MAX_RETRIES
+//^^^^^^^^^^^ python-caps
+//                     ^^^^^^^^^^^ python-caps
+  msg = f"{'on' if debug else 'off'}"
+//          ^^ string
+//              ^^ keyword
+//                       ^^^^ keyword
+//                             ^^^ string
+//                                 ^ constant
+  joined = f"{",".join(words)}"
+//                ^^^^ call
+//                           ^ constant
+  msg = f"{value:>{width}.{precision}f}"
+//              ^^ storage
+//                 ^^^^^ texto
+//                         ^^^^^^^^^ texto
+//                       ^ storage
+//                                  ^ constant
+  result = left @right
+//              ^ operator
+//               ^^^^^ texto
+  @trace
+//^^^^^^ decorator-name
+  class Config(TypedDict, total=False):
+//                        ^^^^^ parameter
+//                              ^^^^^ constant
+  bad = f"{amount"
+//         ^^^^^^ texto
+  next_line = 42
+//            ^^ number

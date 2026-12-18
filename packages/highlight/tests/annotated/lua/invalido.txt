@@ -1,0 +1,18 @@
+local s = "sin cerrar
+// <- storage
+//         ^^^^^^^^^^ string
+local t = 'sin cerrar
+// <- storage
+//         ^^^^^^^^^^ string
+function f(a, b
+// <- keyword
+//       ^ function
+//            ^ function-parameter
+return f(1
+// <- keyword
+//     ^ library-method
+//       ^ number
+--[[ abierto
+// <- comment
+fin
+// <- comment

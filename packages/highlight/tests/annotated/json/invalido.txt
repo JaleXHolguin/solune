@@ -1,0 +1,7 @@
+{ "a": "sin cerrar
+//      ^^^^^^^^^^ json-string
+  "b": 2,,
+// ^ json-key
+//     ^ number
+}} 3
+// ^ number

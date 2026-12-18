@@ -1,0 +1,12 @@
+-- nota
+// <- comment
+SELECT a.id, count(*) FROM t WHERE x = 'it''s' AND n > 10;
+// <- storage
+//           ^^^^^ builtin-function
+//                    ^^^^ storage
+//                           ^^^^^ storage
+//                                                     ^^ number
+select 1 /* b */ as y
+// <- storage
+//     ^ number
+//       ^^^^^^^ comment

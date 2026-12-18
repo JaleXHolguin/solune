@@ -1,0 +1,15 @@
+let s = "sin cerrar
+//       ^^^^^^^^^^ string
+let t = 1;
+// <- storage
+//      ^ number
+} ) ]
+let u = 2;
+// <- storage
+import { a, b
+const v = 3;
+//    ^ constant-variable
+//        ^ number
+const f = (a, b => {
+let w = 4;
+// <- storage

@@ -1,0 +1,5 @@
+| `bien` | `a \| b` | `roto | b` |
+// ^^^^ code
+//          ^^^^^^ code
+//                     ^^^^ prose
+//                          ^ punctuation

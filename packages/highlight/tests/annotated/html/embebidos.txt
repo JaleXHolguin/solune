@@ -1,0 +1,11 @@
+<style>a { top: 0 }</style><p>
+//         ^^^ css-property
+//                   ^^^^^ tag
+//                          ^ tag
+<script>const t = `sin cerrar</script><b>
+//      ^^^^^ storage
+//                ^ string-punctuation
+//                             ^^^^^^ tag
+//                                     ^ tag
+<script type="application/json">{"a": 1}</script>
+//                                    ^ number

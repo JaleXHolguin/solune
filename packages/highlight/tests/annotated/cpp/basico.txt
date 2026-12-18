@@ -1,0 +1,31 @@
+template <typename T>
+// <- storage
+//        ^^^^^^^^ storage
+//                 ^ type
+class Foo : public Bar {
+// <- storage
+//    ^^^ type
+//          ^^^^^^ storage
+//                 ^^^ type
+ public:
+//^^^^^ storage
+  explicit Foo(int x) : x_(x) {}
+//^^^^^^^^ storage
+//         ^^^ function
+//             ^^^ storage
+//                 ^ parameter
+  std::string f() const { return nullptr; }
+//^^^ scope-name
+//            ^ function
+//                ^^^^^ storage
+//                        ^^^^^^ keyword
+//                               ^^^^^^^ language-variable
+};
+auto r = R"x(a "b" )" c)x"; // nota
+// <- storage
+//           ^^^^^^^^^^ string
+//                          ^^^^^^^ comment
+auto p = new Foo(static_cast<int>(1.5));
+//       ^^^ keyword
+//               ^^^^^^^^^^^ type-operator
+//                                ^^^ number

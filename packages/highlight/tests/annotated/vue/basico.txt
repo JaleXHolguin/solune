@@ -1,0 +1,31 @@
+<script setup lang="ts">
+//^^^^^ tag
+//            ^^^^ attribute
+const a: number = 1 // nota
+// <- storage
+//       ^^^^^^ builtin
+//                ^ number
+//                  ^^^^^^^ comment
+</script>
+//^^^^^^ tag
+<template>
+//^^^^^^^ tag
+  <div :class="a" @click="b()">{{ a }}</div>
+// ^^^ tag
+//                ^^^^^^ attribute
+//                        ^^^ string
+  <Foo :x="1" v-if="a && 2" />
+// ^^^ tag
+//      ^ attribute
+//         ^ number
+//            ^^^^ keyword
+//                    ^^ operator
+//                       ^ number
+</template>
+<style lang="scss">
+//^^^^ tag
+$b: 1px; .a { top: 0 }
+// <- css-argument
+//            ^^^ css-property
+</style>
+//^^^^^ tag

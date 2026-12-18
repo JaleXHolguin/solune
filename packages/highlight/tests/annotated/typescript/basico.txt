@@ -1,0 +1,43 @@
+const n: number = 1;
+// <- storage
+//    ^ constant-variable
+//     ^ type-operator
+//       ^^^^^^ builtin
+//              ^ operator
+//                ^ number
+interface Caja<T> extends Base {
+// <- storage
+//        ^^^^ type
+//             ^ type
+//                ^^^^^^^ storage
+  valor?: T;
+//^^^^^ field
+//     ^^ type-operator
+//        ^ type
+  abrir: (llave: Llave) => void;
+//^^^^^ function
+//        ^^^^^ parameter
+//               ^^^^^ type
+//                      ^^ storage
+//                         ^^^^ builtin
+}
+type Estado = "a" | Caja<string>;
+//   ^^^^^^ type
+//             ^ string
+//                  ^^^^ type
+//                       ^^^^^^ builtin
+function leer<T>(a: T, b?: string): Promise<T> {
+//       ^^^^ function
+//               ^ parameter
+//                  ^ type
+//                     ^ parameter
+//                                  ^^^^^^^ type
+  return a as T;
+//^^^^^^ keyword
+//       ^ variable
+//         ^^ import
+//            ^ type
+}
+enum Color { Rojo = 1 }
+//   ^^^^^ type
+//           ^^^^ constant-variable

@@ -1,0 +1,25 @@
+cat <<EOF2 | sort
+//  ^^ operator
+//         ^ operator
+hola $X #no
+// <- string
+//   ^^ variable
+//      ^^^ string
+EOF2
+// <- string-punctuation
+cat <<'FIN'
+$X
+// <- string
+FIN
+case "$1" in
+  a|b) return 1 ;;
+//^ regex
+// ^ operator
+//     ^^^^^^ keyword
+  *) ls ;;
+//   ^^ function
+esac
+// <- keyword
+n=$(ls "$(pwd)")
+//  ^^ function
+//        ^^^ shell-builtin

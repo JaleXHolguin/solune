@@ -1,0 +1,23 @@
+  typedef Status (*SplitCallback)
+//        ^^^^^^ c-type
+//                 ^^^^^^^^^^^^^ c-type
+      (Region *area, size_t size);
+//     ^^^^^^ c-parameter-type
+//             ^^^^ parameter
+//                   ^^^^^^ storage
+//                          ^^^^ parameter
+  Result
+  open_region(region_t *region, size_t count)
+//^^^^^^^^^^^ function
+//            ^^^^^^^^ reserved-type
+//                      ^^^^^^ parameter
+//                                     ^^^^^ parameter
+  {
+      u_char *data;
+//    ^^^^^^ reserved-type
+      run(x * y);
+//    ^^^ function
+//        ^ texto
+//            ^ texto
+      return data;
+  }

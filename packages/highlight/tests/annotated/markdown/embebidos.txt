@@ -1,0 +1,24 @@
+```ts
+// ^^ prose
+const a: string = "abierto
+// <- storage
+//       ^^^^^^ builtin
+/* comentario abierto
+```
+// <- punctuation
+Texto normal
+// <- prose
+````md
+```js
+let x;
+// <- storage
+```
+````
+Fin `sin cerrar y **también
+// <- prose
+Otra línea
+// <- prose
+```nolang
+let x;
+// <- texto
+```

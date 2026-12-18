@@ -1,0 +1,14 @@
+a = <<~FIN + b
+//     ^^^ string
+  texto #{c}
+//^^^^^ string
+//      ^^ interpolation
+FIN
+x = a / b / c
+//    ^ operator
+y = /a\/b/i
+// <- field
+z = %w[uno dos]
+//     ^^^^^^^ string
+w = "sin cerrar
+//   ^^^^^^^^^^ string

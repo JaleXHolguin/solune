@@ -1,0 +1,5 @@
+a: "sin cerrar
+// <- tag
+//  ^^^^^^^^^^ string
+b: [1, 2
+// <- string

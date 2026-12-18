@@ -1,0 +1,13 @@
+# nota
+// <- comment
+[servidor.web]
+//^^^^^^^ section
+puerto = 8080
+// <- variable
+//       ^^^^ number
+activo = true
+// <- variable
+//       ^^^^ constant
+nombre = "a\n"
+//        ^ string
+//         ^^ escape

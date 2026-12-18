@@ -1,0 +1,5 @@
+<script>const t = `sin cerrar</script>
+//      ^^^^^ storage
+//                             ^^^^^^ tag
+<template><Foo :x="{ a: 1</template>
+//         ^^^ tag

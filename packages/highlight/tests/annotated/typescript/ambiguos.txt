@@ -1,0 +1,32 @@
+type T = ReturnType<typeof f>
+  store.x = (a, b) => {
+//^^^^^ object
+//           ^ parameter
+  }
+type I = z.infer<typeof s>;
+//         ^^^^^ type
+type P = `${Prefix}.a`;
+//          ^^^^^^ type
+//                 ^^ string
+  using db = open();
+//^^^^^ storage
+//      ^^ constant-variable
+declare module 'a' {}
+//      ^^^^^^ storage
+type M = { [key: string]: number };
+//          ^^^ parameter
+//               ^^^^^^ builtin
+expect<Promise<Map<string, Set<X>>>>(a);
+//^^^^ function
+//     ^^^^^^^ type
+//             ^^^ type
+//                             ^ type
+const g = (opts: {
+//         ^^^^ parameter
+  a: string;
+}) => 1;
+  h.toBe<(...args: [a: string]) => void>();
+//  ^^^^ function
+class B extends C.D('x')<{}> {}
+//              ^ object
+//                ^ function

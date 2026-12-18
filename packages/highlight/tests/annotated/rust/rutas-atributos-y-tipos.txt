@@ -1,0 +1,53 @@
+  const MAX_RETRIES: usize = 3;
+//      ^^^^^^^^^^^ rust-constant
+  let value = output.stdout;
+//                   ^^^^^^ rust-field
+  let value = output.r#type;
+//                   ^^^^^^ rust-field
+  let value = output.stdout();
+//                   ^^^^^^ function
+  let c = std::process::Command::new();
+//        ^^^ rust-namespace
+//             ^^^^^^^ rust-namespace
+//                      ^^^^^^^ type
+  let handler = object_drop::<Error>;
+//              ^^^^^^^^^^^ rust-namespace
+  let value = r#type;
+//            ^^^^^^ variable
+  fn r#match<'Data>(x: &'Data str) {}
+//   ^^^^^^^ function
+//            ^^^^ rust-lifetime
+  let x: Vec<_> = Vec::new();
+//           ^ type
+  fn f<F: FnOnce(u32)>(f: F) {}
+//        ^^^^^^ type
+  let x = c"text";
+//        ^^ string-punctuation
+  let raw = cr#"text"#;
+//          ^^^^ string
+  #[allow(
+//  ^^^^^ attribute-macro
+      // nota
+//    ^^^^^^^ comment
+      unused_variables
+  )]
+  #[repr(align(64))]
+//             ^^ number
+  if !(ready) {}
+//^^ keyword
+//   ^ operator
+  emit ! (42);
+//^^^^ function
+//     ^ function
+  emit!
+//^^^^^ function
+  (42);
+  let ok = true;
+//         ^^^^ rust-boolean
+  #[doc = include_str!("guide.md")]
+//        ^^^^^^^^^^^^ function
+  fn label(value: &str) {
+//                 ^^^ type
+      assert_eq!(str![[r#"value"#]], value);
+//               ^^^^ function
+  }

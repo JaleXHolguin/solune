@@ -1,0 +1,26 @@
+  typedef Status (*Callback)(Context *ctx, int flags);
+//        ^^^^^^ c-type
+//                 ^^^^^^^^ c-type
+//                           ^^^^^^^ c-parameter-type
+//                                    ^^^ parameter
+  typedef int (Visitor)(Node node);
+//        ^^^ storage
+//             ^^^^^^^ c-type
+//                      ^^^^ c-parameter-type
+//                           ^^^^ parameter
+  static Buffer *make_buffer(int size)
+//       ^^^^^^ c-type
+//               ^^^^^^^^^^^ function
+//                               ^^^^ parameter
+  { return NULL; }
+  Result
+  read_value(Input input, int scale)
+//^^^^^^^^^^ function
+//           ^^^^^ c-parameter-type
+//                 ^^^^^ parameter
+//                            ^^^^^ parameter
+  { for (int i = 0; i < scale; ++i) {} return input; }
+//  ^^^ keyword
+  int f(void) { return call(arg); }
+//                     ^^^^ function
+//                          ^^^ texto

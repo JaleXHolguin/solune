@@ -1,0 +1,29 @@
+<script lang="ts">
+//^^^^^ tag
+  let { x }: Props = $props();
+//^^^ storage
+//           ^^^^^ type
+</script>
+//^^^^^^ tag
+{#if x > 1}
+//^^ keyword
+//       ^ number
+  <Foo on:click={() => f(1)} {...x} b="c {x}" />
+// ^^^ component
+//     ^^ keyword
+//        ^^^^^ type
+//                     ^ function
+//                       ^ number
+//                                  ^ attribute
+//                                     ^ string
+{:else}
+//^^^^ keyword
+  {@render hijos()} texto {x}
+//  ^^^^^^ storage
+//         ^^^^^ function
+//                  ^^^^^ texto
+{/if}
+//^^ keyword
+<style>.a { top: 0 }</style>
+//          ^^^ css-property
+//                    ^^^^^ tag

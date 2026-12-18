@@ -1,0 +1,37 @@
+$tone: #aabbcc;
+//     ^ css-value
+//      ^^^^^^ hex-color
+.panel {
+  &::before { content: "pill"; }
+// ^^ css-pseudo
+//   ^^^^^^ css-pseudo-element
+  --badge-#{$state}: var(--tone-#{$state});
+//^^^^^^^^ css-variable
+//                 ^ css-punctuation
+//                   ^^^ css-function
+//                       ^^^^^^^ css-argument
+  border-#{$side}-width: 2px;
+//^^^^^^^ css-property
+//               ^^^^^^ css-property
+//                       ^ number
+  text-align: right;
+//            ^^^^^ css-value
+}
+.is-#{$w}by#{$h} { color: red; }
+//       ^^ css-class
+@layer components { }
+// <- texto
+//     ^^^^^^^^^^ texto
+.c {
+  @include cv.register-vars(
+    (
+      "color": #{$color},
+//             ^^ css-variable
+//               ^^^^^^ css-variable
+    )
+  );
+  padding: calc(#{cv.getVar("gap")} * 2);
+//                ^^^ css-variable
+//                   ^^^^^^ css-function
+//                         ^ css-variable
+}

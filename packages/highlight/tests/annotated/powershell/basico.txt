@@ -1,0 +1,26 @@
+# nota
+// <- comment
+function Get-Foo {
+// <- storage
+//       ^^^^^^^ function
+  param([string]$Nombre = $true)
+//^^^^^ keyword
+//       ^^^^^^ storage
+//              ^^^^^^^ variable
+//                         ^^^^ language-variable
+  Write-Host "hola $Nombre $($x.y)`n" -ForegroundColor Red
+//^^^^^^^^^^ builtin-function
+//            ^^^^ string
+//                 ^^^^^^^ variable
+//                                ^^ escape
+  if ($a -eq 'b') { return 1 }
+//^^ keyword
+//       ^^^ operator
+//            ^ string
+//                  ^^^^^^ keyword
+//                         ^ number
+}
+<# bloque
+// <- comment
+fin #>
+// <- comment

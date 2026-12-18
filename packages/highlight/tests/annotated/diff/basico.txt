@@ -1,0 +1,12 @@
+diff --git a/x b/x
+// <- diff-header
+--- a/x
+//  ^^^ diff-from
++++ b/x
+//  ^^^ diff-to
+-viejo
+//^^^^ deleted
++nuevo
+//^^^^ inserted
+ igual
+//^^^^ texto

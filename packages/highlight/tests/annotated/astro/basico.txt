@@ -1,0 +1,40 @@
+---
+// <- comment
+import Base from "./b.astro";
+//^^^^ import
+//     ^^^^ variable
+const { title } = Astro.props;
+//      ^^^^^ constant-variable
+---
+// <- comment
+<!-- nota -->
+//^^^^^^^^^^^ comment
+<Base title={title} {...rest} client:load class="a">
+// ^^ component
+//    ^^^^^ attribute
+//          ^ interpolation
+//           ^^^^^ variable
+//                      ^^^^ variable
+//                            ^^^^^^^^^^^ attribute
+//                                        ^^^^^ attribute
+  <p class:list={["a", { b: true }]}>Hola {title}</p>
+//   ^^^^^^^^^^ attribute
+//                          ^^^^ constant
+//                                   ^^^^ texto
+//                                         ^^^^^ variable
+  {items.map((i) => { return <li key={i.id}>{i.name}</li> })}
+//       ^^^ function
+//                    ^^^^^^ keyword
+//                            ^^ tag
+//                               ^^^ jsx-attribute
+//                                             ^^^^ property
+</Base>
+<style lang="scss">$a: 1px;</style>
+//                 ^^ css-argument
+//                           ^^^^^ tag
+<script is:inline>const z = 1;</script>
+//      ^^^^^^^^^ attribute
+//                ^^^^^ storage
+//                              ^^^^^^ tag
+<p>a & b</p>
+// ^^^^^ texto

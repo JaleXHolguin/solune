@@ -1,0 +1,20 @@
+def self.crear(datos)
+//  ^^^^ language-variable
+//       ^^^^^ function
+//             ^^^^^ function-parameter
+x = :"a_#{b}_c"
+//    ^^ symbol
+//      ^^ interpolation
+//        ^ texto
+//          ^^ symbol
+r = %r{a{2}#{b}c}
+//  ^^^^^^^ regex
+//         ^^ interpolation
+//             ^^ regex
+assert_match /a #b/, c
+//           ^^^^^^ regex
+//                   ^ texto
+total = suma / 2
+//           ^ operator
+x = !%w(a b)
+//   ^^^^^^^ string

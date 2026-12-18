@@ -1,0 +1,23 @@
+  unset -v cache[3]
+//^^^^^ shell-builtin
+//      ^^ constant
+//         ^^^^^ shell-unset-variable
+//               ^ number
+  unset -f callback
+//      ^^ constant
+//         ^^^^^^^^ string
+  echo "${name}" -- > out
+//       ^ shell-expansion-brace
+//            ^ shell-expansion-brace
+//               ^^ constant
+//                  ^ shell-redirect
+  alias ll='ls -l'
+//^^^^^ shell-alias
+  echo "${items[index]}"
+//              ^^^^^ shell-quoted-index
+  rest="${path%%/*}"
+//            ^^ operator
+//              ^^ regex
+  rest=${path}
+//      ^ shell-unquoted-expansion-brace
+//           ^ shell-unquoted-expansion-brace

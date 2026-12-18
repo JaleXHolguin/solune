@@ -1,0 +1,7 @@
+let a: Array<string
+//     ^^^^^ type
+let b: { c
+interface X {
+type Y = 
+const z = 1;
+// <- storage

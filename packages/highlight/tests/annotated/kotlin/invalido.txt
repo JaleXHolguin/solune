@@ -1,0 +1,7 @@
+/* a /* b */ c */ val x = "sin cerrar
+// <- comment
+//                ^^^ storage
+//                         ^^^^^^^^^^ string
+fun f() {}
+// <- storage
+//  ^ function

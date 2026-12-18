@@ -1,0 +1,11 @@
+String s = "sin cerrar
+// <- class-name
+//          ^^^^^^^^^^ string
+String t = """
+// <- class-name
+  a "b" c
+//^^^^^^^ string
+  """;
+int x = 1;
+// <- keyword
+//      ^ number

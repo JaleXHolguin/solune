@@ -1,0 +1,17 @@
+API_PUBLIC(cJSON *) get_item(const cJSON *array, int index);
+// <- function
+//         ^^^^^ c-type
+//                  ^^^^^^^^ function
+//                                 ^^^^^ c-parameter-type
+//                                        ^^^^^ parameter
+//                                                   ^^^^^ parameter
+PyAPI_FUNC(void) remove_item(cJSON *item)
+//         ^^^^ storage
+//               ^^^^^^^^^^^ function
+//                           ^^^^^ c-parameter-type
+//                                  ^^^^ parameter
+{ return; }
+  CHECK(ready) run(task, flags);
+//             ^^^ function
+//                 ^^^^ texto
+//                       ^^^^^ texto

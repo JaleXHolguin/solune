@@ -1,0 +1,25 @@
+package a.b
+// <- storage
+//      ^^^ package
+data class Foo(val x: Int = 1) : Bar()
+// <- storage
+//   ^^^^^ storage
+//         ^^^ type
+//             ^^^ storage
+//                    ^^^ type
+//                          ^ number
+//                               ^^^ type
+fun <T> lista(a: T?): List<T> = if (a == null) emptyList() else listOf(a)
+// <- storage
+//      ^^^^^ function
+//                    ^^^^ type
+//                              ^^ keyword
+//                                       ^^^^ language-variable
+//                                                              ^^^^^^ function
+val s = "hola $x ${y + 1}\n"
+// <- storage
+//       ^^^^ string
+//            ^^ variable
+//               ^^ interpolation
+//                     ^ number
+//                       ^^ escape

@@ -1,0 +1,5 @@
+const A = () => <p className="x">{n} texto</p>;
+//               ^ tag
+//                 ^^^^^^^^^ jsx-attribute
+//                                ^ variable
+//                                   ^^^^^ texto

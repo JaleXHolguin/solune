@@ -1,0 +1,9 @@
+void f(void) {
+  Node *next;
+//^^^^ c-type
+//      ^^^^ texto
+  a * b;
+//^ texto
+  return *next;
+//^^^^^^ keyword
+}

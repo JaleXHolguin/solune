@@ -1,0 +1,18 @@
+# nota
+// <- comment
+version: "3.9"
+// <- tag
+//        ^^^ string
+lista:
+// <- tag
+  - 10
+//  ^^ number
+  - clave: true
+//  ^^^^^ tag
+//         ^^^^ constant
+texto: |
+  No: es una clave
+//^^^^^^^^^^^^^^^^ string
+fin: hola
+// <- tag
+//   ^^^^ string

@@ -1,0 +1,9 @@
+$a = @"
+// <- variable
+hola $b
+// <- string
+//   ^^ variable
+"@
+$c = "sin cerrar
+// <- variable
+//    ^^^^^^^^^^ string

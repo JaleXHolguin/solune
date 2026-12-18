@@ -1,0 +1,10 @@
+#define A \
+//      ^ macro-name
+  if (x) \
+//^^ keyword
+int y = "sin cerrar
+// <- storage
+//       ^^^^^^^^^^ string
+int z = 1;
+// <- storage
+//      ^ number

@@ -1,0 +1,22 @@
+const (
+  stateOff state = 0
+//^^^^^^^^ variable
+//         ^^^^^ type
+)
+var (
+  once sync.Once
+//^^^^ variable
+//     ^^^^ type
+//          ^^^^ type
+)
+var left, right strings.Builder
+//              ^^^^^^^ type
+//                      ^^^^^^^ type
+  x := (*int)(value)
+//       ^^^ keyword
+  switch v.(type) { }
+  case *Name:
+//      ^^^^ type
+  return value
+//^^^^^^ keyword
+//       ^^^^^ variable

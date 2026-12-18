@@ -1,0 +1,28 @@
+auto speed = 0x1.8p-2L;
+//           ^^ css-unit
+//             ^^^^^^ number
+//                   ^ css-unit
+auto flags = left bitand right xor mask;
+//                ^^^^^^ type-operator
+//                             ^^^ type-operator
+auto pair = std::array<std::vector<int>, 2>{};
+//               ^^^^^ type
+//                          ^^^^^^ type
+//                                 ^^^ storage
+//                                       ^ number
+auto typed = convert<Box<Item>>(source);
+//           ^^^^^^^ function
+//                   ^^^ type
+//                       ^^^^ type
+//                              ^^^^^^ variable
+auto result = reinterpret_cast<Item*>(source) + offset;
+//                             ^^^^ type
+//                                    ^^^^^^ variable
+//                                              ^^^^^^ variable
+auto c = 'xy';
+//       ^^^^ string
+delete[] array;
+// <- keyword
+template <typename T /* comentario */>
+//                   ^^^^^^^^^^^^^^^^ comment
+struct Vector;
