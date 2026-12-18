@@ -1,0 +1,61 @@
+import { defineLanguage } from "../define/index.ts";
+import { comment } from "./shared.ts";
+
+export default defineLanguage({
+  name: "sql",
+  aliases: ["postgres", "postgresql", "mysql", "sqlite", "plpgsql"],
+  ignoreCase: true,
+  words: {
+    keywords: ["select", "from", "where", "and", "or", "not", "as", "in", "is", "null", "like", "ilike", "between", "exists",
+      "order", "by", "group", "having", "limit", "offset", "distinct", "asc", "desc", "union", "all", "intersect", "except",
+      "join", "inner", "left", "right", "full", "outer", "cross", "on", "using", "natural", "insert", "into", "values",
+      "update", "set", "delete", "create", "or", "replace", "alter", "drop", "table", "view", "index", "function", "procedure",
+      "trigger", "type", "schema", "database", "domain", "sequence", "rule", "role", "user", "language", "returns", "return", "begin",
+      "end", "declare", "if", "then", "else", "case", "when", "loop", "while", "for", "foreach", "add", "rename", "to", "owner", "unique",
+      "primary", "foreign", "key", "references", "default", "constraint", "check", "cascade", "restrict", "with",
+      "recursive", "temporary", "commit", "rollback", "transaction", "truncate", "grant", "revoke", "execute",
+      "exec", "conflict", "nothing", "over", "partition", "rows", "isolation",
+      "each", "row", "before", "after", "instead", "of", "identity", "go", "top", "percent", "merge", "matched", "use",
+      "name", "next", "array", "zone", "fetch", "without", "reset", "output", "get", "sql", "out", "call", "status", "value",
+      "version", "local", "second", "range", "open", "close", "cursor", "option", "start", "state", "column", "data", "time",
+      "int", "integer", "bigint", "smallint", "tinyint", "serial", "bigserial", "decimal", "numeric", "real", "double",
+      "precision", "float", "money", "boolean", "bit", "char", "varchar", "character", "varying", "nvarchar", "text",
+      "bytea", "date", "time", "timestamp", "timestamptz", "datetime", "json", "jsonb", "xml", "inet", "oid",
+      "uuid", "blob", "clob", "nchar", "enum", "unsigned", "modulus", "remainder", "concurrently", "refresh", "only", 
+      "nulls", "collate", "temp", "generated", "always", "stored", "restart", "increment", "deferrable", "initially", "deferred", "immediate", "preceding", "following",
+      "unbounded", "no", "minvalue", "maxvalue", "security", "definer", "invoker", "copy", "vacuum", "pragma", "duplicate", "autoincrement", "auto_increment", "immutable", "stable", "volatile", "returning", "materialized", "setof", "inherits", "any", "strict", "extension", "hash", "do", "exception", "perform", "raise", "lateral", "filter", "window",
+      "explain", "analyze"],
+    constants: ["true", "false"],
+    functions: ["count", "sum", "avg", "min", "max", "coalesce", "cast", "convert", "upper", "lower", "substring", "trim",
+      "concat", "length", "len", "now", "getdate", "abs", "round", "floor", "ceiling", "power", "sqrt", "row_number", "rank",
+      "dense_rank", "ntile", "lag", "lead", "nullif", "isnull", "replace", "left", "right", "current_timestamp",
+      "current_date", "current_user", "generate_series", "string_agg", "array_agg", "stuff", "ltrim", "rtrim", "reverse", "year", "month", "day"],
+  },
+  states: {
+    root: [
+      [/--.*/, "comment"],
+      [/\/\*/, "comment", "@comment"],
+      [/'/, "string-punctuation", "@sstring"],
+      [/comment(?=\s+on\b)/, "storage"],
+      [/"[^"]*"?|`[^`]*`?/, "string"],
+      // create function nombre
+      [/^(\s*)(create(?:\s+or\s+replace)?|drop|alter)(\s+)(aggregate|conversion|database|domain|function|group|(?:unique\s+)?index|language|operator|rule|schema|sequence|table|tablespace|trigger|type|user|view)(\s+)(?!if\b)([\w$]+)/,
+        ["", "storage", "", "storage", "", "function"]],
+      // tabla.columna
+      [/[a-z_][\w$]*(?=\.)|(?<=\.)[a-z_][\w$]*/, "constant"],
+      // Columnas que se llaman como una palabra clave: key text   status = 1   as schema
+      [/(?:key|data|value|status|version|state|role|user|schema|language|domain|rule|output)(?=\s*=(?!>)|\s+(?:text|blob|(?:small|big)?int|integer|(?:var|n)?char|varchar|jsonb?|boolean|bool|uuid|timestamp)\b)(?<!\b(?:language|returns)\s{1,20}\w+)/, ""],
+      [/(?:data|value|status|version|state|owner|role)(?=\s*(?:[,);<>]|=(?!>)|$)|\s+(?:asc|desc|is|in|and|or|not|like|between|from)\b)/, ""],
+      [/(as)(\s+)(key|data|value|status|version|state|role|schema|domain|rule|name|type|column|output|owner)\b/, ["storage", "", ""]],
+      [/[a-z_][\w$]*(?=\s*\()/, { cases: { "@functions": "builtin-function", "@keywords": "storage", "@default": "" } }],
+      [/[a-z_][\w$]*/, { cases: { "@keywords": "storage", "@constants": "constant", "@default": "" } }],
+      [/\d+(?:\.\d+)?/, "number"],
+      [/::/, ""],
+      [/[$@:][a-z_$][\w$]*|\[[a-z_][\w $.-]*\]/, ""],
+      [/\*|\|\|/, "type-operator"],
+      [/[<>=!|]+|[-+/%]/, "operator"],
+    ],
+    comment,
+    sstring: [[/''|\\./, "escape"], [/'/, "string-punctuation", "@pop"], [/[^'\\]+/, "string"]],
+  },
+});

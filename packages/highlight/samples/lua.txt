@@ -1,0 +1,70 @@
+#!/usr/bin/env lua
+-- Cola con prioridad y utilidades
+--[[ Comentario
+de varias líneas ]]
+--[==[ otro ]] sigue ]==]
+
+local M = {}
+local insert, remove = table.insert, table.remove
+local PI <const> = 3.14159e0
+local mascara = 0xFF_0
+
+---Crea una cola.
+---@param opts table opciones
+---@return Queue
+function M.new(opts)
+  opts = opts or { limit = 10, ["clave rara"] = true }
+  local self = setmetatable({}, { __index = M })
+  self.items, self.size = {}, 0
+  self.limit = opts.limit or math.huge
+  return self
+end
+
+function M:push(value, priority)
+  if self.size >= self.limit then
+    error(string.format("cola llena: %d de %5.2f\n", self.size, self.limit), 2)
+  elseif not value or value == nil then
+    return nil, "sin valor"
+  end
+  insert(self.items, { value = value, priority = priority or 0 })
+  self.size = self.size + 1
+end
+
+local function each(list, fn, ...)
+  for i = 1, #list do
+    local ok, err = pcall(fn, list[i], ...)
+    if not ok then
+      print("error: " .. tostring(err) .. ' en \'x\' \x41 \u{48}')
+      goto continue
+    end
+    ::continue::
+  end
+end
+
+for k, v in pairs(M) do
+  if type(v) == "function" and k ~= "new" then print(k) end
+end
+
+local texto = [[
+Texto "largo" con [corchetes]
+y %d sin formato
+]]
+local otro = [=[ a ]] b ]=]
+
+local x = 10
+while x > 0 do
+  x = x - 1
+  if x % 2 == 0 and x // 3 ~= 1 then break end
+end
+
+repeat
+  local line = io.read("*l")
+  x = x + (line and #line or 1)
+until line == nil or x ~= 0
+
+local q = M.new { limit = 3 }
+q:push("a", 1)
+q:push [[b]]
+require "lib.mod"
+print(q.items[1].value, _VERSION, _G.x, 1 << 2 & 3 | ~4)
+return M
