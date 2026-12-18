@@ -1,0 +1,13 @@
+---
+// Un bloque de código resaltado al compilar: cada token es un <span> y Astro escapa el texto.
+import { hl } from "../hl.ts";
+
+interface Props { code: string; lang: string; numbers?: boolean; highlight?: number[] }
+const { code, lang, numbers = false, highlight } = Astro.props;
+const lines = hl.tokens(code, { lang });
+---
+<pre class="sol" tabindex="0"><code>{lines.map((line, i) => {
+  const spans = line.map(({ text, token }) => (token ? <span class={`sol-${token}`}>{text}</span> : text));
+  const on = highlight?.includes(i + 1);
+  return <>{i > 0 && "\n"}{numbers || on ? <span class={on ? "sol-line sol-line-on" : "sol-line"} data-line={numbers ? i + 1 : undefined}>{spans}</span> : spans}</>;
+})}</code></pre>

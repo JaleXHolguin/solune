@@ -1,0 +1,11 @@
+---
+import Page from "../../../layouts/Page.astro";
+import { Maker } from "../../../maker.tsx";
+---
+<Page title="Build your theme · Solune Highlight" description="Pick a light and a dark theme, change their colors and copy the CSS with .light and .dark classes or data-theme." page="themes">
+  <div class="intro">
+    <h1>Build your light and dark theme</h1>
+    <p class="lead">Start from two of the 64 themes, change any colors you like and copy a single CSS file for both modes.</p>
+  </div>
+  <Maker client:load lang="en" />
+</Page>

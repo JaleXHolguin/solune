@@ -1,0 +1,68 @@
+---
+import "../site.css";
+import Mark from "../components/Mark.astro";
+import { href, LANGS, type Lang, langOf, type PageId, ui } from "../i18n.ts";
+import { DEFAULT_PAGE_CSS } from "../theme.ts";
+
+interface Props {
+  title: string;
+  description: string;
+  /** La página actual: marca el enlace del menú y da la ruta de la misma página en el otro idioma. */
+  page: PageId;
+  mainClass?: string;
+  footer?: boolean;
+}
+const { title, description, page, mainClass, footer = true } = Astro.props;
+const lang = langOf(Astro.currentLocale);
+const t = ui[lang];
+const LINKS = (["guide", "themes", "benchmarks", "playground"] as const).map((id) => [id, t[id]] as const);
+const langs = Object.keys(LANGS) as Lang[];
+// hreflang pide direcciones completas: solo se escriben cuando astro.config.ts tiene `site`
+const alternates = Astro.site ? langs.map((l) => [l, new URL(href(l, page), Astro.site).href]) : [];
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {alternates.map(([l, url]) => <link rel="alternate" hreflang={l} href={url} />)}
+    {alternates.length > 0 && <link rel="alternate" hreflang="x-default" href={alternates[0][1]} />}
+    <!-- El tema por defecto ya viene en el HTML; el script lo cambia por el elegido antes de pintar -->
+    <style is:inline id="theme" set:html={DEFAULT_PAGE_CSS}></style>
+    <script is:inline>
+      try {
+        const css = localStorage.getItem("solune:css");
+        if (css) {
+          document.getElementById("theme").textContent = css;
+          const bg = /--sol-bg:(#[\da-f]{3,8})/i.exec(css);
+          if (bg) document.querySelector('meta[name="theme-color"]').content = bg[1];
+        }
+      } catch {}
+    </script>
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip" href="#contenido">{t.skip}</a>
+    <header class="top">
+      <a class="brand" href={href(lang, "home")} aria-label="Solune Highlight"><Mark /><span class="brand-name">Solune<span class="wide"> Highlight</span></span></a>
+      <nav aria-label={t.nav}>
+        {LINKS.map(([id, name]) => <a href={href(lang, id)} aria-current={page === id ? "page" : undefined}>{name}</a>)}
+        <span class="lang-switch" role="group" aria-label={t.language}>
+          {langs.map((l) => <a href={href(l, page)} hreflang={l} lang={l} aria-current={l === lang ? "true" : undefined} title={LANGS[l]}>{l.toUpperCase()}</a>)}
+        </span>
+      </nav>
+    </header>
+    <main id="contenido" class={mainClass}><slot /></main>
+    {footer && (
+      <footer class="foot">
+        <a class="brand" href={href(lang, "home")}><Mark />Solune Highlight</a>
+        <p>{t.footerLicense}</p>
+        <p>{t.footerName}</p>
+      </footer>
+    )}
+  </body>
+</html>

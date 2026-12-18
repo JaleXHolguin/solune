@@ -1,0 +1,65 @@
+---
+import annotated from "../../../../../../packages/highlight/tests/annotated/typescript/basico.txt?raw";
+import Code from "../../../components/Code.astro";
+import Page from "../../../layouts/Page.astro";
+import "../../../../playground/style.css";
+
+// El ejemplo con el que abre el playground ya viene resaltado en el HTML; main.ts lo sustituye al cargar
+const sample = annotated.replaceAll("\r\n", "\n").split("\n").filter((l) => !/^\/\/(?: <-|( *)(\^+)) ([\w-]+)$/.test(l)).join("\n");
+---
+<Page title="Playground · Solune Highlight" description="Try Solune highlighting live, switch themes and compare with Shiki." page="playground" mainClass="studio" footer={false}>
+  <div class="studio-heading">
+    <h1>Playground</h1>
+    <p>Edit the code, switch the theme and compare the highlighting with Shiki.</p>
+  </div>
+  <div class="toolbar" role="group" aria-label="Highlighting options">
+    <label class="setting">Language <select id="lang"></select></label>
+    <label class="setting">Theme <select id="theme-name"></select></label>
+    <div class="toggles">
+      <label><input type="checkbox" id="line-numbers" checked /> Line numbers</label>
+      <label><input type="checkbox" id="shiki" /> Compare with Shiki</label>
+    </div>
+  </div>
+  <p id="error" class="alert" role="alert" hidden></p>
+  <div class="workspace">
+    <section class="work-card" aria-labelledby="editor-title">
+      <div class="work-head">
+        <h2 id="editor-title">Editor</h2>
+        <div class="editor-tabs" role="tablist" aria-label="Editor content">
+          <button type="button" id="code-tab" role="tab" aria-selected="true" aria-controls="code-panel">Code</button>
+          <button type="button" id="rules-tab" role="tab" aria-selected="false" aria-controls="rules-panel" tabindex="-1" hidden>Rules</button>
+        </div>
+      </div>
+      <div id="code-panel" role="tabpanel" aria-labelledby="code-tab">
+        <div class="card-bar"><label for="code" class="file-label">Source code</label><button type="button" id="reset-code" class="copy">Restore sample</button></div>
+        <textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off">{sample}</textarea>
+      </div>
+      <div id="rules-panel" role="tabpanel" aria-labelledby="rules-tab" hidden>
+        <div class="card-bar"><label for="rules" id="file" class="file-label">Language rules</label><div class="small-actions">
+          <button type="button" id="copy" class="copy">Copy</button>
+          <button type="button" id="reset" class="copy">Discard changes</button>
+        </div></div>
+        <textarea id="rules" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off"></textarea>
+      </div>
+    </section>
+    <section class="work-card" aria-labelledby="result-title">
+      <div class="work-head">
+        <h2 id="result-title">Preview</h2>
+        <button class="copy" type="button" id="copy-html" disabled>Copy HTML</button>
+      </div>
+      <div class="card-bar"><span>Solune</span><span id="time">Loading…</span></div>
+      <div id="solune" class="view" tabindex="0" aria-label="Code highlighted by Solune"><Code code={sample} lang="typescript" numbers /></div>
+    </section>
+    <section id="shiki-panel" class="work-card comparison" aria-labelledby="comparison-title" hidden>
+      <div class="work-head"><h2 id="comparison-title">Shiki</h2><output id="score" aria-live="polite"></output></div>
+      <div class="card-bar"><span>Visual comparison</span><span id="shiki-note"></span></div>
+      <div id="shiki-view" class="view" tabindex="0" aria-label="Code highlighted by Shiki"></div>
+    </section>
+  </div>
+  <p id="info" class="rule-hint" hidden>Hover a token to see its rule. Click the token to find it in the editor.</p>
+  <output id="play-status" class="sr-only" aria-live="polite"></output>
+</Page>
+
+<script>
+  import "../../../../playground/main.ts";
+</script>

@@ -1,0 +1,20 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "types": [
+      "node",
+      "astro/client"
+    ]
+  },
+  "include": [
+    "app",
+    "playground",
+    "tests",
+    "astro.config.ts",
+    ".astro/types.d.ts"
+  ],
+  "exclude": [
+    "dist"
+  ]
+}

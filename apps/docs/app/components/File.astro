@@ -1,0 +1,14 @@
+---
+// Un archivo: nombre, botón de copiar (la única isla) y el código ya resaltado.
+import { Copy } from "../copy.tsx";
+import { langOf } from "../i18n.ts";
+import Code from "./Code.astro";
+
+interface Props { name: string; code: string; lang: string; numbers?: boolean }
+const { name, code, lang, numbers = true } = Astro.props;
+const locale = langOf(Astro.currentLocale);
+---
+<figure class="file">
+  <figcaption><span>{name}</span><Copy client:visible text={code} lang={locale} /></figcaption>
+  <Code code={code} lang={lang} numbers={numbers} />
+</figure>

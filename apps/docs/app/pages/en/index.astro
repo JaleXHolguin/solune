@@ -1,0 +1,66 @@
+---
+import { Colors } from "../../colors.tsx";
+import Code from "../../components/Code.astro";
+import File from "../../components/File.astro";
+import Frameworks from "../../components/Frameworks.astro";
+import { bench, firstCall, langs } from "../../data.ts";
+import { home } from "../../home.ts";
+import { href } from "../../i18n.ts";
+import Page from "../../layouts/Page.astro";
+import { Race } from "../../race.tsx";
+import { Reel } from "../../reel.tsx";
+import { SAMPLES } from "../../samples.ts";
+import { Tabs } from "../../tabs.tsx";
+import { themes } from "../../themes.ts";
+
+const lang = "en";
+const { line, outputs, picked } = home(lang);
+const heroSamples = SAMPLES[lang].slice(0, 4);
+---
+<Page title="Solune Highlight: highlight code without await" description="A 2.8 KB synchronous syntax highlighter, with 35 languages and the 64 Shiki themes as CSS variables." page="home">
+  <section class="hero">
+    <div class="hero-text rise">
+      <h1>Highlight code without <s>await</s></h1>
+      <p class="lead">One synchronous function, a 2.8 KB engine and {langs.length} languages, with the Shiki themes as CSS variables.</p>
+      <p class="actions"><a class="button" href={href(lang, "guide")}>Read the guide</a><a class="link" href={href(lang, "playground")}>Try the playground</a></p>
+    </div>
+    <div class="hero-code rise">
+      <Tabs client:idle items={heroSamples.map((s) => ({ id: s.id, label: s.id }))} title="Examples">
+        {heroSamples.map((s, i) => <Code slot={`p${i}`} code={s.code} lang={s.lang} numbers />)}
+      </Tabs>
+    </div>
+    <Reel client:load lang={lang} themes={themes.map(({ name, colors }) => ({ name, colors }))} />
+  </section>
+
+  <section class="block two">
+    <div>
+      <h2>The first call, in slow motion</h2>
+      <p>Creating the highlighter and painting 200 lines of tsx, with all four libraries on the same machine.</p>
+      <p>In browsers, Prism wins that first call by a few milliseconds, but it doesn't use the Shiki themes. On the next calls, Solune is the fastest of the four.</p>
+      <a class="link" href={href(lang, "benchmarks")}>See every measurement</a>
+    </div>
+    <Race client:visible lang={lang} results={firstCall} runs={bench.runs} />
+  </section>
+
+  <section class="block">
+    <div class="head"><h2>Choose what you get back</h2><p>All three outputs start from the same tokens. This is what comes out of <code>{line}</code></p></div>
+    <Tabs client:visible items={outputs.map(({ id, label, note }) => ({ id, label, note, code: true }))} title="Output" className="side">
+      {outputs.map((o, i) => <File slot={`p${i}`} name="Returns" code={o.code} lang={o.lang} numbers={false} />)}
+    </Tabs>
+  </section>
+
+  <section class="block">
+    <div class="head"><h2>Change a color with one line of CSS</h2><p>A theme is a list of variables. Try it here, or <a href={href(lang, "themes")}>build a light and dark pair</a> and copy its CSS.</p></div>
+    <Colors client:visible lang={lang}><Code code={picked} lang="typescript" /></Colors>
+  </section>
+
+  <section class="block" id="frameworks">
+    <div class="head"><h2>A component for your framework</h2><p>No example inserts raw HTML: every token is text your framework escapes.</p></div>
+    <Frameworks />
+  </section>
+
+  <section class="block">
+    <div class="head"><h2>35 languages, 1.6 KB on average</h2><p>You import only the ones you use. Pick one to open it in the playground.</p></div>
+    <ul class="langs">{langs.map((l) => <li><a href={href(lang, "playground", `#${l}`)}>{l}</a></li>)}</ul>
+  </section>
+</Page>

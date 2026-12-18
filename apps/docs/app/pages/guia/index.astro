@@ -1,0 +1,127 @@
+---
+import { Content as Manual } from "../../../../../packages/highlight/docs/crear-un-lenguaje.md";
+import File from "../../components/File.astro";
+import Frameworks from "../../components/Frameworks.astro";
+import { langs } from "../../data.ts";
+import { href } from "../../i18n.ts";
+import Page from "../../layouts/Page.astro";
+
+const SECTIONS = [
+  ["instalar", "Instalación"], ["primer-bloque", "Primer bloque"], ["frameworks", "Frameworks"], ["api", "API"],
+  ["temas", "Temas"], ["lenguajes", "Lenguajes"], ["lenguaje-propio", "Crear un lenguaje"],
+] as const;
+
+const use = `import { createHighlighter } from '@solune/highlight';
+import tsx from '@solune/highlight/langs/tsx';
+import bash from '@solune/highlight/langs/bash';
+import '@solune/highlight/base.css';
+import '@solune/highlight/themes/github-dark.css';
+
+const hl = createHighlighter({ langs: [tsx, bash] });
+
+const html = hl.html('const x = 1', { lang: 'tsx' });`;
+---
+<Page title="Guía · Solune Highlight" description="Guía de Solune Highlight: instalación, API, frameworks, temas y lenguajes propios." page="guide">
+  <div class="intro"><h1>De código a color en una llamada</h1><p class="lead">Instalación, API, temas y cómo escribir tu propio lenguaje.</p></div>
+  <div class="docs">
+    <nav class="toc" aria-label="En esta guía">{SECTIONS.map(([id, title], i) => <a href={`#${id}`} aria-current={i === 0 ? "location" : undefined}>{title}</a>)}</nav>
+    <div class="prose">
+      <section id="instalar">
+        <h2>Instalación</h2>
+        <p>Solune es un paquete ESM sin dependencias. Necesita Node 20 o posterior. En el navegador, Safari 16.4 o posterior, porque sus regex usan lookbehind.</p>
+        <File name="terminal" lang="bash" numbers={false} code={"npm install @solune/highlight"} />
+      </section>
+      <section id="primer-bloque">
+        <h2>Primer bloque</h2>
+        <p>Importa la hoja base, un tema y los lenguajes que uses. Crea el resaltador una sola vez: la primera llamada prepara las reglas y las siguientes son mucho más rápidas.</p>
+        <File name="highlight.ts" lang="typescript" code={use} />
+        <p>Si el lenguaje no está cargado, el código sale sin colores y, en desarrollo, la consola avisa.</p>
+      </section>
+      <section id="frameworks">
+        <h2>Frameworks</h2>
+        <p>Los ejemplos usan <code>hl.tokens()</code>, que devuelve texto sin escapar. El framework crea cada elemento y escapa su contenido, así que no hace falta <code>dangerouslySetInnerHTML</code>, <code>v-html</code> ni <code>{"{@html}"}</code>.</p>
+        <Frameworks />
+      </section>
+      <section id="api">
+        <h2>API</h2>
+        <div class="table"><table>
+          <thead><tr><th scope="col">Método</th><th scope="col">Devuelve</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code>hl.html(code, opciones)</code></th><td>Un string con <code>{'<pre class="sol">'}</code> y el código escapado</td></tr>
+            <tr><th scope="row"><code>hl.tokens(code, opciones)</code></th><td><code>{"{ text, token }[][]"}</code>, una lista por línea</td></tr>
+            <tr><th scope="row"><code>hl.hast(code, opciones)</code></th><td>Un árbol HAST, para rehype y MDX</td></tr>
+            <tr><th scope="row"><code>hl.addLang(lenguaje)</code></th><td>Nada: agrega un lenguaje al resaltador</td></tr>
+          </tbody>
+        </table></div>
+        <h3>Opciones</h3>
+        <div class="table"><table>
+          <thead><tr><th scope="col">Opción</th><th scope="col">Para qué sirve</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code>lang</code></th><td>Nombre o alias del lenguaje. Es la única obligatoria</td></tr>
+            <tr><th scope="row"><code>lineNumbers</code></th><td>Muestra los números de línea. Solo en <code>html</code> y <code>hast</code></td></tr>
+            <tr><th scope="row"><code>highlightLines</code></th><td>Líneas a destacar, desde 1: <code>[2, 5]</code>. Solo en <code>html</code> y <code>hast</code></td></tr>
+            <tr><th scope="row"><code>maxLineLength</code></th><td>Las líneas más largas salen sin colores. Por defecto, 20 000</td></tr>
+            <tr><th scope="row"><code>debugRules</code></th><td>Agrega a cada parte la regla que la pintó</td></tr>
+          </tbody>
+        </table></div>
+        <h3>Números y líneas con tokens</h3>
+        <p>Si pintas los tokens tú, envuelve cada línea. Las clases ya están en <code>base.css</code>.</p>
+        <File name="CodeBlock.tsx" lang="tsx" code={`<span className={destacada ? 'sol-line sol-line-on' : 'sol-line'} data-line={i + 1}>
+  {partes}
+</span>`} />
+      </section>
+      <section id="temas">
+        <h2>Temas</h2>
+        <p>Carga siempre <code>base.css</code> y un tema. Hay 64, con los mismos nombres que en Shiki.</p>
+        <File name="estilos.css" lang="css" numbers={false} code={`@import '@solune/highlight/base.css';\n@import '@solune/highlight/themes/one-dark-pro.css';`} />
+        <h3>Claro y oscuro</h3>
+        <p>Una pareja sigue la preferencia del sistema. Las clases <code>light</code> y <code>dark</code> en un contenedor fuerzan una de las dos.</p>
+        <File name="estilos.css" lang="css" numbers={false} code={`@import '@solune/highlight/themes/pairs/github.css';`} />
+        <p>Hay 17 parejas: ayu, catppuccin, everforest, github, github-default, github-high-contrast, gruvbox, kanagawa, material-theme, min, night-owl, one, plus, rose-pine, slack, solarized y vitesse.</p>
+        <p>Para una pareja que no esté en la lista, o para usar <code>data-theme</code>, <a href={href("es", "themes")}>crea la tuya</a> y copia el CSS, normal o para Tailwind v4.</p>
+        <h3>Un tema propio</h3>
+        <p>Con ocho variables basta. Las demás heredan de ellas.</p>
+        <File name="mi-tema.css" lang="css" numbers={false} code={`.sol {
+  --sol-bg: #12202f;
+  --sol-fg: #e8eef4;
+  --sol-comment: #8396a9;
+  --sol-keyword: #ff9d76;
+  --sol-string: #9fd8a4;
+  --sol-number: #f2c14e;
+  --sol-function: #7cc4ff;
+  --sol-type: #c9a7ff;
+}`} />
+        <p>También puedes cambiar la forma: <code>--sol-font</code>, <code>--sol-font-size</code>, <code>--sol-line-height</code>, <code>--sol-padding</code> y <code>--sol-radius</code>.</p>
+      </section>
+      <section id="lenguajes">
+        <h2>Lenguajes</h2>
+        <p>Se importan por nombre, como <code>@solune/highlight/langs/rust</code>. Cada uno reconoce sus alias habituales: <code>ts</code>, <code>py</code>, <code>sh</code>, <code>yml</code>.</p>
+        <p>{langs.map((l, i) => <>{i > 0 && ", "}<a href={href("es", "playground", `#${l}`)}>{l}</a></>)}.</p>
+        <h3>Código dentro de Markdown</h3>
+        <p><code>markdown</code> y <code>mdx</code> resaltan los bloques con los lenguajes que hayas cargado. No traen ninguno, para no hacer crecer tu paquete.</p>
+        <File name="highlight.ts" lang="typescript" numbers={false} code={"const hl = createHighlighter({ langs: [markdown, tsx, bash] });"} />
+        <p><code>html</code>, <code>vue</code>, <code>svelte</code> y <code>astro</code> sí traen CSS y JavaScript o TypeScript, porque siempre los necesitan.</p>
+      </section>
+      <section id="lenguaje-propio">
+        <h2>Crear un lenguaje</h2>
+        <Manual />
+      </section>
+    </div>
+  </div>
+</Page>
+
+<script>
+  // Marca en el índice la sección que se está leyendo
+  const links = [...document.querySelectorAll<HTMLAnchorElement>(".toc a")];
+  const sections = links.map((a) => document.getElementById(a.hash.slice(1))!);
+  const read = () => {
+    const passed = sections.filter((s) => s.getBoundingClientRect().top < innerHeight * 0.3);
+    const active = passed.at(-1) ?? sections[0];
+    for (const a of links) {
+      if (a.hash === `#${active.id}`) a.setAttribute("aria-current", "location");
+      else a.removeAttribute("aria-current");
+    }
+  };
+  addEventListener("scroll", read, { passive: true });
+  read();
+</script>

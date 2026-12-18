@@ -1,0 +1,18 @@
+---
+// Pestañas de frameworks: la isla solo cambia de pestaña; el código llega resaltado en los slots.
+import { guides } from "../frameworks.ts";
+import { langOf } from "../i18n.ts";
+import { Tabs } from "../tabs.tsx";
+import File from "./File.astro";
+
+const lang = langOf(Astro.currentLocale);
+const items = guides.map(({ id, name, logo, logoDark }) => ({ id, label: typeof name === "string" ? name : name[lang], logo, logoDark }));
+---
+<Tabs client:visible items={items} title="Framework" className="frameworks">
+  {guides.map((g, i) => (
+    <div slot={`p${i}`} class="framework">
+      <p>{g.text[lang]}</p>
+      <File name={g.file} code={g.code} lang={g.lang} />
+    </div>
+  ))}
+</Tabs>

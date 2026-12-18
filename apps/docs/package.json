@@ -1,0 +1,32 @@
+{
+  "name": "docs",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@astrojs/markdown-remark": "^7.4.0",
+    "@astrojs/react": "^7.1.10",
+    "@fontsource-variable/archivo": "5.3.1",
+    "@fontsource/commit-mono": "5.3.1",
+    "@types/node": "^26.6.12",
+    "@types/prismjs": "^1.26.6",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "astro": "^7.5.2",
+    "highlight.js": "^11.12.0",
+    "prismjs": "^1.30.0",
+    "react": "19.3.1",
+    "react-dom": "^19.3.1",
+    "shiki": "^4.6.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  }
+}

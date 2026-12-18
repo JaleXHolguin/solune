@@ -1,0 +1,66 @@
+---
+import { Colors } from "../colors.tsx";
+import Code from "../components/Code.astro";
+import File from "../components/File.astro";
+import Frameworks from "../components/Frameworks.astro";
+import { bench, firstCall, langs } from "../data.ts";
+import { home } from "../home.ts";
+import { href } from "../i18n.ts";
+import Page from "../layouts/Page.astro";
+import { Race } from "../race.tsx";
+import { Reel } from "../reel.tsx";
+import { SAMPLES } from "../samples.ts";
+import { Tabs } from "../tabs.tsx";
+import { themes } from "../themes.ts";
+
+const lang = "es";
+const { line, outputs, picked } = home(lang);
+const heroSamples = SAMPLES[lang].slice(0, 4);
+---
+<Page title="Solune Highlight: resalta código sin await" description="Resaltador de sintaxis síncrono de 2,8 KB, con 35 lenguajes y los 64 temas de Shiki como variables CSS." page="home">
+  <section class="hero">
+    <div class="hero-text rise">
+      <h1>Resalta código sin <s>await</s></h1>
+      <p class="lead">Una función síncrona, un motor de 2,8 KB y {langs.length} lenguajes, con los temas de Shiki como variables CSS.</p>
+      <p class="actions"><a class="button" href={href(lang, "guide")}>Leer la guía</a><a class="link" href={href(lang, "playground")}>Probar el playground</a></p>
+    </div>
+    <div class="hero-code rise">
+      <Tabs client:idle items={heroSamples.map((s) => ({ id: s.id, label: s.id }))} title="Ejemplos">
+        {heroSamples.map((s, i) => <Code slot={`p${i}`} code={s.code} lang={s.lang} numbers />)}
+      </Tabs>
+    </div>
+    <Reel client:load lang={lang} themes={themes.map(({ name, colors }) => ({ name, colors }))} />
+  </section>
+
+  <section class="block two">
+    <div>
+      <h2>La primera llamada, en cámara lenta</h2>
+      <p>Crear el resaltador y pintar 200 líneas de tsx, con las cuatro librerías en la misma máquina.</p>
+      <p>En los navegadores, Prism gana esa primera llamada por unos milisegundos, pero no usa los temas de Shiki. En las siguientes, Solune es la más rápida de las cuatro.</p>
+      <a class="link" href={href(lang, "benchmarks")}>Ver todas las medidas</a>
+    </div>
+    <Race client:visible lang={lang} results={firstCall} runs={bench.runs} />
+  </section>
+
+  <section class="block">
+    <div class="head"><h2>Elige qué te devuelve</h2><p>Las tres salidas parten de los mismos tokens. Esto es lo que sale de <code>{line}</code></p></div>
+    <Tabs client:visible items={outputs.map(({ id, label, note }) => ({ id, label, note, code: true }))} title="Salida" className="side">
+      {outputs.map((o, i) => <File slot={`p${i}`} name="Devuelve" code={o.code} lang={o.lang} numbers={false} />)}
+    </Tabs>
+  </section>
+
+  <section class="block">
+    <div class="head"><h2>Cambia un color con una línea de CSS</h2><p>Un tema es una lista de variables. Prueba aquí, o <a href={href(lang, "themes")}>crea una pareja clara y oscura</a> y copia su CSS.</p></div>
+    <Colors client:visible lang={lang}><Code code={picked} lang="typescript" /></Colors>
+  </section>
+
+  <section class="block" id="frameworks">
+    <div class="head"><h2>Un componente para tu framework</h2><p>Ningún ejemplo inserta HTML crudo: cada token es texto que tu framework escapa.</p></div>
+    <Frameworks />
+  </section>
+
+  <section class="block">
+    <div class="head"><h2>35 lenguajes, 1,6 KB de media</h2><p>Importas solo los que usas. Elige uno para abrirlo en el playground.</p></div>
+    <ul class="langs">{langs.map((l) => <li><a href={href(lang, "playground", `#${l}`)}>{l}</a></li>)}</ul>
+  </section>
+</Page>

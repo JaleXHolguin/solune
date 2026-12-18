@@ -1,0 +1,59 @@
+---
+import File from "../../../components/File.astro";
+import { bench, firstCall, similarity } from "../../../data.ts";
+import { decimal } from "../../../i18n.ts";
+import Page from "../../../layouts/Page.astro";
+import { Live } from "../../../live.tsx";
+import { Race } from "../../../race.tsx";
+import source from "../../../maker.tsx?raw";
+
+const lang = "en";
+
+// La prueba en vivo pinta 200 líneas del código de esta web
+const sample = source.replace(/\r\n/g, "\n").split("\n").slice(0, 200).join("\n");
+const lines = sample.split("\n").length;
+
+// Parecido: la media de los cuatro temas por lenguaje
+const pct = (n: number) => decimal(lang, n, 1);
+const scores = similarity.rows.map(([name, ...cells]) => {
+  const values = cells.map((c) => Number(c.replace(",", ".")));
+  return { name, mean: pct(values.reduce((a, b) => a + b, 0) / values.length) };
+});
+---
+<Page title="Benchmarks · Solune Highlight" description="Solune, Shiki, highlight.js and Prism on the same real code, in Node, Chrome, Firefox and WebKit. Rerun the test in your browser." page="benchmarks">
+  <div class="intro">
+    <h1>Benchmarks</h1>
+    <p class="lead">Solune, Shiki, highlight.js and Prism paint the same code from public repositories, in Node and three browsers. Every measurement starts in a fresh process or page.</p>
+  </div>
+  <section class="block">
+    <div class="head">
+      <h2>Results</h2>
+      <p><strong>First call:</strong> create the highlighter and paint 200 lines of tsx. <strong>Next calls:</strong> the same file with the engine already warm. <strong>Docs page:</strong> 20 blocks in six languages, 1170 lines. <strong>Size:</strong> the library with those six languages, minified and gzipped.</p>
+    </div>
+    <Race client:visible lang={lang} results={firstCall} runs={bench.runs} summary={{ results: bench.results, size: bench.size }} />
+  </section>
+  <section class="block two">
+    <div><h2>Run it here</h2><p>The four libraries paint {lines} lines of this site's code in your browser, one after another. It takes about five seconds.</p><p class="note">Your numbers depend on your machine and on what else you have open.</p></div>
+    <Live client:idle lang={lang} code={sample} />
+  </section>
+  <section class="block two">
+    <div><h2>How it's measured</h2><p>Everything can be rerun from the repository.</p></div>
+    <div class="prose">
+      <ul>
+        <li>Shiki uses its fastest setup without <code>await</code>: the JavaScript regex engine and only the languages and theme it needs.</li>
+        <li>Each library goes in its own minified bundle, the way it would ship to production.</li>
+        <li>The libraries take turns on every run, and each number is the median of {bench.runs} runs.</li>
+        <li>Loading the code doesn't count for any library. Prism prepares its languages while loading, so it gets a small head start on the first call.</li>
+        <li>Prism and highlight.js don't use the Shiki themes, so their output looks different.</li>
+      </ul>
+      <File name="terminal" lang="bash" numbers={false} code={"pnpm corpus\npnpm build\npnpm bench"} />
+    </div>
+  </section>
+  <section class="block">
+    <div class="head"><h2>Match with Shiki</h2><p>Share of characters with the same color and style as Shiki, not counting whitespace. Average of four themes: {similarity.themes.join(", ")}.</p></div>
+    <ul class="scores">
+      {scores.map(({ name, mean }) => <li><span>{name}</span><span>{mean}%</span></li>)}
+    </ul>
+    <p class="note">In mdx and sql the gap is on purpose. In mdx, Shiki paints bold and italic as plain text, and Solune highlights them as in Markdown. In sql, Shiki leaves <code>true</code>, <code>false</code> and whatever is inside <code>ARRAY[...]</code> uncolored.</p>
+  </section>
+</Page>
