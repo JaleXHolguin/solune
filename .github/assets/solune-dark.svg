@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="280" viewBox="0 0 880 280" role="img" aria-label="Solune">
+  <title>Solune</title>
+  <g transform="translate(392 14) scale(3)"><rect x="14" y="2" width="4" height="15" rx="1" fill="#f97583" transform="rotate(-60 16 27)"/><rect x="14" y="2" width="4" height="15" rx="1" fill="#ffab70" transform="rotate(-36 16 27)"/><rect x="14" y="2" width="4" height="15" rx="1" fill="#85e89d" transform="rotate(-12 16 27)"/><rect x="14" y="2" width="4" height="15" rx="1" fill="#79b8ff" transform="rotate(12 16 27)"/><rect x="14" y="2" width="4" height="15" rx="1" fill="#b392f0" transform="rotate(36 16 27)"/><rect x="14" y="2" width="4" height="15" rx="1" fill="#9ecbff" transform="rotate(60 16 27)"/><circle cx="16" cy="27" r="3" fill="#e6edf3"/></g>
+  <text x="440" y="196" text-anchor="middle" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="68" font-weight="650" letter-spacing="-1.5">Solune</text>
+  <text x="440" y="248" text-anchor="middle" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, &quot;Cascadia Mono&quot;, Consolas, monospace" font-size="24">small libraries for the web</text>
+</svg>
