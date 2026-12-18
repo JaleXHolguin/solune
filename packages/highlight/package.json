@@ -2,7 +2,7 @@
   "name": "@solune/highlight",
   "version": "0.1.0",
   "private": true,
-  "description": "Resaltador de sintaxis liviano y síncrono con los temas de Shiki en CSS",
+  "description": "Light, synchronous syntax highlighter that uses the Shiki themes as CSS variables",
   "type": "module",
   "license": "MIT",
   "repository": {

@@ -1,28 +1,30 @@
 # Solune Highlight
 
-Resaltador de sintaxis **liviano y síncrono**, con los temas de Shiki convertidos a variables CSS.
+**English** · [Español](https://github.com/JaleXHolguin/solune/blob/main/packages/highlight/README.es.md)
 
-- **Síncrono:** sin `await` y sin WASM. Sirve en el servidor, en el navegador y en React Server Components.
-- **Liviano:** motor de 2,8 KB y lenguajes de 1,6 KB de media (gzip). Cargas solo los que usas.
-- **Parecido a Shiki:** con el mismo tema, coincide el color de al menos el 95 % de los caracteres en los temas principales, con [unas pocas excepciones](#parecido-con-shiki).
-- **Temas en CSS:** cambias un color con una línea, sin JavaScript.
-- **Sin dependencias.**
+A **light, synchronous** syntax highlighter that uses the Shiki themes as CSS variables.
 
-## Instalación
+- **Synchronous:** no `await` and no WASM. It works on the server, in the browser and in React Server Components.
+- **Light:** a 2.8 KB engine and languages of 1.6 KB on average (gzip). You load only the ones you use.
+- **Close to Shiki:** with the same theme, at least 95 % of the characters get the same color in the main themes, with [a few exceptions](#similarity-to-shiki).
+- **Themes in CSS:** change a color with one line, without JavaScript.
+- **No dependencies.**
+
+## Installation
 
 ```bash
 npm install @solune/highlight
 ```
 
-Es un paquete ESM y necesita Node 20 o posterior. En el navegador usa lookbehind en las regex: Safari 16.4 o posterior.
+It is an ESM package and needs Node 20 or later. In the browser its regexes use lookbehind: Safari 16.4 or later.
 
-## Documentación y playground
+## Docs and playground
 
-La documentación está en [solune-highlight.vercel.app](https://solune-highlight.vercel.app/). La guía está en `/guia/` (en inglés, `/en/guide/`); en `/temas/` creas una pareja de temas clara y oscura y copias su CSS, con clases `.light` y `.dark` o con `data-theme`, en CSS normal o para Tailwind v4; y las medidas, con una prueba en vivo, en `/benchmarks/`. En `/playground/` pruebas tu código con cualquier lenguaje y tema, y lo comparas con Shiki.
+The docs are at [solune-highlight.vercel.app](https://solune-highlight.vercel.app/en/). The guide is at `/en/guide/`. At `/en/themes/` you build a light and dark theme pair and copy its CSS, with `.light` and `.dark` classes or with `data-theme`, as plain CSS or for Tailwind v4. The measurements, with a live test, are at `/en/benchmarks/`. At `/en/playground/` you try your code with any language and theme and compare it with Shiki.
 
-Para trabajar en la web, ejecuta `pnpm dev` en la raíz del repositorio (`http://127.0.0.1:5199/`). Está hecha con Astro: `pnpm --filter docs build` genera en `apps/docs/dist/` páginas que ya traen el texto y el código resaltado, y funcionan sin JavaScript. Solo lo interactivo (el carrete de temas, las pestañas, el creador de temas, los benchmarks y los botones de copiar) se hidrata como isla de React.
+To work on the site, run `pnpm dev` at the root of the repository (`http://127.0.0.1:5199/`). It is built with Astro: `pnpm --filter docs build` writes to `apps/docs/dist/` pages that already contain the text and the highlighted code, and work without JavaScript. Only the interactive parts (the theme reel, the tabs, the theme maker, the benchmarks and the copy buttons) hydrate as React islands.
 
-## Uso
+## Usage
 
 ```ts
 import { createHighlighter } from "@solune/highlight";
@@ -36,24 +38,24 @@ const hl = createHighlighter({ langs: [tsx, bash] });
 const html = hl.html("const x = 1", { lang: "tsx" });
 ```
 
-Crea el resaltador una sola vez y reutilízalo: la primera llamada prepara las reglas y las siguientes son mucho más rápidas.
+Create the highlighter once and reuse it: the first call prepares the rules and the next ones are much faster.
 
-| Método | Devuelve |
+| Method | Returns |
 |---|---|
-| `hl.html(code, opciones)` | Un string con `<pre class="sol"><code>...` y el código escapado |
-| `hl.hast(code, opciones)` | Un árbol HAST, para rehype y MDX |
-| `hl.tokens(code, opciones)` | `{ text, token }[][]`, una lista por línea |
-| `hl.addLang(lenguaje)` | Nada: agrega un lenguaje |
+| `hl.html(code, options)` | A string with `<pre class="sol"><code>...` and the escaped code |
+| `hl.hast(code, options)` | A HAST tree, for rehype and MDX |
+| `hl.tokens(code, options)` | `{ text, token }[][]`, one list per line |
+| `hl.addLang(language)` | Nothing: it adds a language |
 
-| Opción | Para qué sirve |
+| Option | What it does |
 |---|---|
-| `lang` | Nombre o alias del lenguaje. Si no está cargado, el código sale sin colores |
-| `lineNumbers` | Muestra los números de línea |
-| `highlightLines` | Líneas a destacar, desde 1: `[2, 5]` |
-| `maxLineLength` | Las líneas más largas salen sin colores. Por defecto, 20 000 |
-| `debugRules` | Agrega a cada parte la regla que la pintó |
+| `lang` | Name or alias of the language. If it isn't loaded, the code comes out without colors |
+| `lineNumbers` | Shows line numbers |
+| `highlightLines` | Lines to highlight, from 1: `[2, 5]` |
+| `maxLineLength` | Longer lines come out without colors. Default: 20,000 |
+| `debugRules` | Adds to each part the rule that painted it |
 
-### En React
+### In React
 
 ```tsx
 import { Fragment } from "react";
@@ -80,34 +82,34 @@ export function CodeBlock({ code, lang }: { code: string; lang: string }) {
 }
 ```
 
-React crea cada elemento y escapa el texto: no hace falta `dangerouslySetInnerHTML`. Funciona igual en un Server Component: el navegador solo recibe HTML y CSS. La guía tiene el mismo componente para Next.js, Vue, Svelte, Astro y Vite.
+React creates each element and escapes the text: there is no need for `dangerouslySetInnerHTML`. It works the same in a Server Component: the browser only gets HTML and CSS. The guide has the same component for Next.js, Vue, Svelte, Astro and Vite.
 
 ### Markdown
 
-`markdown` y `mdx` resaltan los bloques de código con los lenguajes que hayas cargado. No traen ninguno, para no hacer crecer tu bundle:
+`markdown` and `mdx` highlight code blocks with the languages you have loaded. They bring none, so your bundle doesn't grow:
 
 ```ts
 const hl = createHighlighter({ langs: [markdown, tsx, bash] });
 ```
 
-`html`, `vue`, `svelte` y `astro` sí traen CSS y JavaScript o TypeScript, porque siempre los necesitan.
+`html`, `vue`, `svelte` and `astro` do bring CSS and JavaScript or TypeScript, because they always need them.
 
-## Temas
+## Themes
 
-Carga siempre `base.css` y un tema:
+Always load `base.css` and a theme:
 
 ```css
 @import "@solune/highlight/base.css";
 @import "@solune/highlight/themes/one-dark-pro.css";
 ```
 
-**Claro y oscuro automático.** Una pareja sigue la preferencia del sistema. Las clases `light` y `dark` en un contenedor fuerzan una:
+**Automatic light and dark.** A pair follows the system preference. The `light` and `dark` classes on a container force one:
 
 ```css
 @import "@solune/highlight/themes/pairs/github.css";
 ```
 
-**Cambiar colores.** Cada tema es un bloque de variables:
+**Change colors.** Each theme is a block of variables:
 
 ```css
 .sol {
@@ -117,7 +119,7 @@ Carga siempre `base.css` y un tema:
 }
 ```
 
-**Un tema propio.** Con ocho variables basta; las demás heredan de ellas:
+**Your own theme.** Eight variables are enough; the rest inherit from them:
 
 ```css
 .sol {
@@ -133,25 +135,25 @@ Carga siempre `base.css` y un tema:
 ```
 
 <details>
-<summary>Los 64 temas y las 17 parejas</summary>
+<summary>The 64 themes and 17 pairs</summary>
 
-**Temas:** andromeeda, ayu-dark, ayu-light, ayu-mirage, catppuccin-frappe, catppuccin-latte, catppuccin-macchiato, catppuccin-mocha, dark-plus, dracula, dracula-soft, everforest-dark, everforest-light, github-dark, github-dark-default, github-dark-dimmed, github-dark-high-contrast, github-light, github-light-default, github-light-high-contrast, gruvbox-dark-hard, gruvbox-dark-medium, gruvbox-dark-soft, gruvbox-light-hard, gruvbox-light-medium, gruvbox-light-soft, horizon, horizon-bright, houston, kanagawa-dragon, kanagawa-lotus, kanagawa-wave, laserwave, light-plus, material-theme, material-theme-darker, material-theme-lighter, material-theme-ocean, material-theme-palenight, min-dark, min-light, monokai, night-owl, night-owl-light, nord, one-dark-pro, one-light, plastic, poimandres, red, rose-pine, rose-pine-dawn, rose-pine-moon, slack-dark, slack-ochin, snazzy-light, solarized-dark, solarized-light, synthwave-84, tokyo-night, vesper, vitesse-black, vitesse-dark, vitesse-light.
+**Themes:** andromeeda, ayu-dark, ayu-light, ayu-mirage, catppuccin-frappe, catppuccin-latte, catppuccin-macchiato, catppuccin-mocha, dark-plus, dracula, dracula-soft, everforest-dark, everforest-light, github-dark, github-dark-default, github-dark-dimmed, github-dark-high-contrast, github-light, github-light-default, github-light-high-contrast, gruvbox-dark-hard, gruvbox-dark-medium, gruvbox-dark-soft, gruvbox-light-hard, gruvbox-light-medium, gruvbox-light-soft, horizon, horizon-bright, houston, kanagawa-dragon, kanagawa-lotus, kanagawa-wave, laserwave, light-plus, material-theme, material-theme-darker, material-theme-lighter, material-theme-ocean, material-theme-palenight, min-dark, min-light, monokai, night-owl, night-owl-light, nord, one-dark-pro, one-light, plastic, poimandres, red, rose-pine, rose-pine-dawn, rose-pine-moon, slack-dark, slack-ochin, snazzy-light, solarized-dark, solarized-light, synthwave-84, tokyo-night, vesper, vitesse-black, vitesse-dark, vitesse-light.
 
-**Parejas** (`themes/pairs/<nombre>.css`): ayu, catppuccin, everforest, github, github-default, github-high-contrast, gruvbox, kanagawa, material-theme, min, night-owl, one, plus, rose-pine, slack, solarized, vitesse.
+**Pairs** (`themes/pairs/<name>.css`): ayu, catppuccin, everforest, github, github-default, github-high-contrast, gruvbox, kanagawa, material-theme, min, night-owl, one, plus, rose-pine, slack, solarized, vitesse.
 
 </details>
 
-Faltan los temas de Shiki con licencia no permisiva (`aurora-x`). Los avisos de licencia de los demás van en `dist/css/NOTICE`.
+The Shiki themes with a non-permissive license (`aurora-x`) are left out. The license notices of the others are in `dist/css/NOTICE`.
 
-## Lenguajes
+## Languages
 
 `astro`, `bash`, `c`, `cpp`, `csharp`, `css`, `diff`, `dockerfile`, `go`, `graphql`, `html`, `ini`, `java`, `javascript`, `json`, `jsonc`, `jsx`, `kotlin`, `lua`, `markdown`, `mdx`, `php`, `powershell`, `python`, `ruby`, `rust`, `scss`, `sql`, `svelte`, `toml`, `tsx`, `typescript`, `vue`, `xml`, `yaml`.
 
-Se importan por nombre: `@solune/highlight/langs/rust`. Cada uno reconoce sus alias habituales (`ts`, `py`, `sh`, `yml`...). `css` y `scss` entienden las directivas de Tailwind.
+Import them by name: `@solune/highlight/langs/rust`. Each one knows its usual aliases (`ts`, `py`, `sh`, `yml`...). `css` and `scss` understand the Tailwind directives.
 
-### Crear el tuyo
+### Write your own
 
-Un lenguaje es una lista de reglas cortas: una regex, el token que le toca y, si hace falta, el estado al que pasa.
+A language is a list of short rules: a regex, the token it gets and, when needed, the state it moves to.
 
 ```ts
 import { defineLanguage } from "@solune/highlight/define";
@@ -176,93 +178,93 @@ export default defineLanguage({
 });
 ```
 
-La guía completa está en `docs/crear-un-lenguaje.md`, en el repositorio.
+The full guide is in [docs/create-a-language.md](https://github.com/JaleXHolguin/solune/blob/main/packages/highlight/docs/create-a-language.md).
 
-## Rendimiento
+## Performance
 
-Shiki se mide en su configuración más rápida sin `await`: motor de regex en JavaScript y solo los lenguajes y el tema necesarios. Todas las medidas usan el mismo código real, y cada una usa un proceso o una página nuevos.
+Shiki is measured in its fastest setup without `await`: the JavaScript regex engine and only the languages and theme it needs. Every measurement uses the same real code, and each one runs in a new process or page.
 
-**Primera llamada, tsx** (200 líneas, en ms)
+**First call, tsx** (200 lines, in ms)
 
-| Entorno | Solune | Shiki | highlight.js | Prism | Frente a Shiki |
+| Environment | Solune | Shiki | highlight.js | Prism | vs. Shiki |
 |---|---|---|---|---|---|
-| node 24.21.0 | 7,3 | 233 | 19 | 8,8 | 32× |
-| chrome 159.0.8154.59 | 5,9 | 118 | 12 | 4,7 | 20× |
-| firefox 159.0 | 11 | 171 | 18 | 9,7 | 15× |
-| webkit 27.2 | 6,0 | 782 | 13 | 4,0 | 130× |
+| node 24.21.0 | 7.3 | 233 | 19 | 8.8 | 32× |
+| chrome 159.0.8154.59 | 5.9 | 118 | 12 | 4.7 | 20× |
+| firefox 159.0 | 11 | 171 | 18 | 9.7 | 15× |
+| webkit 27.2 | 6.0 | 782 | 13 | 4.0 | 130× |
 
-**Caliente, tsx** (200 líneas, en ms)
+**Warm, tsx** (200 lines, in ms)
 
-| Entorno | Solune | Shiki | highlight.js | Prism | Frente a Shiki |
+| Environment | Solune | Shiki | highlight.js | Prism | vs. Shiki |
 |---|---|---|---|---|---|
-| node 24.21.0 | 0,6 | 3,0 | 1,6 | 0,8 | 4,8× |
-| chrome 159.0.8154.59 | 0,3 | 2,1 | 1,1 | 0,6 | 6,1× |
-| firefox 159.0 | 0,6 | 2,8 | 1,6 | 0,7 | 4,4× |
-| webkit 27.2 | 0,5 | 2,3 | 1,5 | 0,7 | 4,7× |
+| node 24.21.0 | 0.6 | 3.0 | 1.6 | 0.8 | 4.8× |
+| chrome 159.0.8154.59 | 0.3 | 2.1 | 1.1 | 0.6 | 6.1× |
+| firefox 159.0 | 0.6 | 2.8 | 1.6 | 0.7 | 4.4× |
+| webkit 27.2 | 0.5 | 2.3 | 1.5 | 0.7 | 4.7× |
 
-**Página de docs, 20 bloques** (1170 líneas, en ms)
+**Docs page, 20 blocks** (1,170 lines, in ms)
 
-| Entorno | Solune | Shiki | highlight.js | Prism | Frente a Shiki |
+| Environment | Solune | Shiki | highlight.js | Prism | vs. Shiki |
 |---|---|---|---|---|---|
 | node 24.21.0 | 20 | 581 | 38 | 30 | 30× |
 | chrome 159.0.8154.59 | 15 | 369 | 30 | 16 | 25× |
 | firefox 159.0 | 32 | 533 | 41 | 27 | 17× |
 | webkit 27.2 | 15 | 1571 | 31 | 14 | 105× |
 
-Mediana de 9 corridas.
+Median of 9 runs.
 
-Frente a Prism: la primera vez, Prism gana en los navegadores y Solune en Node; una vez en marcha, Solune es algo más rápido. Ninguno de los dos, ni highlight.js, usa los temas de Shiki.
+Against Prism: on the first call, Prism wins in the browsers and Solune in Node; once running, Solune is a bit faster. Neither of them, nor highlight.js, uses the Shiki themes.
 
-Para repetirlo: `pnpm corpus && pnpm build && pnpm bench`.
+To repeat it: `pnpm corpus && pnpm build && pnpm bench`.
 
-## Parecido con Shiki
+## Similarity to Shiki
 
-Porcentaje de caracteres con el mismo color y estilo, sin contar espacios, en código real de repositorios públicos:
+Percentage of characters with the same color and style, not counting whitespace, on real code from public repositories:
 
-| Lenguaje | github-light | one-dark-pro | dark-plus | catppuccin-mocha |
+| Language | github-light | one-dark-pro | dark-plus | catppuccin-mocha |
 |---|---|---|---|---|
-| astro | 98,3 | 97,5 | 99,3 | 98,0 |
-| bash | 98,4 | 97,4 | 98,6 | 94,7 |
-| c | 99,6 | 96,9 | 96,7 | 99,1 |
-| cpp | 98,2 | 95,8 | 97,9 | 97,1 |
-| csharp | 99,2 | 98,7 | 97,6 | 98,2 |
-| css | 98,5 | 98,1 | 99,1 | 97,4 |
-| diff | 97,5 | 100,0 | 100,0 | 98,9 |
-| dockerfile | 100,0 | 97,3 | 99,9 | 99,9 |
-| go | 98,5 | 97,5 | 97,2 | 99,4 |
-| graphql | 95,9 | 96,4 | 96,0 | 90,2 |
-| html | 99,8 | 99,3 | 99,8 | 97,4 |
-| ini | 100,0 | 100,0 | 100,0 | 96,4 |
-| java | 98,0 | 97,4 | 97,9 | 96,9 |
-| javascript | 99,3 | 98,2 | 99,2 | 97,2 |
-| json | 100,0 | 100,0 | 100,0 | 100,0 |
-| jsonc | 100,0 | 100,0 | 100,0 | 100,0 |
-| jsx | 97,8 | 98,1 | 99,7 | 98,8 |
-| kotlin | 97,3 | 97,6 | 97,8 | 97,6 |
-| lua | 99,0 | 96,3 | 98,8 | 96,5 |
-| markdown | 97,9 | 97,0 | 98,5 | 97,1 |
-| mdx | 81,8 | 75,2 | 82,2 | 77,1 |
-| php | 96,5 | 96,3 | 98,0 | 97,0 |
-| powershell | 98,9 | 96,1 | 98,0 | 98,0 |
-| python | 99,6 | 98,9 | 99,4 | 95,8 |
-| ruby | 97,8 | 95,7 | 98,0 | 97,5 |
-| rust | 99,9 | 99,7 | 99,8 | 97,3 |
-| scss | 96,8 | 97,0 | 96,2 | 95,0 |
-| sql | 96,8 | 96,5 | 92,9 | 92,5 |
-| svelte | 98,7 | 97,8 | 99,0 | 96,8 |
-| toml | 100,0 | 100,0 | 100,0 | 99,9 |
-| tsx | 99,1 | 99,0 | 99,0 | 94,2 |
-| typescript | 99,4 | 97,1 | 98,9 | 94,6 |
-| vue | 98,2 | 97,9 | 98,5 | 96,9 |
-| xml | 99,9 | 99,9 | 99,9 | 99,9 |
-| yaml | 99,9 | 99,9 | 99,9 | 99,9 |
+| astro | 98.3 | 97.5 | 99.3 | 98.0 |
+| bash | 98.4 | 97.4 | 98.6 | 94.7 |
+| c | 99.6 | 96.9 | 96.7 | 99.1 |
+| cpp | 98.6 | 96.2 | 98.3 | 97.5 |
+| csharp | 99.2 | 98.7 | 97.6 | 98.2 |
+| css | 98.5 | 98.1 | 99.1 | 97.4 |
+| diff | 97.5 | 100.0 | 100.0 | 98.9 |
+| dockerfile | 100.0 | 97.3 | 99.9 | 99.9 |
+| go | 98.5 | 97.5 | 97.2 | 99.4 |
+| graphql | 95.9 | 96.4 | 96.0 | 90.2 |
+| html | 99.8 | 99.3 | 99.8 | 97.4 |
+| ini | 100.0 | 100.0 | 100.0 | 96.4 |
+| java | 98.0 | 97.4 | 97.9 | 96.9 |
+| javascript | 99.3 | 98.2 | 99.2 | 97.2 |
+| json | 100.0 | 100.0 | 100.0 | 100.0 |
+| jsonc | 100.0 | 100.0 | 100.0 | 100.0 |
+| jsx | 97.8 | 98.1 | 99.7 | 98.8 |
+| kotlin | 97.3 | 97.6 | 97.8 | 97.6 |
+| lua | 99.0 | 96.3 | 98.8 | 96.5 |
+| markdown | 97.9 | 97.0 | 98.5 | 97.1 |
+| mdx | 81.8 | 75.2 | 82.2 | 77.1 |
+| php | 96.8 | 98.6 | 98.6 | 96.2 |
+| powershell | 98.9 | 96.1 | 98.0 | 98.0 |
+| python | 99.6 | 98.9 | 99.4 | 95.8 |
+| ruby | 97.8 | 95.7 | 98.0 | 97.5 |
+| rust | 99.9 | 99.7 | 99.8 | 97.3 |
+| scss | 97.0 | 97.2 | 96.4 | 95.1 |
+| sql | 96.8 | 96.5 | 92.9 | 92.5 |
+| svelte | 98.7 | 97.8 | 99.0 | 96.8 |
+| toml | 100.0 | 100.0 | 100.0 | 99.9 |
+| tsx | 99.1 | 99.0 | 99.0 | 94.2 |
+| typescript | 99.4 | 97.1 | 98.9 | 94.6 |
+| vue | 98.2 | 97.9 | 98.5 | 96.9 |
+| xml | 99.9 | 99.9 | 99.9 | 99.9 |
+| yaml | 99.9 | 99.9 | 99.9 | 99.9 |
 
-- **Excepciones:** en `catppuccin-mocha`, seis lenguajes (javascript, typescript, jsx, tsx, bash y graphql) tienen una meta de 90 %. Ese tema usa matices que dependen del contexto.
-- **`mdx`:** la diferencia es intencional. En `.mdx`, Shiki pinta la negrita y la cursiva como texto normal, y los enlaces como strings. Solune resalta ese texto igual que en `.md`.
-- **`sql`:** también es intencional. Shiki deja sin color `true`, `false` y lo que va dentro de `ARRAY[...]`, y Solune lo resalta.
-- **Con archivos que no se usaron al escribir las reglas** el resultado es parecido en casi todos. Los más bajos son `scss` en `catppuccin-mocha` (87 %) y `tsx` (91 a 96 %).
-- **Otros temas:** la mayoría pasa del 90 %. Los menos fieles son `night-owl`, `night-owl-light`, `everforest-*`, `poimandres` y `tokyo-night`, que en algunos lenguajes bajan mucho más.
+- **Exceptions:** in `catppuccin-mocha`, seven languages (javascript, typescript, jsx, tsx, bash, graphql and scss) have a 90 % target. That theme uses shades that depend on the context.
+- **`mdx`:** the difference is on purpose. In `.mdx`, Shiki paints bold and italic as plain text, and links as strings. Solune highlights that text the same as in `.md`.
+- **`sql`:** also on purpose. Shiki leaves `true`, `false` and what goes inside `ARRAY[...]` without color, and Solune highlights them.
+- **On files that were not used to write the rules** the result is similar for almost all of them. The lowest are `scss` in `catppuccin-mocha` (90 to 92 %) and `sql` (93 to 95 %).
+- **Other themes:** most are above 90 %. The least faithful are `night-owl`, `night-owl-light`, `everforest-*`, `poimandres` and `tokyo-night`, which drop much lower in some languages.
 
-## Licencia
+## License
 
-MIT. Los temas conservan la licencia de sus autores.
+MIT. The themes keep their authors' licenses.
