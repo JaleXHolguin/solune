@@ -52,6 +52,8 @@ export default defineLanguage({
       [NUMBER, "number"],
       [/\bnew(?<!::[ \t]{0,20}new)(?=\s|$)/, "keyword", "@constructType"],
       [/\binstanceof(?=\s|$)/, "storage", "@typeReference"],
+      // Patrones de switch: case Integer i when i > 0 ->
+      [/(case)(\s+)(?=[A-Z][\w$.]*(?:<[^>]{0,200}>)?\s+[a-z_$][\w$]*\s*(?:->|:|\bwhen\b))/, ["keyword", ""], "@typeReference"],
       [/\((?=[ \t]{0,20}[A-Z])/, "punctuation", "@possibleCast"],
       [/\.(?=[A-Z][\w$]*<)/, "punctuation", "@typeReference"],
       // Exterior.Interior nombre

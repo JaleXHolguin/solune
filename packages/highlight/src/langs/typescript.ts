@@ -72,7 +72,7 @@ export default defineLanguage({
     jsxStart: [], // "<" abre un tipo; solo tsx tiene etiquetas
     typeHooks: [
       [re`\((?<!\bcatch\s*\()(?=\s*(?:\.{3})?${ID}\??:\s)`, "punctuation", "@paramList"],
-      [re`(?<=[\w\xC0-\u{10FFFF}$)\]}"'\x60]\s+)(as|satisfies)(\s+)(const\b)?`, ["import", "", "storage"], "@type"],
+      [re`(?<=[\w\xC0-\u{10FFFF}$)\]}"'\x60]\s+)(as|satisfies)(\s+)(const\b)?`, ["import", "", "type"], "@type"],
       [re`(?<=[\w\xC0-\u{10FFFF}$?!)\]}])(?<!\bcase\s[^:]*):(?=\s)`, "type-operator", "@type"],
       [/\?(?=:)/, "type-operator"],
       [re`<(?<=[\w\xC0-\u{10FFFF}$]<)${TYPE_ARGS_CALL}`, "punctuation", "@typeArgs"],
@@ -128,6 +128,9 @@ export default defineLanguage({
       [/\./, "accessor"],
       [/(typeof)(\s+)(import)\b/, ["storage", "", "import"]],
       [re`(typeof)(\s+)(${ID})`, ["storage", "", "variable"], "@typeQuery"],
+      // asserts val is string   { [K in keyof T as Nuevo] }   x satisfies T
+      [re`(asserts)(\s+)(?!is\b)(${ID})`, ["type-operator", "", "parameter"]],
+      [/(?:as|satisfies)\b/, "import"],
       [re`${ID}`, { cases: {
         "@typeOperators": "storage", "@primitives": "builtin", "@languageVars": "language-variable", "@default": "type",
       } }],

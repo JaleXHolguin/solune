@@ -179,7 +179,8 @@ export default defineLanguage({
       { include: "@strings" },
       { include: "@typeHooks" },
       { include: "@jsxStart" },
-      [re`\/(?<=${BEFORE_VALUE}\/)(?:\\.|\[(?:\\.|[^\]\\])*\]|[^\\/[])+\/[a-z]*`, "regex"],
+      // Solo se entra si la regex se cierra en la misma línea
+      [re`\/(?<=${BEFORE_VALUE}\/)(?=(?:\\.|\[(?:\\.|[^\]\\])*\]|[^\\/[])+\/)`, "regex", "@regex"],
       [re`@${ID}`, "decorator"],
       [/0[xX][\da-fA-F_]+n?|0[bB][01_]+n?|0[oO][0-7_]+n?/, "number"],
       [/(?:\d[\d_]*(?:\.[\d_]*)?|\.\d[\d_]*)(?:[eE][+-]?\d+)?n?/, "number"],
@@ -278,6 +279,16 @@ export default defineLanguage({
       [/(?=.)|$/, "", "@pop"],
     ],
 
+    // /^(?<año>\d{4})$/gu: Shiki separa los nombres de grupo, las anclas y las banderas
+    regex: [
+      [/(\/)([a-z]*)/, ["regex", "storage"], "@pop"],
+      [/\[(?:\\.|[^\]\\])*\]/, "regex"],
+      [/\\[.*+?^$|()[\]{}/\\-]/, "escape"],
+      [/\\./, "regex"],
+      [/(\(\?<)([\w$]+)(>)/, ["regex", "variable", "regex"]],
+      [/[\^$]/, "keyword"],
+      [/[^\\/[(^$]+|\(/, "regex"],
+    ],
     strings: [
       [/"/, "string-punctuation", "@dstring"],
       [/'/, "string-punctuation", "@sstring"],

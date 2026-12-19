@@ -1,7 +1,7 @@
 import { defineLanguage, re } from "../define/index.ts";
 import c from "./c.ts";
 
-const TEMPLATE_TAIL = String.raw`[\w \t,:*&<>.()]{0,200}>`;
+const TEMPLATE_TAIL = String.raw`[\w \t,:*&<>.()[\]]{0,200}>`;
 const TEMPLATE = `<${TEMPLATE_TAIL}`;
 const DECLARATION_PREFIX = String.raw`^\s{0,20}[\w:*&<>,][\w:*&<>,\s]{0,200}(?:\s|::|[*&])`;
 const INITIALIZATION_PREFIX = String.raw`^[ \t]{0,20}[\w:*&<>,][\w:*&<>, \t]{0,200}[ \t]`;
@@ -20,14 +20,16 @@ export default defineLanguage({
     storage: ["void", "char", "short", "int", "long", "float", "double", "signed", "unsigned", "bool", "wchar_t", "char8_t", "char16_t", "char32_t",
       "const", "constexpr", "consteval", "constinit", "static", "extern", "register", "volatile", "inline", "struct", "class", "union", "enum", "typedef", "auto",
       "namespace", "template", "typename", "concept", "requires", "public", "private", "protected", "virtual", "override", "final", "explicit", "friend",
-      "mutable", "noexcept", "thread_local", "static_assert"],
+      "mutable", "noexcept", "thread_local", "static_assert", "sizeof", "alignof", "decltype", "typeid"],
     constants: ["true", "false"],
     languageVars: ["NULL", "nullptr", "this"],
-    operators: ["sizeof", "alignof", "decltype", "typeid", "static_cast", "dynamic_cast", "reinterpret_cast", "const_cast", "operator",
+    operators: ["static_cast", "dynamic_cast", "reinterpret_cast", "const_cast", "operator",
       "and", "and_eq", "bitand", "bitor", "compl", "not", "not_eq", "or", "or_eq", "xor", "xor_eq"],
   },
   states: {
     declarations: [
+      // Módulos de C++20: import std;   export module app;
+      [/^(\s*)((?:export\s+)?)(import|module)(?=\s+[\w<":.])/, ["", "keyword", "keyword"]],
       [/(public|private|protected)(\s*:)(?!:)/, ["storage", "storage"]],
       [/(namespace)(\s+)([\w:]+)/, ["storage", "", "type"]],
       [/(using)(\s+)(namespace)(\s+)([\w:]+)/, ["keyword", "", "storage", "", "type"]],
@@ -111,7 +113,8 @@ export default defineLanguage({
       // Los flotantes hexadecimales siempre llevan exponente binario.
       [/(0[xX])((?:[\da-fA-F][\da-fA-F']*(?:\.[\da-fA-F']*)?|\.[\da-fA-F][\da-fA-F']*)[pP][+-]?\d[\d']*)([fFlL]?)/,
         ["css-unit", "number", "css-unit"]],
-      [/\[\[[^\]]*\]\]/, "type"],
+      // [[nodiscard]]   [[deprecated("x")]]
+      [/(\[\[)([^\]]{0,200})(\]\])/, ["punctuation", "scope-name", "punctuation"]],
       [/\w+(?=::)/, "scope-name"],
       [/::/, "punctuation"],
       // size_t y los demás *_t van antes que las reglas "tipo nombre"
@@ -126,7 +129,7 @@ export default defineLanguage({
       [/nullptr\b/, "language-variable"],
       [/(?:static|dynamic|reinterpret|const)_cast\b/, "type-operator"],
       [/([A-Z]\w*)(\s*)([&*]+)(?=\s*(?:\w|[,)>]))(?<![(=]\s{0,20}\w+\s{0,20}[&*]+)/, ["type", "", "storage"]],
-      [/(?<=::)\w+(?!\w)(?=\s*(?:[&*]+\s*)?[A-Za-z_]\w*\s*[=;,)({[])(?<=(?:[<,(]|^|\bconst)\s{0,20}(?:\w+::)+\w+)/, "type"],
+      [/(?<=::)\w+(?!\w)(?=\s*(?:[&*]+\s*)?[A-Za-z_]\w*\s*[=;,)({[])(?<=(?:[<,({;}]|^|\bconst)\s{0,20}(?:\w+::)+\w+)/, "type"],
       [/(?<=^[ \t]{0,20})[A-Za-z_]\w*(?=[ \t]{1,20}[A-Za-z_]\w*[ \t]{0,20}\()/, {
         cases: { "@storage": "storage", "@keywords": "keyword", "@operators": "type-operator", "@default": "type" },
       }],

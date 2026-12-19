@@ -5,6 +5,12 @@ const INTERPOLATION: Rule = [/#\{/, "interpolation", "@interpolated"];
 /** %w[a b], %i(a b), %(texto)... con un estado por tipo de paréntesis. */
 const PAIRS = [["\\(", "\\)"], ["\\[", "\\]"], ["\\{", "\\}"], ["<", ">"]];
 const percent = PAIRS.map(([open], i): Rule => [new RegExp(`%(?:[wWiIqQx]${open}|${open}(?<=[=(,\\s]\\s{0,20}%${open})(?!\\s))`), "string", `@percent${i}`]);
+// %i[a b]: una lista de símbolos
+const symbolList = PAIRS.map(([open], i): Rule => [new RegExp(`%[iI]${open}`), "symbol", `@symbols${i}`]);
+const symbolStates = Object.fromEntries(PAIRS.map(([, close], i): [string, Rule[]] => [`symbols${i}`, [
+  [new RegExp(close), "symbol", "@pop"],
+  [new RegExp(`[^${close}]+`), "symbol"],
+]]));
 const percentStates = Object.fromEntries(PAIRS.map(([, close], i): [string, Rule[]] => [`percent${i}`, [
   [new RegExp(close), "string", "@pop"],
   INTERPOLATION,
@@ -32,7 +38,7 @@ export default defineLanguage({
       [/^__END__$/, "constant-variable", "@end"],
       [/(class)(\s+)(<<)(\s*)/, ["keyword", "", "operator", ""]],
       [/(class|module)(\s+)(?=[A-Z:])/, ["keyword", ""], "@typeHead"],
-      [/(def)(\s+)(self)(\.)(?=[\w\[+\-*/%<>=!~])/, ["keyword", "", "language-variable", "punctuation"], "@methodName"],
+      [/(def)(\s+)(self)(\.)(?=[\w\[+\-*/%<>=!~])/, ["keyword", "", "function", "function"], "@methodName"],
       [/(def)(\s+)((?:\w+\.)?(?:[A-Za-z_]\w*[?!]?=?(?=[\s(;]|$)|[-+*/%<>=!~[\]]+))(\s*)(\()/, ["keyword", "", "function", "", "punctuation"], "@parameters"],
       [/(def)(\s+)((?:\w+\.)?(?:[A-Za-z_]\w*[?!]?=?|[-+*/%<>=!~[\]]+))/, ["keyword", "", "function"], "@bareParameters"],
       { include: "@expression" },
@@ -114,6 +120,7 @@ export default defineLanguage({
       [/%r\{/, "regex", "@braceRegex"],
       [/%r\((?:[^()\\]|\\.|\((?:[^()\\]|\\.|\([^()]*\))*\))*\)[imxo]*/, "regex"],
       [/%r([!|/,])(?:(?!\1)[^\\]|\\.)*\1[imxo]*/, "regex"],
+      ...symbolList,
       ...percent,
       [/\/(?<=(?:^|[=(,[{|&!~;:]|<<|\b(?:if|unless|when|and|or|not|while|until|return|match|split|gsub|sub|scan)|[a-z_][?!]?(?=\s))\s{0,20}\/)(?![ =])/, "regex", "@regex"],
     ],
@@ -124,6 +131,7 @@ export default defineLanguage({
     single: quoted("'", { multiline: true, escapes: /\\[\\']/ }),
     backticks: quoted("`", { multiline: true, extra: [INTERPOLATION] }),
     ...percentStates,
+    ...symbolStates,
     symbolString: [[/"/, "symbol", "@pop"], INTERPOLATION, [/\\./, "escape"], [/[^"\\#]+|#/, "symbol"]],
     braceRegex: [[/\}[imxounse]*/, "regex", "@pop"], [/\{/, "regex", "@braceRegex"], INTERPOLATION, [/\\./, "escape"], [/[^{}\\#]+|#/, "regex"]],
     regex: [

@@ -60,7 +60,9 @@ export default defineLanguage({
       [/(?:from|to)(?=\s*[,{])|\d+(?:\.\d+)?%/, ""],
       [/[+-]?\d*n(?:\s*[+-]\s*\d+)?(?![\w-])|\d+/, "number"],
       [new RegExp(String.raw`${IDENTIFIER}|\*`, "u"), "css-tag"],
-      [/[>+~&]/, "operator"],
+      // Selector anidado: & > .hijo
+      [/&/, "css-tag"],
+      [/[>+~]/, "operator"],
       [/[(),;]/, "punctuation"],
     ],
     attribute: [
@@ -88,9 +90,17 @@ export default defineLanguage({
       { include: "@comments" },
       [/(?=[;{}])/, "", "@pop"],
       [/(?:and|or|not|only)\b/, "operator"],
+      // @supports selector(:has(a))
+      [/(selector)(\()/, ["css-function", "punctuation"], "@selectorArg"],
       [/([a-zA-Z][\w-]*)(?=\s*[:)<>=])/, "css-property"],
       [/:/, "css-punctuation"],
       { include: "@values" },
+    ],
+    selectorArg: [
+      [/\)/, "punctuation", "@pop"],
+      [/\(/, "punctuation", "@selectorArg"],
+      [/(?=[;{}])/, "", "@pop"],
+      { include: "@selectors" },
     ],
     // Directivas de Tailwind. Las demás (@theme, @plugin, @config...) se leen como cualquier regla con @
     tailwind: [

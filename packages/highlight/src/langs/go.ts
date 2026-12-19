@@ -10,7 +10,7 @@ export default defineLanguage({
     keywords: ["if", "else", "for", "range", "switch", "case", "default", "return", "break", "continue", "goto",
       "fallthrough", "go", "defer", "select"],
     storage: ["var", "const", "type", "func", "struct", "interface", "map", "chan", "package"],
-    primitives: ["string", "bool", "byte", "rune", "error", "any", "comparable", "uintptr", "int", "int8", "int16", "int32", "int64", "uint",
+    primitives: ["string", "bool", "byte", "rune", "error", "uintptr", "int", "int8", "int16", "int32", "int64", "uint",
       "uint8", "uint16", "uint32", "uint64", "float32", "float64", "complex64", "complex128"],
     constants: ["true", "false", "iota"],
     languageVars: ["nil"],

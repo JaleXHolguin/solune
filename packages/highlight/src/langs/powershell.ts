@@ -3,7 +3,7 @@ import { defineLanguage, type Rule } from "../define/index.ts";
 /** $x, ${x}, $env:PATH, $true. Lo usan el código y los strings con comillas dobles. */
 const variables: Rule[] = [
   [/(\$)(true|false|null)\b/, ["constant", "language-variable"]],
-  [/\$(?:PS\w+|(?:_|args|input|Matches|LASTEXITCODE|MyInvocation|Host|HOME|PID|PWD|PROFILE|ErrorActionPreference)\b|[$?^])/, "constant-variable"],
+  [/\$(?:PS\w+|(?:_|this|args|input|Matches|LASTEXITCODE|MyInvocation|Host|HOME|PID|PWD|PROFILE|ErrorActionPreference)\b|[$?^])/, "constant-variable"],
   [/(\$)(script|global|local|private|using|env|function|variable)(:)(\w+)/, ["variable", "storage", "variable", "variable"]],
   [/\$\{[^}]*\}?/, "variable"],
   [/\$\w+/, "variable"],
@@ -22,13 +22,15 @@ export default defineLanguage({
   states: {
     root: [
       [/<#/, "comment", "@comment"],
+      // #Requires -Version 7 -Modules Az
+      [/^(#)(requires)\b/, ["keyword", "keyword"], "@requires"],
       [/#.*/, "comment"],
       { include: "@strings" },
       [/(function|filter|workflow)(\s+)((?:script:|global:)?[\w:-]+)/, ["storage", "", "function"]],
       [/(class|enum)(\s+)(\w+)/, ["storage", "", "function"]],
       [/\[(?=(?:Parameter|CmdletBinding|Alias|Validate\w+|AllowNull|AllowEmpty\w+|OutputType|Diagnostics\.\w+|SuppressMessage\w*|DllImport|ArgumentCompleter|Supports\w+)\s*\()/, "punctuation", "@attribute"],
       // [tipo]
-      [/(\[)([A-Za-z_][\w.]*)(?=[\]\[,(])(?<!\$\w+\[.*)/, ["punctuation", "storage"]],
+      [/(\[)([A-Za-z_][\w.]*)(?=[\]\[,(])(?<!\$\w+\[[\w.]*)/, ["punctuation", "storage"]],
       ...variables,
       [/(?<=[\w)\]}])(?<!(?:^|\s)-?[A-Za-z][\w.]*)(\.)([A-Za-z_][\w.]*)/, ["member", "member"]],
       [/(::)([A-Za-z_]\w*)/, ["punctuation", ""]],
@@ -49,6 +51,7 @@ export default defineLanguage({
       [/[-+*/%=!]+/, "operator"],
       [/[()[\]{};:.]/, "punctuation"],
     ],
+    requires: [[/$/, "", "@pop"], [/-\w+/, "storage"], [/[^\s,]+/, "parameter"], [/,/, "punctuation"]],
     comment: [
       [/#>/, "comment", "@pop"],
       [/^(\s*\.)(\w+)/, ["comment", "operator"]],

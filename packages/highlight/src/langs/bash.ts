@@ -43,7 +43,10 @@ const parameter = (
     [/$/, "", "@pop"],
     ...(base === "string" ? [{ include: "@stringVariables" } as const] : []),
     { include: "@expansions" },
-    [/[^}$"'\\\x60]+/, "string"],
+    // ${ENV:-dev}: Shiki pinta las palabras del valor como variables
+    [/[\w.-]+/, "variable"],
+    [/\//, "operator"],
+    [/[^}$"'\\\x60\w./-]+/, "string"],
   ],
   [`${name}Pattern`]: [
     [/\}/, brace, "@pop"],
@@ -155,6 +158,8 @@ export default defineLanguage({
     array: [
       { include: "@comments" },
       [/\)/, "punctuation", "@pop"],
+      // Clave de un array asociativo: ([rojo]=...)
+      [/(\[)([^\]\s$]{1,100})(\])(=)/, ["punctuation", "attribute", "punctuation", "operator"]],
       [/\d+(?:\.\d+)*(?=[\s)]|$)/, "number"],
       { include: "@words" },
     ],
@@ -210,7 +215,7 @@ export default defineLanguage({
       [/\)\)/, "punctuation", "@pop"],
       [/\(/, "punctuation", "@arithmeticGroup"],
       { include: "@expansions" },
-      [/\d+/, "number"],
+      [/0[xX][\da-fA-F]+|\d+(?:#\w+)?/, "number"],
       [/[a-zA-Z_]\w*/, "variable"],
       [/[-+*/%<>=!&|^~?:,]+/, "operator"],
       [/[[\]]/, "punctuation"],
@@ -243,7 +248,8 @@ export default defineLanguage({
     expansions: [
       [/\\./, "escape"],
       [/"/, "string-punctuation", "@dstring"],
-      [/\$?'/, "string-punctuation", "@sstring"],
+      [/\$'/, "string-punctuation", "@ansiString"],
+      [/'/, "string-punctuation", "@sstring"],
       [/`/, "string-punctuation", "@backticks"],
       { include: "@variables" },
       [/\$/, ""],
@@ -279,5 +285,7 @@ export default defineLanguage({
     stringSubshell: [[/\)/, "string", "@pop"], { include: "@root" }],
     ...parameter("stringParameter", "string", "shell-expansion-brace"),
     sstring: [[/'/, "string-punctuation", "@pop"], [/[^']+/, "string"]],
+    // $'\n\t': los escapes de C sí cuentan
+    ansiString: [[/'/, "string-punctuation", "@pop"], [/\\(?:x[\da-fA-F]{1,2}|u[\da-fA-F]{1,8}|[0-7]{1,3}|c.|.)/, "escape"], [/[^'\\]+/, "string"]],
   },
 });

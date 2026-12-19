@@ -1,5 +1,5 @@
 def self.crear(datos)
-//  ^^^^ language-variable
+//  ^^^^ function
 //       ^^^^^ function
 //             ^^^^^ function-parameter
 x = :"a_#{b}_c"

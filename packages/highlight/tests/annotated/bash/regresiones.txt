@@ -11,13 +11,16 @@ for ((i=0; i<4; i++)); do
 //              ^^^^^^^ variable
 //                        ^ number
 //                          ^^ operator
-//                            ^^^^^^^^^^^^^ string
+//                            ^^^^^^^^ variable
+//                                    ^ operator
+//                                     ^^^^ variable
 done
 // <- keyword
 value=${missing:-$(printf %s hello)/a-b}
 //      ^^^^^^^ variable
 //                 ^^^^^^ shell-builtin
-//                                 ^^^^ string
+//                                 ^ operator
+//                                  ^^^ variable
 [[ $value =~ ^(foo|bar)[0-9]+$ ]] && echo yes
 //        ^^ operator
 //           ^^^^^^^^^^^^^^^^^ regex

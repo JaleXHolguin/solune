@@ -16,7 +16,7 @@ $gap: 1rem;
 </style>
 <style data-demo=" lang=scss">
 .wide { & .item { width: 100%; } }
-//      ^ operator
+//      ^ css-tag
 //                ^^^^^ css-property
 </style>
 <style.Widget {banner}><p>Hola</p></style.Widget>

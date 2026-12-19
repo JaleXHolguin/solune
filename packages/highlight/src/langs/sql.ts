@@ -24,12 +24,25 @@ export default defineLanguage({
       "uuid", "blob", "clob", "nchar", "enum", "unsigned", "modulus", "remainder", "concurrently", "refresh", "only", 
       "nulls", "collate", "temp", "generated", "always", "stored", "restart", "increment", "deferrable", "initially", "deferred", "immediate", "preceding", "following",
       "unbounded", "no", "minvalue", "maxvalue", "security", "definer", "invoker", "copy", "vacuum", "pragma", "duplicate", "autoincrement", "auto_increment", "immutable", "stable", "volatile", "returning", "materialized", "setof", "inherits", "any", "strict", "extension", "hash", "do", "exception", "perform", "raise", "lateral", "filter", "window",
-      "explain", "analyze"],
+      "explain", "analyze",
+      // T-SQL: manejo de errores, transacciones y pistas de bloqueo
+      "try", "catch", "throw", "save", "tran", "level", "read", "repeatable", "committed", "uncommitted", "serializable",
+      "snapshot", "xact_abort", "nocount", "off", "updlock", "rowlock", "holdlock", "nolock", "tablock", "tablockx",
+      "paglock", "readpast", "xlock", "waitfor", "delay", "print", "goto", "break", "continue", "proc", "nonclustered",
+      "clustered", "include", "uniqueidentifier", "datetime2", "datetimeoffset", "varbinary", "sysname",
+      // MySQL y SQLite: solo las que Shiki también pinta como palabra clave
+      "ifnull", "date_format", "locate", "changes", "match"],
     constants: ["true", "false"],
     functions: ["count", "sum", "avg", "min", "max", "coalesce", "cast", "convert", "upper", "lower", "substring", "trim",
       "concat", "length", "len", "now", "getdate", "abs", "round", "floor", "ceiling", "power", "sqrt", "row_number", "rank",
       "dense_rank", "ntile", "lag", "lead", "nullif", "isnull", "replace", "left", "right", "current_timestamp",
-      "current_date", "current_user", "generate_series", "string_agg", "array_agg", "stuff", "ltrim", "rtrim", "reverse", "year", "month", "day"],
+      "current_date", "current_user", "generate_series", "string_agg", "array_agg", "stuff", "ltrim", "rtrim", "reverse", "year", "month", "day",
+      // T-SQL
+      "error_message", "error_number", "error_severity", "error_state", "error_procedure", "error_line", "xact_state",
+      "sysutcdatetime", "sysdatetime", "sysdatetimeoffset", "getutcdate", "dateadd", "datediff", "datename", "datepart",
+      "eomonth", "scope_identity", "ident_current", "object_id", "object_name", "db_name", "newid", "iif", "choose",
+      "isjson", "json_value", "json_query", "format", "charindex", "patindex", "quotename", "replicate", "string_split",
+      "try_cast", "try_convert", "try_parse", "parse"],
   },
   states: {
     root: [
@@ -39,7 +52,7 @@ export default defineLanguage({
       [/comment(?=\s+on\b)/, "storage"],
       [/"[^"]*"?|`[^`]*`?/, "string"],
       // create function nombre
-      [/^(\s*)(create(?:\s+or\s+replace)?|drop|alter)(\s+)(aggregate|conversion|database|domain|function|group|(?:unique\s+)?index|language|operator|rule|schema|sequence|table|tablespace|trigger|type|user|view)(\s+)(?!if\b)([\w$]+)/,
+      [/^(\s*)(create(?:\s+or\s+replace)?|drop|alter)(\s+)(aggregate|conversion|database|domain|function|group|(?:unique\s+)?index|language|operator|rule|schema|sequence|table|tablespace|trigger|type|user|view)(\s+)(?!if\b)([\w$]+|`[^`\n]{1,100}`)/,
         ["", "storage", "", "storage", "", "function"]],
       // tabla.columna
       [/[a-z_][\w$]*(?=\.)|(?<=\.)[a-z_][\w$]*/, "constant"],

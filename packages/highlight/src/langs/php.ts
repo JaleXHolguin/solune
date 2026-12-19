@@ -38,6 +38,8 @@ export default defineLanguage({
       [/(function)(\s+)(&?)(__\w+)/, ["storage", "", "storage", "builtin-function"]],
       [/(function)(\s+)(&?)(\w+)/, ["storage", "", "storage", "function"]],
       [/(const)(\s+)(?:(string|int|bool|array|float)(\s+))?(\w+)/, ["storage", "", "storage", "", ""]],
+      // Casos de un enum: case Activo = 'activo';
+      [/(case)(\s+)(\w+)(?=\s*[=;])/, ["keyword", "", "enum-case"]],
       [/\((?<=\bfunction\s{1,9}&?\w{1,80}\()/, "punctuation", "@parameters"],
       { include: "@expression" },
     ],
@@ -115,11 +117,20 @@ export default defineLanguage({
       [/[a-zA-Z_\xC0-\u{10FFFF}]\w*/u, { cases: {
         "@keywords": "keyword", "@storage": "storage", "@types": "native-type", "@functions": "builtin-function", "@operators": "type-operator", "@constants": "constant", "@default": "library-class",
       } }],
+      // fn($x) => $x * 2
+      [/(?<=\bfn\s{0,5}\([^()]{0,200}\)(?:\s{0,5}:\s{0,5}\??[\w\\|]{1,60})?\s{0,20})=>/, "storage"],
       [/=>|\.{3}|\.=?|\?\??=?|(?<=\)\s{0,20}):|&(?=\$)|\+\+|--/, "type-operator"],
       [/[=<>!&|+\-*/%^~@]+/, "operator"],
       [/[()[\]{},;:\\]/, "punctuation"],
     ],
-    attribute: [[/\]/, "", "@pop"], [/\[/, "punctuation", "@group"], [/\w+(?=\s*[(\],\\])/, "library-type"], { include: "@expression" }],
+    attribute: [
+      [/\]/, "", "@pop"],
+      [/\[/, "punctuation", "@group"],
+      // #[Route('/u', methods: ['GET'])]
+      [/(\w+)(\s*)(:)(?!:)/, ["attribute", "", "punctuation"]],
+      [/\w+(?=\s*[(\],\\])/, "library-type"],
+      { include: "@expression" },
+    ],
     group: [[/\]/, "punctuation", "@pop"], [/\[/, "punctuation", "@group"], { include: "@expression" }],
     namespace: [[/(?=[;{])|$/, "", "@pop"], [/[\w\\]+/, "type"]],
     imports: [
@@ -141,7 +152,7 @@ export default defineLanguage({
     ],
 
     strings: [
-      [/(<<<\s*)(["']?)(\w+)(\2)$/, "storage", "@heredoc.$3"],
+      [/(<<<\s*)(["']?)(\w+)(\2)$/, ["string-punctuation", "string-punctuation", "system-operator", "string-punctuation"], "@heredoc.$3"],
       [/"/, "string-punctuation", "@double"],
       // Los patrones de preg_* van entre comillas simples: '/a+/i'
       [/'([/~#])(?:[^'\\]|\\.)+\1[imsxuADU]*'/, "regex"],
@@ -155,7 +166,7 @@ export default defineLanguage({
       { include: "@embedded" },
       [/[^"\\${]+|[\\${]/, "string"],
     ],
-    heredoc: [["^\\s*$1\\b", "storage", "@pop"], { include: "@embedded" }, [/[^${]+|[${]/, "string"]],
+    heredoc: [["^\\s*$1\\b", "system-operator", "@pop"], { include: "@embedded" }, [/[^${]+|[${]/, "string"]],
     embedded: [
       [/\{(?=\$)/, "string", "@interpolation"],
       [/(\$\w+)(->)(\w+)/, ["variable", "type-operator", "variable"]],
