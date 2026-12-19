@@ -30,7 +30,7 @@ Solune is a family of small libraries for the web. They ship no runtime dependen
 
 | Package | What it does | |
 |---|---|---|
-| [`@solune/highlight`](packages/highlight) | Syntax highlighter with the Shiki themes as CSS variables. 35 languages, 64 themes, no `await`. | [README](packages/highlight/README.md) · [npm](https://www.npmjs.com/package/@solune/highlight) |
+| [`@solune/highlight`](packages/highlight) | Syntax highlighter with the Shiki themes as CSS variables. 40 languages, 64 themes, no `await`. | [README](packages/highlight/README.md) · [npm](https://www.npmjs.com/package/@solune/highlight) |
 
 ## `@solune/highlight` at a glance
 
@@ -50,9 +50,9 @@ hl.html('const greet = (name: string) => `Hi, ${name}`;', { lang: "tsx" });
 ```
 
 - **No `await`.** No WASM either: it runs on the server, in the browser, in React Server Components and on the Edge.
-- **Light.** A 2.8 KB engine, and languages of 1.6 KB on average (gzip). You load only the ones you use.
+- **Light.** A 2.8 KB engine, and languages of 1.7 KB on average (gzip). You load only the ones you use.
 - **Shiki's look.** With the same theme, at least 95 % of the characters get the same color in the main themes.
-- **Fast.** The first call is 15 to 130 times faster than Shiki's; [see the benchmarks](https://solune-highlight.vercel.app/en/benchmarks/).
+- **Fast.** The first call is 14 to 130 times faster than Shiki's; [see the benchmarks](https://solune-highlight.vercel.app/en/benchmarks/).
 - **Themes in CSS.** 64 themes and 17 light/dark pairs. Change a color with one line, or build your own pair in the [theme maker](https://solune-highlight.vercel.app/en/themes/).
 
 ## Repository

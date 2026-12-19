@@ -5,7 +5,7 @@
 Resaltador de sintaxis **liviano y síncrono**, con los temas de Shiki convertidos a variables CSS.
 
 - **Síncrono:** sin `await` y sin WASM. Sirve en el servidor, en el navegador y en React Server Components.
-- **Liviano:** motor de 2,8 KB y lenguajes de 1,6 KB de media (gzip). Cargas solo los que usas.
+- **Liviano:** motor de 2,8 KB y lenguajes de 1,7 KB de media (gzip). Cargas solo los que usas.
 - **Parecido a Shiki:** con el mismo tema, coincide el color de al menos el 95 % de los caracteres en los temas principales, con [unas pocas excepciones](#parecido-con-shiki).
 - **Temas en CSS:** cambias un color con una línea, sin JavaScript.
 - **Sin dependencias.**
@@ -147,7 +147,7 @@ Faltan los temas de Shiki con licencia no permisiva (`aurora-x`). Los avisos de 
 
 ## Lenguajes
 
-`astro`, `bash`, `c`, `cpp`, `csharp`, `css`, `diff`, `dockerfile`, `go`, `graphql`, `html`, `ini`, `java`, `javascript`, `json`, `jsonc`, `jsx`, `kotlin`, `lua`, `markdown`, `mdx`, `php`, `powershell`, `python`, `ruby`, `rust`, `scss`, `sql`, `svelte`, `toml`, `tsx`, `typescript`, `vue`, `xml`, `yaml`.
+`astro`, `bash`, `c`, `cpp`, `csharp`, `css`, `dart`, `diff`, `dockerfile`, `elixir`, `go`, `graphql`, `haskell`, `html`, `ini`, `java`, `javascript`, `json`, `jsonc`, `jsx`, `kotlin`, `lua`, `markdown`, `mdx`, `php`, `powershell`, `python`, `ruby`, `rust`, `scss`, `sql`, `svelte`, `swift`, `toml`, `tsx`, `typescript`, `vue`, `xml`, `yaml`, `zig`.
 
 Se importan por nombre: `@solune/highlight/langs/rust`. Cada uno reconoce sus alias habituales (`ts`, `py`, `sh`, `yml`...). `css` y `scss` entienden las directivas de Tailwind.
 
@@ -188,28 +188,28 @@ Shiki se mide en su configuración más rápida sin `await`: motor de regex en J
 
 | Entorno | Solune | Shiki | highlight.js | Prism | Frente a Shiki |
 |---|---|---|---|---|---|
-| node 24.21.0 | 7,3 | 233 | 19 | 8,8 | 32× |
-| chrome 159.0.8154.59 | 5,9 | 118 | 12 | 4,7 | 20× |
-| firefox 159.0 | 11 | 171 | 18 | 9,7 | 15× |
-| webkit 27.2 | 6,0 | 782 | 13 | 4,0 | 130× |
+| node 24.21.0 | 6,8 | 208 | 18 | 8,2 | 31× |
+| chrome 159.0.8154.108 | 5,9 | 126 | 12 | 4,5 | 21× |
+| firefox 159.0 | 12 | 166 | 19 | 7,7 | 14× |
+| webkit 27.2 | 6,0 | 785 | 13 | 4,0 | 131× |
 
 **Caliente, tsx** (200 líneas, en ms)
 
 | Entorno | Solune | Shiki | highlight.js | Prism | Frente a Shiki |
 |---|---|---|---|---|---|
-| node 24.21.0 | 0,6 | 3,0 | 1,6 | 0,8 | 4,8× |
-| chrome 159.0.8154.59 | 0,3 | 2,1 | 1,1 | 0,6 | 6,1× |
-| firefox 159.0 | 0,6 | 2,8 | 1,6 | 0,7 | 4,4× |
-| webkit 27.2 | 0,5 | 2,3 | 1,5 | 0,7 | 4,7× |
+| node 24.21.0 | 0,5 | 2,5 | 1,5 | 0,6 | 5,3× |
+| chrome 159.0.8154.108 | 0,3 | 2,1 | 1,1 | 0,6 | 6,1× |
+| firefox 159.0 | 0,6 | 2,7 | 1,6 | 0,7 | 4,6× |
+| webkit 27.2 | 0,5 | 2,4 | 1,5 | 0,7 | 4,7× |
 
 **Página de docs, 20 bloques** (1170 líneas, en ms)
 
 | Entorno | Solune | Shiki | highlight.js | Prism | Frente a Shiki |
 |---|---|---|---|---|---|
-| node 24.21.0 | 20 | 581 | 38 | 30 | 30× |
-| chrome 159.0.8154.59 | 15 | 369 | 30 | 16 | 25× |
-| firefox 159.0 | 32 | 533 | 41 | 27 | 17× |
-| webkit 27.2 | 15 | 1571 | 31 | 14 | 105× |
+| node 24.21.0 | 19 | 546 | 36 | 29 | 29× |
+| chrome 159.0.8154.108 | 15 | 381 | 32 | 16 | 25× |
+| firefox 159.0 | 34 | 537 | 42 | 30 | 16× |
+| webkit 27.2 | 15 | 1596 | 31 | 14 | 106× |
 
 Mediana de 9 corridas.
 
@@ -224,15 +224,18 @@ Porcentaje de caracteres con el mismo color y estilo, sin contar espacios, en c�
 | Lenguaje | github-light | one-dark-pro | dark-plus | catppuccin-mocha |
 |---|---|---|---|---|
 | astro | 98,3 | 97,5 | 99,3 | 98,0 |
-| bash | 98,4 | 97,4 | 98,6 | 94,7 |
+| bash | 98,6 | 97,6 | 98,7 | 94,8 |
 | c | 99,6 | 96,9 | 96,7 | 99,1 |
-| cpp | 98,6 | 96,2 | 98,3 | 97,5 |
+| cpp | 98,6 | 96,3 | 98,4 | 97,3 |
 | csharp | 99,2 | 98,7 | 97,6 | 98,2 |
 | css | 98,5 | 98,1 | 99,1 | 97,4 |
+| dart | 99,1 | 98,0 | 99,6 | 96,2 |
 | diff | 97,5 | 100,0 | 100,0 | 98,9 |
 | dockerfile | 100,0 | 97,3 | 99,9 | 99,9 |
-| go | 98,5 | 97,5 | 97,2 | 99,4 |
+| elixir | 99,1 | 97,7 | 98,9 | 98,2 |
+| go | 98,5 | 97,6 | 97,2 | 99,4 |
 | graphql | 95,9 | 96,4 | 96,0 | 90,2 |
+| haskell | 99,8 | 99,9 | 99,0 | 96,2 |
 | html | 99,8 | 99,3 | 99,8 | 97,4 |
 | ini | 100,0 | 100,0 | 100,0 | 96,4 |
 | java | 98,0 | 97,4 | 97,9 | 96,9 |
@@ -245,21 +248,23 @@ Porcentaje de caracteres con el mismo color y estilo, sin contar espacios, en c�
 | markdown | 97,9 | 97,0 | 98,5 | 97,1 |
 | mdx | 81,8 | 75,2 | 82,2 | 77,1 |
 | php | 96,8 | 98,6 | 98,6 | 96,2 |
-| powershell | 98,9 | 96,1 | 98,0 | 98,0 |
+| powershell | 99,0 | 96,1 | 97,9 | 98,0 |
 | python | 99,6 | 98,9 | 99,4 | 95,8 |
-| ruby | 97,8 | 95,7 | 98,0 | 97,5 |
+| ruby | 97,9 | 95,8 | 98,1 | 97,5 |
 | rust | 99,9 | 99,7 | 99,8 | 97,3 |
 | scss | 97,0 | 97,2 | 96,4 | 95,1 |
-| sql | 96,8 | 96,5 | 92,9 | 92,5 |
+| sql | 96,8 | 96,5 | 92,9 | 92,6 |
 | svelte | 98,7 | 97,8 | 99,0 | 96,8 |
+| swift | 97,5 | 94,5 | 97,1 | 97,0 |
 | toml | 100,0 | 100,0 | 100,0 | 99,9 |
 | tsx | 99,1 | 99,0 | 99,0 | 94,2 |
 | typescript | 99,4 | 97,1 | 98,9 | 94,6 |
 | vue | 98,2 | 97,9 | 98,5 | 96,9 |
 | xml | 99,9 | 99,9 | 99,9 | 99,9 |
 | yaml | 99,9 | 99,9 | 99,9 | 99,9 |
+| zig | 100,0 | 100,0 | 99,9 | 99,0 |
 
-- **Excepciones:** en `catppuccin-mocha`, siete lenguajes (javascript, typescript, jsx, tsx, bash, graphql y scss) tienen una meta de 90 %. Ese tema usa matices que dependen del contexto.
+- **Excepciones:** en `catppuccin-mocha`, siete lenguajes (javascript, typescript, jsx, tsx, bash, graphql y scss) tienen una meta de 90 %. Ese tema usa matices que dependen del contexto. En `one-dark-pro`, `swift` tiene una meta de 93 %: el tema pone los parámetros en cursiva y con el color de las funciones, y ningún token tiene esa combinación.
 - **`mdx`:** la diferencia es intencional. En `.mdx`, Shiki pinta la negrita y la cursiva como texto normal, y los enlaces como strings. Solune resalta ese texto igual que en `.md`.
 - **`sql`:** también es intencional. Shiki deja sin color `true`, `false` y lo que va dentro de `ARRAY[...]`, y Solune lo resalta.
 - **Con archivos que no se usaron al escribir las reglas** el resultado es parecido en casi todos. Los más bajos son `scss` en `catppuccin-mocha` (90 a 92 %) y `sql` (93 a 95 %).

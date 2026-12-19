@@ -17,7 +17,7 @@ const lang = "es";
 const { line, outputs, picked } = home(lang);
 const heroSamples = SAMPLES[lang].slice(0, 4);
 ---
-<Page title="Solune Highlight: resalta código sin await" description="Resaltador de sintaxis síncrono de 2,8 KB, con 35 lenguajes y los 64 temas de Shiki como variables CSS." page="home">
+<Page title="Solune Highlight: resalta código sin await" description="Resaltador de sintaxis síncrono de 2,8 KB, con 40 lenguajes y los 64 temas de Shiki como variables CSS." page="home">
   <section class="hero">
     <div class="hero-text rise">
       <h1>Resalta código sin <s>await</s></h1>
@@ -60,7 +60,7 @@ const heroSamples = SAMPLES[lang].slice(0, 4);
   </section>
 
   <section class="block">
-    <div class="head"><h2>35 lenguajes, 1,6 KB de media</h2><p>Importas solo los que usas. Elige uno para abrirlo en el playground.</p></div>
+    <div class="head"><h2>{langs.length} lenguajes, 1,7 KB de media</h2><p>Importas solo los que usas. Elige uno para abrirlo en el playground.</p></div>
     <ul class="langs">{langs.map((l) => <li><a href={href(lang, "playground", `#${l}`)}>{l}</a></li>)}</ul>
   </section>
 </Page>

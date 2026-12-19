@@ -1,6 +1,6 @@
 {
   "name": "@solune/highlight",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Light, synchronous syntax highlighter that uses the Shiki themes as CSS variables",
   "type": "module",
   "license": "MIT",
