@@ -1,0 +1,62 @@
+import Foundation
+// <- keyword
+//     ^^^^^^^^^^ type
+@MainActor final class Store: ObservableObject, Sendable {
+// <- storage
+//         ^^^^^ storage
+//               ^^^^^ storage
+//                     ^^^^^ type
+//                            ^^^^^^^^^^^^^^^^ type
+//                                              ^^^^^^^^ library-class
+  func load<T: Decodable>(_ url: URL, as type: T.Type) async throws -> [String: T] {
+//^^^^ storage
+//     ^^^^ function
+//          ^ language-variable
+//             ^^^^^^^^^ library-class
+//                        ^ function
+//                          ^^^ function-parameter
+//                               ^^^ library-class
+//                                    ^^ function
+//                                       ^^^^ function-parameter
+//                                               ^^^^ keyword
+//                                                     ^^^^^ storage
+//                                                           ^^^^^^ storage
+//                                                                      ^^^^^^ library-class
+    let x = foo.bar(1.5, label: true)
+//  ^^^ storage
+//              ^^^ library-method
+//                  ^^^ number
+//                       ^^^^^ library-method
+//                              ^^^^ constant
+    items.map { $0 + 1 }
+//        ^^^ builtin-function
+//              ^^ language-variable
+//                   ^ number
+    print("hola \(name) \n")
+//  ^^^^^ builtin-function
+//         ^^^^ string
+//              ^^ interpolation
+//                    ^ interpolation
+//                      ^^ escape
+    return [:]
+//  ^^^^^^ keyword
+  }
+}
+enum E { case a, b(Int) }
+// <- storage
+//   ^ type
+//       ^^^^ storage
+//            ^ constant-variable
+//               ^ constant-variable
+//                 ^^^ library-class
+let r = #"crudo \(no)"#
+// <- storage
+//        ^^^^^^^^^^^ string
+self.count = items.count
+// <- language-variable
+//   ^^^^^ constant-variable
+//                 ^^^^^ constant-variable
+/* uno /* dos */ tres */ let z = nil
+// <- comment
+//                       ^^^ storage
+//                               ^^^ constant

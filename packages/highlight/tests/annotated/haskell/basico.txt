@@ -1,0 +1,55 @@
+{-# LANGUAGE OverloadedStrings #-}
+//  ^^^^^^^^ storage
+//           ^^^^^^^^^^^^^^^^^ storage
+module Data.Forma (Forma(..), area) where
+// <- storage
+//     ^^^^^^^^^^ haskell-namespace
+//                 ^^^^^ haskell-type
+//                       ^^ variable
+//                            ^^^^ function
+//                                  ^^^^^ storage
+import qualified Data.Map as M
+// <- storage
+//     ^^^^^^^^^ storage
+//               ^^^^^^^^ haskell-namespace
+//                        ^^ storage
+//                           ^ haskell-namespace
+data Forma = Circulo Double | Rect { ancho :: Int }
+// <- storage
+//   ^^^^^ haskell-type
+//           ^^^^^^^ haskell-constructor
+//                   ^^^^^^ haskell-type
+//                            ^^^^ haskell-constructor
+//                                   ^^^^^ variable
+//                                            ^^^ haskell-type
+  deriving (Show, Eq)
+//^^^^^^^^ storage
+//          ^^^^ haskell-type
+//                ^^ haskell-type
+area :: Num a => Forma -> M.Map k a
+// <- function
+//      ^^^ haskell-type
+//          ^ haskell-type-variable
+//               ^^^^^ haskell-type
+//                        ^^ haskell-namespace
+//                          ^^^ haskell-type
+//                              ^ haskell-type-variable
+//                                ^ haskell-type-variable
+area (Circulo r) = pi * r `div` 2
+//    ^^^^^^^ haskell-constructor
+//                              ^ number
+main = do
+//     ^^ keyword
+  let c = 'x' : "a\tb"
+//^^^ storage
+//         ^ string
+//               ^ string
+//                ^^ escape
+//                  ^ string
+  r { ancho = 0x1F }
+//    ^^^^^ variable
+//            ^^^^ number
+{- bloque {- anidado -} -}
+// <- comment
+-- comentario
+// <- comment

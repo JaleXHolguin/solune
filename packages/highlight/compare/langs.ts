@@ -5,10 +5,13 @@ import c from "../src/langs/c.ts";
 import cpp from "../src/langs/cpp.ts";
 import csharp from "../src/langs/csharp.ts";
 import css from "../src/langs/css.ts";
+import dart from "../src/langs/dart.ts";
 import diff from "../src/langs/diff.ts";
 import dockerfile from "../src/langs/dockerfile.ts";
+import elixir from "../src/langs/elixir.ts";
 import go from "../src/langs/go.ts";
 import graphql from "../src/langs/graphql.ts";
+import haskell from "../src/langs/haskell.ts";
 import html from "../src/langs/html.ts";
 import ini from "../src/langs/ini.ts";
 import java from "../src/langs/java.ts";
@@ -28,12 +31,14 @@ import rust from "../src/langs/rust.ts";
 import scss from "../src/langs/scss.ts";
 import sql from "../src/langs/sql.ts";
 import svelte from "../src/langs/svelte.ts";
+import swift from "../src/langs/swift.ts";
 import toml from "../src/langs/toml.ts";
 import tsx from "../src/langs/tsx.ts";
 import typescript from "../src/langs/typescript.ts";
 import vue from "../src/langs/vue.ts";
 import xml from "../src/langs/xml.ts";
 import yaml from "../src/langs/yaml.ts";
+import zig from "../src/langs/zig.ts";
 
 /** Lenguajes que Solune ya tiene. Shiki se carga con los mismos, para comparar en igualdad. */
 export const SOLUNE_LANGS: Language[] = [
@@ -42,4 +47,9 @@ export const SOLUNE_LANGS: Language[] = [
   python, go, rust, java, kotlin, csharp, ruby, php, c,
   cpp, powershell, scss, vue, svelte,
   lua, astro, mdx,
+  swift,
+  dart,
+  zig,
+  elixir,
+  haskell,
 ];

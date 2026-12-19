@@ -1,0 +1,58 @@
+import 'package:a/b.dart' as b;
+// <- storage
+//     ^^^^^^^^^^^^^^^^^^ string
+//                        ^^ keyword
+/// Usa [Foo] y `bar`.
+// <- comment
+//      ^^^^^ parameter
+//            ^ comment
+//              ^^^^^ variable
+//                   ^ comment
+@override
+// <- storage
+Future<List<int>> load(String url, {required int n}) async {
+// <- library-class
+//     ^^^^ library-class
+//          ^^^ library-class
+//                ^^^^ function
+//                     ^^^^^^ library-class
+//                                  ^^^^^^^^ storage
+//                                           ^^^ library-class
+//                                                   ^^^^^ keyword
+  final x = await http.get(Uri.parse('$base/x?q=${q.trim()}'));
+//^^^^^ storage
+//          ^^^^^ keyword
+//                     ^^^ function
+//                         ^^^ library-class
+//                             ^^^^^ function
+//                                   ^ string
+//                                    ^ interpolation
+//                                     ^^^^ parameter
+//                                         ^^^^^ string
+//                                              ^^ interpolation
+//                                                ^ parameter
+//                                                  ^^^^ function
+//                                                        ^ interpolation
+//                                                         ^ string
+  return items.where((e) => e.ok ? true : null).toList();
+//^^^^^^ keyword
+//             ^^^^^ function
+//                               ^ system-operator
+//                                 ^^^^ language-variable
+//                                      ^ system-operator
+//                                        ^^^^ language-variable
+//                                              ^^^^^^ function
+}
+class _$Gen<T> extends Base with M implements I {}
+// <- storage
+//    ^^^^^ library-class
+//          ^ library-class
+//             ^^^^^^^ storage
+//                     ^^^^ library-class
+//                          ^^^^ storage
+//                               ^ library-class
+//                                 ^^^^^^^^^^ storage
+//                                            ^ library-class
+const r = r'sin $nada';
+// <- storage
+//        ^^^^^^^^^^^^ string

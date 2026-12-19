@@ -1,0 +1,132 @@
+import { defineLanguage, type Rule } from "../define/index.ts";
+import { NUMBER } from "./shared.ts";
+
+const IDENT = "[a-zA-Z_$][\\w$]*";
+
+// 'Hola $nombre, tienes ${n + 1}'
+const interpolations: Rule[] = [
+  [/\$\{/, "interpolation", "@interpolated"],
+  [/(\$)([a-zA-Z_]\w*)/, ["interpolation", "parameter"]],
+];
+const escapes: Rule[] = [[/\\(?:u\{[\da-fA-F]+\}|u[\da-fA-F]{4}|x[\da-fA-F]{2}|.)/, "escape"]];
+
+/** String de una línea: se cierra con su comilla o al final de la línea. */
+const line = (q: string): Rule[] => [
+  ...escapes,
+  ...interpolations,
+  [new RegExp(q), "string", "@pop"],
+  [/$/, "", "@pop"],
+  [new RegExp(`[^${q}\\\\$]+|\\$`), "string"],
+];
+const block = (q: string): Rule[] => [
+  ...escapes,
+  ...interpolations,
+  [new RegExp(q), "string", "@pop"],
+  [/[^'"\\$]+|['"$]/, "string"],
+];
+const raw = (q: string, multi: boolean): Rule[] => [
+  [new RegExp(q), "string", "@pop"],
+  ...(multi ? [] : [[/$/, "", "@pop"] as Rule]),
+  [/[^'"]+|['"]/, "string"],
+];
+
+// Referencias de la documentación: [Clase.metodo]   `codigo`
+const docRefs: Rule[] = [[/\[[^\]\n]{0,200}\]/, "parameter"], [/`[^`\n]{0,200}`/, "variable"]];
+
+const pick = (fallback: "" | "function" | "parameter") => ({
+  cases: {
+    "@keywords": "keyword", "@storage": "storage", "@modifiers": "storage", "@languageVars": "language-variable",
+    "@constants": "language-variable", "@classes": "library-class", "@default": fallback,
+  },
+}) as const;
+
+export default defineLanguage({
+  name: "dart",
+  words: {
+    keywords: ["if", "else", "for", "while", "do", "switch", "case", "default", "break", "continue", "return", "throw",
+      "rethrow", "try", "catch", "finally", "on", "async", "await", "yield", "sync", "assert", "in", "is", "as", "new",
+      "when"],
+    // Declaraciones e imports: Shiki los separa de las palabras de control
+    storage: ["var", "void", "dynamic", "get", "set", "import", "export", "library", "part", "of", "show", "hide",
+      "deferred", "class", "enum", "extends", "with", "implements", "mixin", "extension", "typedef", "abstract", "sealed",
+      "base", "interface", "operator"],
+    classes: ["int", "double", "num", "bool"],
+    modifiers: ["final", "const", "static", "late", "required", "external", "factory", "covariant"],
+    languageVars: ["this", "super"],
+    constants: ["true", "false", "null"],
+  },
+  states: {
+    root: [
+      // Código dentro de la documentación: bloque ``` o línea con sangría de cuatro espacios
+      [/\/\/\/ ?```.*/, "comment", "@docFence"],
+      [/(\/\/\/)( {4,}\S.*)/, ["comment", "variable"]],
+      [/\/\/\//, "comment", "@docLine"],
+      [/\/\/.*/, "comment"],
+      [/\/\*\*(?!\/)/, "comment", "@docBlock"],
+      [/\/\*/, "comment", "@comment"],
+      [/^#!.*/, "comment"],
+      { include: "@expression" },
+    ],
+    // Las referencias [Clase] de un comentario de documentación
+    docLine: [[/$/, "", "@pop"], ...docRefs, [/[^[`]+|[[`]/, "comment"]],
+    docFence: [
+      [/^\s*\/\/\/ ?```.*/, "comment", "@pop"],
+      [/^\s*\/\/\/ ?/, "comment"],
+      [/^(?!\s*\/\/\/)/, "", "@pop"],
+      [/.+/, "variable"],
+    ],
+    docBlock: [[/\*\//, "comment", "@pop"], ...docRefs, [/[^[`*]+|[[`*]/, "comment"]],
+    expression: [
+      [/r'''/, "string", "@rawSingleBlock"],
+      [/r"""/, "string", "@rawDoubleBlock"],
+      [/r'/, "string", "@rawSingle"],
+      [/r"/, "string", "@rawDouble"],
+      [/'''/, "string", "@singleBlock"],
+      [/"""/, "string", "@doubleBlock"],
+      [/'/, "string", "@single"],
+      [/"/, "string", "@double"],
+      [NUMBER, "number"],
+      [/@[a-zA-Z]\w*/, "storage"],
+      // Tipos: en Dart todo nombre con mayúscula inicial es una clase (también _$Generada)
+      [/_?\$?[A-Z][\w$]*/, "library-class"],
+      // Tras un punto, get o set son nombres: http.get(url)
+      [new RegExp(`(?<=\\.)${IDENT}(?=\\s{0,20}\\()`, "u"), "function"],
+      [new RegExp(`(?<=\\.)${IDENT}`, "u"), ""],
+      // map<T>(   nombre(
+      [new RegExp(`${IDENT}(?=\\s{0,20}(?:<[\\w\\s,.?<>]{0,200}>\\s{0,20})?\\()`, "u"), pick("function")],
+      [new RegExp(IDENT, "u"), pick("")],
+      [/=>/, "type-operator"],
+      // Argumentos de tipo: Map<String, int>
+      [/<(?=[\w\s,.?<>]{0,200}>)/, "", "@typeArgs"],
+      [/[;,.]/, "punctuation"],
+      [/[{}()[\]]/, ""],
+      [/\+\+|--/, "type-operator"],
+      [/\?\?=?|\?\.|[-+*/%~]=?|[=!]=?|&&|\|\||[<>]=?|[&|^]=?|!/, "operator"],
+      [/[?:]/, "system-operator"],
+    ],
+    typeArgs: [
+      [/>/, "", "@pop"],
+      [/</, "", "@typeArgs"],
+      [/[\s,.?]+/, ""],
+      [/(?=.)|$/, "", "@pop"],
+      { include: "@expression" },
+    ],
+    interpolated: [
+      [/\}/, "interpolation", "@pop"],
+      [/\{/, "", "@braces"],
+      // Dentro de ${...}, Shiki marca los nombres como parámetros
+      [new RegExp(`${IDENT}(?![\\w$]|\\s{0,20}\\()`, "u"), pick("parameter")],
+      { include: "@expression" },
+    ],
+    braces: [[/\}/, "", "@pop"], [/\{/, "", "@braces"], { include: "@expression" }],
+    single: line("'"),
+    double: line('"'),
+    singleBlock: block("'''"),
+    doubleBlock: block('"""'),
+    rawSingle: raw("'", false),
+    rawDouble: raw('"', false),
+    rawSingleBlock: raw("'''", true),
+    rawDoubleBlock: raw('"""', true),
+    comment: [[/\*\//, "comment", "@pop"], [/\/\*/, "comment", "@comment"], [/[^*/]+|[*/]/, "comment"]],
+  },
+});

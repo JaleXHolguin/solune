@@ -1,0 +1,25 @@
+defmodule MyApp.User do
+  @moduledoc """
+  Docs
+  """
+  use Ecto.Schema
+  alias MyApp.{Repo, Post}
+  @type t :: %__MODULE__{name: String.t()}
+  @max 10
+
+  def create(%{name: name} = attrs, opts \\ []) when is_binary(name) do
+    case Repo.insert(changeset(attrs)) do
+      {:ok, user} -> {:ok, user}
+      {:error, _} = err -> err
+    end
+  end
+
+  defp helper(x), do: x |> Enum.map(&(&1 * 2)) |> Enum.sum()
+  # comentario
+  def greet(name), do: "Hola #{name}!\n"
+  def re, do: ~r/ab+c/i
+  def sig, do: ~s(text) <> 'chars' <> ?a
+  def atoms, do: [:foo, :"quoted atom", true, nil, @max, __MODULE__, key: 1]
+  defmacro m(a), do: quote(do: unquote(a) + 0x1F + 1_000.5)
+  def anon, do: fn x, y -> x + y end
+end

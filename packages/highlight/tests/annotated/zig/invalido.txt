@@ -1,0 +1,8 @@
+const s = "sin cerrar
+// <- storage
+//    ^ field
+//        ^^^^^^^^^^^ string
+const ok = 1;
+// <- storage
+//    ^^ field
+//         ^ number

@@ -161,6 +161,13 @@ const defs = {
   "diff-header": { inherits: "keyword", scopes: "source.diff meta.diff.header.git", only: ["source.diff"] },
   "diff-from": { inherits: "deleted", scopes: "source.diff meta.diff.header.from-file", only: ["source.diff"] },
   "diff-to": { inherits: "inserted", scopes: "source.diff meta.diff.header.to-file", only: ["source.diff"] },
+  atom: { inherits: "constant-variable", scopes: "source.elixir constant.other.symbol.elixir", only: ["source.elixir"] },
+  "enum-case": { inherits: "constant-variable", scopes: "source.php meta.enum.body.php constant.enum.php", only: ["source.php"] },
+  "atom-key": { inherits: "constant", scopes: "source.elixir constant.other.keywords.elixir", only: ["source.elixir"] },
+  "haskell-type": { inherits: "type", scopes: "source.haskell meta.function.type-declaration.haskell storage.type.haskell", only: ["source.haskell"] },
+  "haskell-type-variable": { inherits: "parameter", scopes: "source.haskell meta.function.type-declaration.haskell variable.other.generic-type.haskell", only: ["source.haskell"] },
+  "haskell-namespace": { inherits: "namespace", scopes: "source.haskell meta.import.haskell entity.name.namespace.haskell", only: ["source.haskell"] },
+  "haskell-constructor": { inherits: "constant", scopes: "source.haskell constant.other.haskell", only: ["source.haskell"] },
 } satisfies Record<string, TokenDef>;
 
 export type TokenId = keyof typeof defs;

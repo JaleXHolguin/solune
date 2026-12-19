@@ -43,6 +43,11 @@ export const EXTENSIONS: Record<string, string[]> = {
   lua: [".lua"],
   astro: [".astro"],
   mdx: [".mdx"],
+  swift: [".swift"],
+  dart: [".dart"],
+  zig: [".zig"],
+  elixir: [".ex", ".exs"],
+  haskell: [".hs"],
 };
 export const LANGS = Object.keys(EXTENSIONS);
 
@@ -99,6 +104,21 @@ export const ONLY: Record<string, string[]> = {
   "satnaing/astro-paper": ["astro"],
   "withastro/starlight": ["astro", "mdx"],
   "mdx-js/mdx": ["mdx"],
+  "Alamofire/Alamofire": ["swift"],
+  "onevcat/Kingfisher": ["swift"],
+  "apple/swift-argument-parser": ["swift"],
+  "felangel/bloc": ["dart"],
+  "dart-lang/http": ["dart"],
+  "rrousselGit/riverpod": ["dart"],
+  "zigtools/zls": ["zig"],
+  "karlseguin/http.zig": ["zig"],
+  "Hejsil/zig-clap": ["zig"],
+  "phoenixframework/phoenix": ["elixir"],
+  "elixir-ecto/ecto": ["elixir"],
+  "elixir-plug/plug": ["elixir"],
+  "haskell/aeson": ["haskell"],
+  "koalaman/shellcheck": ["haskell"],
+  "jaspervdj/hakyll": ["haskell"],
 };
 const allows = (repoDir: string, lang: string) => ONLY[repoDir.replace("__", "/")]?.includes(lang) ?? true;
 

@@ -1,0 +1,170 @@
+import { defineLanguage, type Rule } from "../define/index.ts";
+
+/** Nombres con comilla al final: foldl', x'' */
+const LOWER = "[a-z_][\\w']*";
+const UPPER = "[A-Z][\\w']*";
+/** Operador simbólico: <$>, >>=, .|. */
+const SYMBOL = "[!#$%&*+./<=>?@\\\\^|~:-]+";
+
+const TYPE = "haskell-type";
+const CONSTRUCTOR = "haskell-constructor";
+const TYPE_VAR = "haskell-type-variable";
+const NAMESPACE = "haskell-namespace";
+
+/** Comentarios, strings, caracteres y números: valen en todos los estados. */
+const basics: Rule[] = [
+  [/^#.*/, "macro-text"],
+  [/\{-#/, "punctuation", "@pragma"],
+  [/\{-/, "comment", "@blockComment"],
+  [new RegExp(`--+(?![!#$%&*+./<=>?@\\\\^|~:]).*`), "comment"],
+  [/"/, "string-punctuation", "@string"],
+  [/(?<![\w'])(')(\\(?:[^\s']{1,10}|'))(')/, ["string-punctuation", "escape", "string-punctuation"]],
+  [/(?<![\w'])(')([^'\\\n])(')/, ["string-punctuation", "string", "string-punctuation"]],
+  [/0[xX][\da-fA-F_]+|0[oO][0-7_]+|0[bB][01_]+|\d[\d_]*(?:\.\d[\d_]*)?(?:[eE][+-]?\d+)?/, "number"],
+];
+
+/** Lo que va después de "::": tipos, variables de tipo y flechas. */
+const types: Rule[] = [
+  ...basics,
+  [/\bforall\b/, "storage"],
+  [new RegExp(`(?:${UPPER}\\.)+(?=[A-Za-z_])`), NAMESPACE],
+  [new RegExp(UPPER), TYPE],
+  [new RegExp(`(?<![\\w'])${LOWER}`), TYPE_VAR],
+  [/\(\)|\[\]/, "constant"],
+  [/[()[\],{}]/, "punctuation"],
+  [new RegExp(SYMBOL), "type-operator"],
+];
+
+export default defineLanguage({
+  name: "haskell",
+  aliases: ["hs"],
+  words: {
+    keywords: ["do", "mdo", "case", "of", "if", "then", "else", "rec", "proc"],
+    storage: ["module", "import", "qualified", "as", "hiding", "data", "newtype", "type", "class", "instance", "deriving",
+      "where", "let", "in", "infix", "infixl", "infixr", "default", "foreign"],
+  },
+  states: {
+    root: [
+      ...basics,
+      [/^(module)\b/, "storage", "@moduleHead"],
+      [/^(import)\b/, "storage", "@importHead"],
+      [/^(\s*)(data|newtype)(\s+)(?:(instance|family)\b)?/, ["", "storage", "", "storage"], "@dataHead"],
+      [/^(\s*)(type)(\s+)(?:(family|instance)\b)?/, ["", "storage", "", "storage"], "@typeHead"],
+      [/^(\s*)(class|instance)\b/, ["", "storage"], "@typeHead"],
+      [/^(\s*)(deriving)\b/, ["", "storage"], "@typeHead"],
+      // Sinónimo de patrón: pattern Vacio = []
+      [/^(\s*)(pattern)(?=\s+[A-Z(])/, ["", "storage"]],
+      // Firma: nombre :: Tipo   (<+>) :: Tipo   a, b :: Tipo
+      [new RegExp(`^(\\s*)(${LOWER}(?:\\s*,\\s*${LOWER}){0,10})(\\s*)(::)(?!${SYMBOL})`), ["", "function", "", "type-operator"], "@signature"],
+      [new RegExp(`^(\\s*)(\\()(${SYMBOL})(\\))(\\s*)(::)(?!${SYMBOL})`), ["", "punctuation", "function", "punctuation", "", "type-operator"], "@signature"],
+      // Continuación de una firma en otra línea: "    -> IO ()"
+      [/^(\s+)(->|=>)(?=\s)/, ["", "type-operator"], "@signature"],
+      // Constructor de un GADT: "  MkT :: a -> T a"
+      [new RegExp(`^(\\s+)(${UPPER})(\\s*)(::)(?!${SYMBOL})`), ["", CONSTRUCTOR, "", "type-operator"], "@signature"],
+      [/::(?![!#$%&*+./<=>?@\\^|~:-])/, "type-operator", "@signature"],
+      // Aplicación de tipo: read @Int
+      [new RegExp(`(?<=\\s)(@)(${UPPER})`), ["type-operator", TYPE]],
+      [/(\{)(\.\.)(\})/, ["punctuation", "variable", "punctuation"]],
+      [/\{/, "punctuation", "@braces"],
+      [new RegExp(`(?:${UPPER}\\.)+(?=[A-Za-z_(]|${SYMBOL})`), NAMESPACE],
+      [new RegExp(UPPER), CONSTRUCTOR],
+      [/(`)([\w'.]+)(`)/, "type-operator"],
+      [new RegExp(`(?<![\\w'])${LOWER}`), { cases: { "@keywords": "keyword", "@storage": "storage", "@default": "" } }],
+      [/\(\)|\[\]/, "constant"],
+      [/[()[\],;{}]/, "punctuation"],
+      [new RegExp(SYMBOL), "type-operator"],
+    ],
+    // Campos al construir o actualizar un registro: r { campo = 1 }
+    braces: [
+      [/\}/, "punctuation", "@pop"],
+      [new RegExp(`(?<![\\w'.])${LOWER}(?=\\s*=(?![>=]))`), "variable"],
+      { include: "@root" },
+    ],
+    signature: [
+      // Termina al cerrar el paréntesis o la llave que la contiene, en "=" o al final de la línea
+      [/$/, "", "@pop"],
+      [/(?=[)},]|=(?![>=])|<-)/, "", "@pop"],
+      [/\(/, "punctuation", "@typeParens"],
+      ...types,
+    ],
+    typeParens: [[/\)/, "punctuation", "@pop"], [/\(/, "punctuation", "@typeParens"], ...types],
+
+    // data T a = A Int | B { campo :: Tipo } deriving Show
+    dataHead: [
+      [/^(?=\S)/, "", "@pop"],
+      [/^(\s+)(deriving)\b/, ["", "storage"]],
+      [/\bwhere\b/, "storage", ["@pop", "@gadt"]],
+      [new RegExp(`(?<=[=|]\\s{0,20})${UPPER}`), CONSTRUCTOR],
+      [/\{/, "punctuation", "@record"],
+      [/\b(?:deriving|stock|anyclass|newtype|via)\b/, "storage"],
+      [/=(?![>=])|\|/, "type-operator"],
+      ...types,
+    ],
+    record: [
+      [/\}/, "punctuation", "@pop"],
+      [new RegExp(`(${LOWER})(?=\\s*(?:,|::))`), "variable"],
+      [/::/, "type-operator", "@signature"],
+      ...types,
+    ],
+    // data T where
+    //   MkT :: a -> T a
+    gadt: [[/^(?=\S)/, "", "@pop"], { include: "@root" }],
+
+    // class (Eq a) => Ord a where   instance Show T where   type F a = ...
+    typeHead: [
+      [/$/, "", "@pop"],
+      [/\bwhere\b/, "storage", "@pop"],
+      [/=(?![>=])/, "type-operator", ["@pop", "@signature"]],
+      [/\(/, "punctuation", "@typeParens"],
+      ...types,
+    ],
+
+    // module X (exports) where   import qualified X as Y (lista)
+    moduleHead: [
+      [/\bwhere\b/, "storage", "@pop"],
+      [/\(/, "punctuation", "@exports"],
+      [/[A-Z][\w'.]*/, NAMESPACE],
+      ...basics,
+      [/^(?=\S)/, "", "@pop"],
+    ],
+    importHead: [
+      [/$/, "", "@pop"],
+      [/\b(?:qualified|as|hiding)\b/, "storage"],
+      [/\(/, "punctuation", ["@pop", "@exports"]],
+      [/[A-Z][\w'.]*/, NAMESPACE],
+      ...basics,
+    ],
+    exports: [
+      [/\)/, "punctuation", "@pop"],
+      [/(\()(\.\.)(\))/, ["punctuation", "variable", "punctuation"]],
+      [new RegExp(`(\\()(${SYMBOL})(\\))`), ["punctuation", "function", "punctuation"]],
+      [/\(/, "punctuation", "@exports"],
+      [/\b(?:module|type|pattern)\b/, "storage"],
+      ...basics,
+      [new RegExp(UPPER), TYPE],
+      [new RegExp(LOWER), "function"],
+      [/,/, "punctuation"],
+    ],
+
+    // {-# LANGUAGE A, B #-}: las extensiones son palabras clave; en {-# INLINE f #-} el resto no se pinta.
+    // Un pragma sin cerrar termina en la primera línea que no está sangrada.
+    pragma: [
+      [/(LANGUAGE)\b/, "storage", ["@pop", "@pragmaWords"]],
+      [/\w+/, "storage", ["@pop", "@pragmaBody"]],
+      [/#-\}/, "punctuation", "@pop"],
+      [/\s+/, "punctuation"],
+    ],
+    pragmaWords: [[/^(?=[^\s#])/, "", "@pop"], [/#-\}/, "punctuation", "@pop"], [/\w+/, "storage"], [/[^\w#]+|#/, "punctuation"]],
+    pragmaBody: [[/^(?=[^\s#])/, "", "@pop"], [/#-\}/, "punctuation", "@pop"], [/[^#]+|#/, "punctuation"]],
+    blockComment: [[/\{-/, "comment", "@blockComment"], [/-\}/, "comment", "@pop"], [/[^{-]+|[{-]/, "comment"]],
+    gap: [[/^\s*\\/, "escape", "@pop"], [/^/, "", "@pop"]],
+    string: [
+      [/"/, "string-punctuation", "@pop"],
+      [/\\(?:[abfnrtv\\"'&]|x[\da-fA-F]+|o[0-7]+|\d+|\^[A-Z@[\\\]^_]|NUL|SOH|STX|ETX|EOT|ENQ|ACK|BEL|BS|HT|LF|VT|FF|CR|SO|SI|DLE|DC[1-4]|NAK|SYN|ETB|CAN|EM|SUB|ESC|FS|GS|RS|US|SP|DEL)/, "escape"],
+      // Hueco de string: una barra al final de la línea y otra al empezar la siguiente
+      [/\\\s*$/, "escape", "@gap"],
+      [/$/, "", "@pop"],
+      [/[^"\\]+|\\/, "string"],
+    ],
+  },
+});

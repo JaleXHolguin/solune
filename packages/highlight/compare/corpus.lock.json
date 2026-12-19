@@ -58,5 +58,20 @@
   "onwidget/astrowind": "14e1a691f80548dcc36370847b1a02c0d0b12821",
   "satnaing/astro-paper": "217c4e3362aa481951a6e1cc8ebde4a468f1074c",
   "withastro/starlight": "36d2f081b89747570f5c5078c424df5a1cca3474",
-  "mdx-js/mdx": "46778d67ec7af193657040eb0303f71db11b256a"
+  "mdx-js/mdx": "46778d67ec7af193657040eb0303f71db11b256a",
+  "Alamofire/Alamofire": "e2b7fd322870326a017e5612c99d66862e4256d2",
+  "onevcat/Kingfisher": "899f161f7eaae851b967d328e285fd5740d239e7",
+  "apple/swift-argument-parser": "56a2bc5f22e05cce8d3dfddda6112bd7aca01141",
+  "felangel/bloc": "57a02264a155b6146deffbce7c0f19a4d8b2bbb5",
+  "dart-lang/http": "3dff6d3baae03f091b9ca615fc281d12fd4efbfd",
+  "rrousselGit/riverpod": "46edf4f2fe3520869ee6ed3bd056737f5375cce0",
+  "zigtools/zls": "ceb8d3f6a070cfd7b596406f799fbb693c3c92ff",
+  "karlseguin/http.zig": "f9ee9988b066a57b8dc4721608792118ae9f9901",
+  "Hejsil/zig-clap": "dd42665b94763d5b50c0e59fd7818a31ee365b7c",
+  "phoenixframework/phoenix": "b962e71f36a160fc6312781a15db541bbaf43e83",
+  "elixir-ecto/ecto": "46764280e84415eb275e0bb5f7ef0463d0694d3b",
+  "elixir-plug/plug": "d3c95ac29ed86a38e439e9ae28573897b917c02f",
+  "haskell/aeson": "f8e9b7a11a00a80779d117f6c42621c49cf36da1",
+  "koalaman/shellcheck": "d41442190ed339cf4b10d13fd3adf65e87c94bd1",
+  "jaspervdj/hakyll": "cec499d9855adebc1ce4e59a974e91d369393190"
 }

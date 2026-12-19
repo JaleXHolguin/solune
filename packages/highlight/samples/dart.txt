@@ -1,0 +1,78 @@
+import 'dart:async';
+import 'package:http/http.dart' as http;
+
+/// Repositorio de tareas con caché en memoria.
+///
+/// Usa [http.Client] para pedir los datos:
+/// ```dart
+/// final repo = TodoRepository(client);
+/// ```
+@immutable
+class Todo {
+  const Todo({required this.id, required this.title, this.done = false});
+
+  final int id;
+  final String title;
+  final bool done;
+
+  Todo copyWith({bool? done}) => Todo(id: id, title: title, done: done ?? this.done);
+
+  factory Todo.fromJson(Map<String, dynamic> json) =>
+      Todo(id: json['id'] as int, title: json['title'] as String);
+
+  @override
+  String toString() => 'Todo($id, "$title", ${done ? 'hecha' : 'pendiente'})';
+}
+
+enum Filter { all, active, completed }
+
+sealed class Result<T> {}
+final class Ok<T> extends Result<T> { Ok(this.value); final T value; }
+final class Err<T> extends Result<T> { Err(this.error); final Object error; }
+
+class TodoRepository with ChangeNotifier implements Disposable {
+  TodoRepository(this._client);
+
+  final http.Client _client;
+  final _cache = <int, Todo>{};
+  late final StreamController<List<Todo>> _changes = StreamController.broadcast();
+
+  Stream<List<Todo>> get changes => _changes.stream;
+
+  Future<Result<List<Todo>>> fetch({Filter filter = Filter.all}) async {
+    try {
+      final res = await _client.get(Uri.parse('https://api.example.com/todos?limit=${20 * 2}'));
+      if (res.statusCode != 200) throw HttpException('HTTP ${res.statusCode}\n');
+      final todos = (jsonDecode(res.body) as List).map((e) => Todo.fromJson(e)).toList();
+      for (final todo in todos) {
+        _cache[todo.id] = todo;
+      }
+      return Ok(switch (filter) {
+        Filter.all => todos,
+        Filter.active => todos.where((t) => !t.done).toList(),
+        Filter.completed => todos.where((t) => t.done).toList(),
+      });
+    } on HttpException catch (e, stack) {
+      print('Error: $e\n$stack');
+      return Err(e);
+    }
+  }
+
+  Stream<int> countdown(int from) async* {
+    for (var i = from; i >= 0; i--) {
+      yield i;
+      await Future.delayed(const Duration(milliseconds: 0x3E8));
+    }
+  }
+
+  @override
+  void dispose() {
+    _changes.close();
+    super.dispose();
+  }
+}
+
+const raw = r'Sin $interpolación aquí \n';
+final multiline = '''
+Total: ${1.5e3.toStringAsFixed(2)}
+''';

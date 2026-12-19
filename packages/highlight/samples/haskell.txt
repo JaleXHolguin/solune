@@ -1,0 +1,56 @@
+{-# LANGUAGE OverloadedStrings #-}
+-- | Module doc
+module Data.Foo (Foo(..), run, (<+>)) where
+
+import qualified Data.Map.Strict as M
+import Data.Text (Text, pack)
+
+data Shape = Circle Double | Rect { width :: Double, height :: !Double }
+  deriving (Show, Eq)
+
+newtype Wrap a = Wrap { unWrap :: a }
+
+class Monad m => MonadLog m where
+  logMsg :: Text -> m ()
+
+instance Show Foo where
+  show _ = "foo\n"
+
+type Name = String
+
+area :: Shape -> Double
+area (Circle r) = pi * r ^ 2
+area Rect{..} = width * height
+
+run :: (Ord k, Num v) => [k] -> M.Map k v -> IO Int
+run xs m = do
+  let n = length xs + 0x1F
+  case xs of
+    [] -> return 0
+    (x:_) | n > 3 -> pure n
+          | otherwise -> error "bad"
+  forM_ xs $ \x -> putStrLn (show x)
+  mapM_ print [1..10]
+  if n `elem` [1,2] then return 1 else return 'c'
+  where go = foldr (.) id
+{- block
+   comment -}
+x <+> y = x `mappend` y
+f = Just True && x' == Nothing
+g r = r { width = 2 } :: Shape
+h :: forall a. Show a => a -> String
+k = read @Int "5" <> "a\tb" ++ ['\'', 'x']
+infixl 6 <+>
+main = do
+  line <- getLine
+  let y = (+ 1) $! negate 3.5e-2
+  when (null line) $ throwIO (userError "x")
+type family F a where
+  F Int = Bool
+data T a where
+  MkT :: a -> T a
+  go :: Int -> Int
+  go n = n
+instance (Eq a) => Eq (T a) where
+foo :: Int
+    -> IO ()

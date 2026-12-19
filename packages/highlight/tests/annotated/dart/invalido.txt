@@ -1,0 +1,20 @@
+var s = 'sin cerrar
+// <- storage
+//      ^^^^^^^^^^^ string
+var ok = 1;
+// <- storage
+//       ^ number
+/* a /* b */ c */ int n = 0;
+// <- comment
+//                ^^^ library-class
+//                        ^ number
+/// ```
+// <- comment
+/// codigo()
+// <- comment
+//  ^^^^^^^^ variable
+/// ```
+// <- comment
+void f() {}
+// <- storage
+//   ^ function

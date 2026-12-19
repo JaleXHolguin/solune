@@ -19,6 +19,8 @@ if (unknown.length) {
 /** Excepciones aceptadas en las fases 0 y 3: su techo no permite llegar a 95 %. */
 const MATCH_EXCEPTIONS: Record<string, Record<string, number>> = {
   "catppuccin-mocha": { javascript: 90, typescript: 90, jsx: 90, tsx: 90, bash: 90, graphql: 90, scss: 90 },
+  // one-dark-pro pone en cursiva los parámetros de Swift, con el color de función: ningún token tiene esa combinación
+  "one-dark-pro": { swift: 93 },
 };
 /**
  * Diferencias a propósito; estos mínimos solo detectan regresiones.

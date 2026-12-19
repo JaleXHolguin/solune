@@ -1,0 +1,77 @@
+const std = @import("std");
+const Allocator = std.mem.Allocator;
+
+/// Una pila genérica con capacidad que crece.
+pub fn Stack(comptime T: type) type {
+    return struct {
+        const Self = @This();
+
+        items: std.ArrayList(T),
+        max_len: usize = 0,
+
+        pub fn init(allocator: Allocator) Self {
+            return .{ .items = std.ArrayList(T).init(allocator) };
+        }
+
+        pub fn deinit(self: *Self) void {
+            self.items.deinit();
+        }
+
+        pub fn push(self: *Self, value: T) !void {
+            try self.items.append(value);
+            self.max_len = @max(self.max_len, self.items.items.len);
+        }
+
+        pub fn pop(self: *Self) ?T {
+            return self.items.popOrNull();
+        }
+    };
+}
+
+const ParseError = error{ Empty, TooLong };
+
+fn parseHex(text: []const u8) ParseError!u32 {
+    if (text.len == 0) return error.Empty;
+    if (text.len > 8) return ParseError.TooLong;
+    var result: u32 = 0;
+    for (text, 0..) |c, i| {
+        _ = i;
+        const digit: u32 = switch (c) {
+            '0'...'9' => c - '0',
+            'a'...'f' => c - 'a' + 10,
+            else => unreachable,
+        };
+        result = result * 0x10 + digit;
+    }
+    return result;
+}
+
+// TODO: aceptar el prefijo 0x
+pub fn main() !void {
+    var gpa = std.heap.GeneralPurposeAllocator(.{}){};
+    defer _ = gpa.deinit();
+
+    var stack = Stack(i32).init(gpa.allocator());
+    defer stack.deinit();
+
+    try stack.push(42);
+    while (stack.pop()) |value| {
+        std.debug.print("valor: {d}\n", .{value});
+    }
+
+    const n = parseHex("ff") catch |err| {
+        std.log.err("falló: {s}", .{@errorName(err)});
+        return;
+    };
+    const ratio: f64 = @as(f64, @floatFromInt(n)) / 2.5e2;
+    const banner =
+        \\Hola desde Zig
+        \\con varias líneas
+    ;
+    std.debug.print("{s} {d:.2} {}\n", .{ banner, ratio, n != null and true });
+}
+
+test "parseHex" {
+    try std.testing.expectEqual(@as(u32, 255), try parseHex("ff"));
+    try std.testing.expectError(error.Empty, parseHex(""));
+}

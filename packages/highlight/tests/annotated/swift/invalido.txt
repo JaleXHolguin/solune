@@ -1,0 +1,17 @@
+let s = "sin cerrar
+// <- storage
+//       ^^^^^^^^^^ string
+let ok = 1
+// <- storage
+//       ^ number
+func f(
+// <- storage
+//   ^ function
+  a: Int,
+//^ function
+//   ^^^ library-class
+  _ b: String
+//^ function
+//  ^ function-parameter
+//     ^^^^^^ library-class
+) {}

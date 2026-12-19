@@ -1,0 +1,60 @@
+defmodule MyApp.User do
+// <- keyword
+//        ^^^^^ type
+//              ^^^^ type
+//                   ^^ keyword
+  @moduledoc """
+//^^^^^^^^^^^^^^ comment
+  Docs
+//^^^^ comment
+  """
+//^^^ comment
+  @max 10
+//^^^^ variable
+//     ^^ number
+  def create(%{name: name} = attrs, opts \\ []) when is_binary(name) do
+//^^^ keyword
+//    ^^^^^^ function
+//             ^^^^^ atom-key
+//                                                   ^^^^^^^^^ function
+//                                                                   ^^ keyword
+    case Repo.insert(attrs) do
+//  ^^^^ keyword
+//       ^^^^ type
+//            ^^^^^^ function
+//                          ^^ keyword
+      {:ok, user} -> {:ok, user}
+//     ^^^ atom
+//                    ^^^ atom
+      {:error, _} = err -> err
+//     ^^^^^^ atom
+//             ^ comment
+    end
+//  ^^^ keyword
+  end
+//^^^ keyword
+  def greet(name), do: "Hola #{name}!\n" <> ~r/ab+c/i
+//^^^ keyword
+//    ^^^^^ function
+//                 ^^^ atom-key
+//                     ^^^^^ string
+//                           ^^ interpolation
+//                                 ^ interpolation
+//                                  ^ string
+//                                   ^^ escape
+//                                     ^ string
+//                                          ^^^^^^^^^ string
+  def atoms, do: [:foo, :"a b", true, nil, __MODULE__, &1, ?a, 0x1F]
+//^^^ keyword
+//    ^^^^^ function
+//           ^^^ atom-key
+//                ^^^^ atom
+//                      ^^^^^^ atom
+//                              ^^^^ language-variable
+//                                    ^^^ language-variable
+//                                         ^^^^^^^^^^ language-variable
+//                                                     ^^ variable
+//                                                         ^^ number
+//                                                             ^^^^ number
+end
+// <- keyword

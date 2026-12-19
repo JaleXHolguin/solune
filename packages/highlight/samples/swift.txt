@@ -1,0 +1,80 @@
+import Foundation
+import SwiftUI
+
+/// Una tarea con prioridad y fecha límite.
+struct Todo: Identifiable, Codable, Hashable {
+    enum Priority: Int, CaseIterable { case low = 0, medium, high }
+
+    let id: UUID
+    var title: String
+    var priority: Priority = .medium
+    var due: Date?
+    private(set) var tags: [String] = []
+
+    init(_ title: String, priority: Priority = .medium, due: Date? = nil) {
+        self.id = UUID()
+        self.title = title
+        self.priority = priority
+        self.due = due
+    }
+}
+
+/* Los comentarios de bloque /* se anidan */ en Swift */
+@MainActor
+final class TodoStore: ObservableObject {
+    @Published private(set) var items: [Todo] = []
+    private let url = URL(fileURLWithPath: NSTemporaryDirectory()).appendingPathComponent("todos.json")
+
+    var overdue: [Todo] {
+        items.filter { $0.due.map { $0 < .now } ?? false }
+    }
+
+    func add(_ title: String, priority: Todo.Priority = .medium) {
+        guard !title.isEmpty else { return }
+        items.append(Todo(title, priority: priority))
+        print("Añadida \"\(title)\" (\(items.count) en total)\n")
+    }
+
+    func load() async throws {
+        let (data, _) = try await URLSession.shared.data(from: url)
+        items = try JSONDecoder().decode([Todo].self, from: data)
+    }
+
+    func sorted(by keyPath: KeyPath<Todo, String>) -> [Todo] {
+        items.sorted { $0[keyPath: keyPath] < $1[keyPath: keyPath] }
+    }
+}
+
+extension Todo.Priority: CustomStringConvertible {
+    var description: String {
+        switch self {
+        case .low: return "baja"
+        case .medium: return "media"
+        case .high: return "alta"
+        }
+    }
+}
+
+protocol Repository<Model> {
+    associatedtype Model: Identifiable
+    func fetch(id: Model.ID) async throws -> Model?
+}
+
+func retry<T>(times: Int = 3, _ operation: () async throws -> T) async rethrows -> T {
+    for attempt in 1..<times {
+        do { return try await operation() } catch where attempt < times { continue }
+    }
+    return try await operation()
+}
+
+let hex = 0xFF_FF, ratio = 1.5e-3, raw = #"Sin \(escapes) aquí"#
+let multiline = """
+    Hola, \(NSUserName())
+    Total: \(String(format: "%.2f", ratio))
+    """
+
+#if DEBUG
+if #available(iOS 17, macOS 14, *) {
+    debugPrint(hex, raw, multiline)
+}
+#endif

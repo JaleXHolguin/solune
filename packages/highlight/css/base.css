@@ -160,3 +160,10 @@
 .sol-diff-header { color: var(--sol-diff-header, var(--sol-keyword, var(--sol-fg))); font-style: var(--sol-diff-header-style, normal); font-weight: var(--sol-diff-header-weight, normal); }
 .sol-diff-from { color: var(--sol-diff-from, var(--sol-deleted, var(--sol-keyword, var(--sol-fg)))); font-style: var(--sol-diff-from-style, normal); font-weight: var(--sol-diff-from-weight, normal); }
 .sol-diff-to { color: var(--sol-diff-to, var(--sol-inserted, var(--sol-string, var(--sol-fg)))); font-style: var(--sol-diff-to-style, normal); font-weight: var(--sol-diff-to-weight, normal); }
+.sol-atom { color: var(--sol-atom, var(--sol-constant-variable, var(--sol-variable, var(--sol-fg)))); font-style: var(--sol-atom-style, normal); font-weight: var(--sol-atom-weight, normal); }
+.sol-enum-case { color: var(--sol-enum-case, var(--sol-constant-variable, var(--sol-variable, var(--sol-fg)))); font-style: var(--sol-enum-case-style, normal); font-weight: var(--sol-enum-case-weight, normal); }
+.sol-atom-key { color: var(--sol-atom-key, var(--sol-constant, var(--sol-number, var(--sol-fg)))); font-style: var(--sol-atom-key-style, normal); font-weight: var(--sol-atom-key-weight, normal); }
+.sol-haskell-type { color: var(--sol-haskell-type, var(--sol-type, var(--sol-fg))); font-style: var(--sol-haskell-type-style, normal); font-weight: var(--sol-haskell-type-weight, normal); }
+.sol-haskell-type-variable { color: var(--sol-haskell-type-variable, var(--sol-parameter, var(--sol-variable, var(--sol-fg)))); font-style: var(--sol-haskell-type-variable-style, normal); font-weight: var(--sol-haskell-type-variable-weight, normal); }
+.sol-haskell-namespace { color: var(--sol-haskell-namespace, var(--sol-namespace, var(--sol-type, var(--sol-fg)))); font-style: var(--sol-haskell-namespace-style, normal); font-weight: var(--sol-haskell-namespace-weight, normal); }
+.sol-haskell-constructor { color: var(--sol-haskell-constructor, var(--sol-constant, var(--sol-number, var(--sol-fg)))); font-style: var(--sol-haskell-constructor-style, normal); font-weight: var(--sol-haskell-constructor-weight, normal); }

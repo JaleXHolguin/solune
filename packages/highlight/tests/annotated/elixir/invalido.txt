@@ -1,0 +1,6 @@
+x = "sin cerrar
+//  ^^^^^^^^^^^ string
+y = ~s(abierto
+// <- string
+z = 1
+// <- string
