@@ -96,7 +96,7 @@ const html = hl.html('const x = 1', { lang: 'tsx' });`;
       <section id="languages">
         <h2>Languages</h2>
         <p>They're imported by name, like <code>@solune/highlight/langs/rust</code>. Each one knows its usual aliases: <code>ts</code>, <code>py</code>, <code>sh</code>, <code>yml</code>.</p>
-        <p>{langs.map((l, i) => <>{i > 0 && ", "}<a href={href("en", "playground", `#${l}`)}>{l}</a></>)}.</p>
+        <p>{langs.map((l, i) => <>{i > 0 && ", "}<a href={href("en", "playground", `#${l}`)} data-astro-reload>{l}</a></>)}.</p>
         <h3>Code inside Markdown</h3>
         <p><code>markdown</code> and <code>mdx</code> highlight code blocks with the languages you've loaded. They don't bring any of their own, so your bundle doesn't grow.</p>
         <File name="highlight.ts" lang="typescript" numbers={false} code={"const hl = createHighlighter({ langs: [markdown, tsx, bash] });"} />
@@ -111,17 +111,22 @@ const html = hl.html('const x = 1', { lang: 'tsx' });`;
 </Page>
 
 <script>
-  // Marca en el índice la sección que se está leyendo
-  const links = [...document.querySelectorAll<HTMLAnchorElement>(".toc a")];
-  const sections = links.map((a) => document.getElementById(a.hash.slice(1))!);
-  const read = () => {
-    const passed = sections.filter((s) => s.getBoundingClientRect().top < innerHeight * 0.3);
-    const active = passed.at(-1) ?? sections[0];
-    for (const a of links) {
-      if (a.hash === `#${active.id}`) a.setAttribute("aria-current", "location");
-      else a.removeAttribute("aria-current");
-    }
-  };
-  addEventListener("scroll", read, { passive: true });
-  read();
+  // Marca en el índice la sección que se está leyendo. Con el ClientRouter el script corre una sola vez:
+  // se vuelve a preparar en cada página que tenga índice y se suelta al salir de ella
+  document.addEventListener("astro:page-load", () => {
+    const links = [...document.querySelectorAll<HTMLAnchorElement>(".toc a")];
+    if (!links.length) return;
+    const sections = links.map((a) => document.getElementById(a.hash.slice(1))!);
+    const read = () => {
+      const passed = sections.filter((s) => s.getBoundingClientRect().top < innerHeight * 0.3);
+      const active = passed.at(-1) ?? sections[0];
+      for (const a of links) {
+        if (a.hash === `#${active.id}`) a.setAttribute("aria-current", "location");
+        else a.removeAttribute("aria-current");
+      }
+    };
+    addEventListener("scroll", read, { passive: true });
+    document.addEventListener("astro:before-swap", () => removeEventListener("scroll", read), { once: true });
+    read();
+  });
 </script>

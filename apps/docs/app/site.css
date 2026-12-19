@@ -65,7 +65,7 @@ noscript { display: block; max-width: 60ch; margin: 20vh auto; padding: 0 20px; 
 /* El cambio de tema es un fundido de la página completa */
 ::view-transition { pointer-events: none; }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .3s; }
-/* Fundido entre páginas, sin JavaScript. Chrome, Edge y Safari lo hacen; Firefox cambia de página sin él */
+/* Fundido entre páginas: el ClientRouter de Astro lo hace en todos los navegadores; esta regla cubre las cargas completas (el playground) donde hay soporte nativo */
 @view-transition { navigation: auto; }
 /* La cabecera es la misma en todas las páginas: se queda quieta mientras el resto se funde */
 .top { view-transition-name: top; }

@@ -22,7 +22,7 @@ const heroSamples = SAMPLES[lang].slice(0, 4);
     <div class="hero-text rise">
       <h1>Resalta código sin <s>await</s></h1>
       <p class="lead">Una función síncrona, un motor de 2,8 KB y {langs.length} lenguajes, con los temas de Shiki como variables CSS.</p>
-      <p class="actions"><a class="button" href={href(lang, "guide")}>Leer la guía</a><a class="link" href={href(lang, "playground")}>Probar el playground</a></p>
+      <p class="actions"><a class="button" href={href(lang, "guide")}>Leer la guía</a><a class="link" href={href(lang, "playground")} data-astro-reload>Probar el playground</a></p>
     </div>
     <div class="hero-code rise">
       <Tabs client:idle items={heroSamples.map((s) => ({ id: s.id, label: s.id }))} title="Ejemplos">
@@ -61,6 +61,6 @@ const heroSamples = SAMPLES[lang].slice(0, 4);
 
   <section class="block">
     <div class="head"><h2>{langs.length} lenguajes, 1,7 KB de media</h2><p>Importas solo los que usas. Elige uno para abrirlo en el playground.</p></div>
-    <ul class="langs">{langs.map((l) => <li><a href={href(lang, "playground", `#${l}`)}>{l}</a></li>)}</ul>
+    <ul class="langs">{langs.map((l) => <li><a href={href(lang, "playground", `#${l}`)} data-astro-reload>{l}</a></li>)}</ul>
   </section>
 </Page>

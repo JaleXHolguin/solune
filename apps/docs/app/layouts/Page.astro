@@ -1,4 +1,5 @@
 ---
+import { ClientRouter } from "astro:transitions";
 import "../site.css";
 import Mark from "../components/Mark.astro";
 import { href, LANGS, type Lang, langOf, type PageId, ui } from "../i18n.ts";
@@ -18,6 +19,8 @@ const t = ui[lang];
 const LINKS = (["guide", "themes", "benchmarks", "playground"] as const).map((id) => [id, t[id]] as const);
 const langs = Object.keys(LANGS) as Lang[];
 // hreflang pide direcciones completas: solo se escriben cuando astro.config.ts tiene `site`
+// El playground arranca su editor una sola vez por carga: a él, y desde él, se llega con una carga completa
+const reload = (id: PageId) => (id === "playground" || page === "playground" ? true : undefined);
 const alternates = Astro.site ? langs.map((l) => [l, new URL(href(l, page), Astro.site).href]) : [];
 ---
 <!doctype html>
@@ -29,11 +32,14 @@ const alternates = Astro.site ? langs.map((l) => [l, new URL(href(l, page), Astr
     <meta name="description" content={description} />
     <title>{title}</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- Transición entre páginas también en los navegadores sin la versión nativa entre documentos (Firefox) -->
+    <ClientRouter />
     {alternates.map(([l, url]) => <link rel="alternate" hreflang={l} href={url} />)}
     {alternates.length > 0 && <link rel="alternate" hreflang="x-default" href={alternates[0][1]} />}
-    <!-- El tema por defecto ya viene en el HTML; el script lo cambia por el elegido antes de pintar -->
-    <style is:inline id="theme" set:html={DEFAULT_PAGE_CSS}></style>
-    <script is:inline>
+    <!-- El tema por defecto ya viene en el HTML; el script lo cambia por el elegido antes de pintar.
+         Al cambiar de página se conserva el <style> y el script vuelve a poner el color de la barra -->
+    <style is:inline id="theme" transition:persist="theme" set:html={DEFAULT_PAGE_CSS}></style>
+    <script is:inline data-astro-rerun>
       try {
         const css = localStorage.getItem("solune:css");
         if (css) {
@@ -48,11 +54,11 @@ const alternates = Astro.site ? langs.map((l) => [l, new URL(href(l, page), Astr
   <body>
     <a class="skip" href="#contenido">{t.skip}</a>
     <header class="top">
-      <a class="brand" href={href(lang, "home")} aria-label="Solune Highlight"><Mark /><span class="brand-name">Solune<span class="wide"> Highlight</span></span></a>
+      <a class="brand" href={href(lang, "home")} aria-label="Solune Highlight" data-astro-reload={reload("home")}><Mark /><span class="brand-name">Solune<span class="wide"> Highlight</span></span></a>
       <nav aria-label={t.nav}>
-        {LINKS.map(([id, name]) => <a href={href(lang, id)} aria-current={page === id ? "page" : undefined}>{name}</a>)}
+        {LINKS.map(([id, name]) => <a href={href(lang, id)} aria-current={page === id ? "page" : undefined} data-astro-reload={reload(id)}>{name}</a>)}
         <span class="lang-switch" role="group" aria-label={t.language}>
-          {langs.map((l) => <a href={href(l, page)} hreflang={l} lang={l} aria-current={l === lang ? "true" : undefined} title={LANGS[l]}>{l.toUpperCase()}</a>)}
+          {langs.map((l) => <a href={href(l, page)} data-astro-reload={reload(page)} hreflang={l} lang={l} aria-current={l === lang ? "true" : undefined} title={LANGS[l]}>{l.toUpperCase()}</a>)}
         </span>
       </nav>
     </header>
