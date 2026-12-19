@@ -117,8 +117,11 @@ const edits = [
     const withImport = next ? t.replace(next, `${line}\n${next}`) : t.replace(imports.at(-1)!, `${imports.at(-1)}\n${line}`);
     return withImport.replace(/,\n\];\n$/, `,\n  ${id},\n];\n`);
   }),
-  edit("compare/corpus.ts", (t) =>
-    t.replace(/(EXTENSIONS: Record<string, string\[\]> = \{[^}]*)\};/, `$1  ${key}: [${extensions.map((e) => `"${e}"`).join(", ")}],\n};`)),
+  // Las extensiones pueden estar ya, si se preparó el corpus antes de crear el lenguaje
+  ...(readFileSync(join(ROOT, "compare/corpus.ts"), "utf8").includes(`\n  ${key}: [`) ? [] : [
+    edit("compare/corpus.ts", (t) =>
+      t.replace(/(EXTENSIONS: Record<string, string\[\]> = \{[^}]*)\};/, `$1  ${key}: [${extensions.map((e) => `"${e}"`).join(", ")}],\n};`)),
+  ]),
 ];
 
 // Todo está comprobado: a partir de aquí se escribe

@@ -1,5 +1,6 @@
 // Datos que se leen al compilar: no los importa ninguna isla.
-import readme from "../../../packages/highlight/README.md?raw";
+// La versión en español: la tabla de parecido se lee de su sección "Parecido con Shiki"
+import readme from "../../../packages/highlight/README.es.md?raw";
 import bench from "../../../packages/highlight/bench/results.json" with { type: "json" };
 import { type Env, ENVS, type Lib } from "./libs.ts";
 
