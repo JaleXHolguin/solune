@@ -31,7 +31,7 @@ const raw = (q: string, multi: boolean): Rule[] => [
 ];
 
 // Referencias de la documentación: [Clase.metodo]   `codigo`
-const docRefs: Rule[] = [[/\[[^\]\n]{0,200}\]/, "parameter"], [/`[^`\n]{0,200}`/, "variable"]];
+const docRefs: Rule[] = [[/\[[^\]\n]{0,200}\]/, "dart-doc-reference"], [/`[^`\n]{0,200}`/, "dart-doc-code"]];
 
 const pick = (fallback: "" | "function" | "parameter") => ({
   cases: {
@@ -73,7 +73,7 @@ export default defineLanguage({
       [/^\s*\/\/\/ ?```.*/, "comment", "@pop"],
       [/^\s*\/\/\/ ?/, "comment"],
       [/^(?!\s*\/\/\/)/, "", "@pop"],
-      [/.+/, "variable"],
+      [/.+/, "dart-doc-code"],
     ],
     docBlock: [[/\*\//, "comment", "@pop"], ...docRefs, [/[^[`*]+|[[`*]/, "comment"]],
     expression: [
@@ -86,12 +86,14 @@ export default defineLanguage({
       [/'/, "string", "@single"],
       [/"/, "string", "@double"],
       [NUMBER, "number"],
-      [/@[a-zA-Z]\w*/, "storage"],
+      [/@[a-zA-Z]\w*/, "dart-annotation"],
       // Tipos: en Dart todo nombre con mayúscula inicial es una clase (también _$Generada)
       [/_?\$?[A-Z][\w$]*/, "library-class"],
       // Tras un punto, get o set son nombres: http.get(url)
       [new RegExp(`(?<=\\.)${IDENT}(?=\\s{0,20}\\()`, "u"), "function"],
       [new RegExp(`(?<=\\.)${IDENT}`, "u"), ""],
+      // extension type Id(int id)
+      [/(?<=\bextension\s{1,20})type\b/, "storage"],
       // map<T>(   nombre(
       [new RegExp(`${IDENT}(?=\\s{0,20}(?:<[\\w\\s,.?<>]{0,200}>\\s{0,20})?\\()`, "u"), pick("function")],
       [new RegExp(IDENT, "u"), pick("")],
@@ -108,7 +110,8 @@ export default defineLanguage({
       [/>/, "", "@pop"],
       [/</, "", "@typeArgs"],
       [/[\s,.?]+/, ""],
-      [/(?=.)|$/, "", "@pop"],
+      // Se abre solo si el ">" está en la misma línea; por si acaso, se cierra al final de ella
+      [/$/, "", "@pop"],
       { include: "@expression" },
     ],
     interpolated: [

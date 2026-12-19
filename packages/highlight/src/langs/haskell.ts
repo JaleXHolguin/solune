@@ -14,7 +14,7 @@ const NAMESPACE = "haskell-namespace";
 /** Comentarios, strings, caracteres y números: valen en todos los estados. */
 const basics: Rule[] = [
   [/^#.*/, "macro-text"],
-  [/\{-#/, "punctuation", "@pragma"],
+  [/\{-#/, "haskell-preprocessor", "@pragma"],
   [/\{-/, "comment", "@blockComment"],
   [new RegExp(`--+(?![!#$%&*+./<=>?@\\\\^|~:]).*`), "comment"],
   [/"/, "string-punctuation", "@string"],
@@ -55,8 +55,8 @@ export default defineLanguage({
       // Sinónimo de patrón: pattern Vacio = []
       [/^(\s*)(pattern)(?=\s+[A-Z(])/, ["", "storage"]],
       // Firma: nombre :: Tipo   (<+>) :: Tipo   a, b :: Tipo
-      [new RegExp(`^(\\s*)(${LOWER}(?:\\s*,\\s*${LOWER}){0,10})(\\s*)(::)(?!${SYMBOL})`), ["", "function", "", "type-operator"], "@signature"],
-      [new RegExp(`^(\\s*)(\\()(${SYMBOL})(\\))(\\s*)(::)(?!${SYMBOL})`), ["", "punctuation", "function", "punctuation", "", "type-operator"], "@signature"],
+      [new RegExp(`^(\\s*)(${LOWER}(?:\\s*,\\s*${LOWER}){0,10})(\\s*)(::)(?!${SYMBOL})`), ["", "function", "", "haskell-double-colon"], "@signature"],
+      [new RegExp(`^(\\s*)(\\()(${SYMBOL})(\\))(\\s*)(::)(?!${SYMBOL})`), ["", "punctuation", "function", "punctuation", "", "haskell-double-colon"], "@signature"],
       // Continuación de una firma en otra línea: "    -> IO ()"
       [/^(\s+)(->|=>)(?=\s)/, ["", "type-operator"], "@signature"],
       // Constructor de un GADT: "  MkT :: a -> T a"
@@ -77,17 +77,18 @@ export default defineLanguage({
     // Campos al construir o actualizar un registro: r { campo = 1 }
     braces: [
       [/\}/, "punctuation", "@pop"],
-      [new RegExp(`(?<![\\w'.])${LOWER}(?=\\s*=(?![>=]))`), "variable"],
+      [new RegExp(`(?<![\\w'.])${LOWER}(?=\\s*=(?![>=]))`), "haskell-field"],
       { include: "@root" },
     ],
     signature: [
       // Termina al cerrar el paréntesis o la llave que la contiene, en "=" o al final de la línea
       [/$/, "", "@pop"],
       [/(?=[)},]|=(?![>=])|<-)/, "", "@pop"],
+      [/\(\)/, "constant"],
       [/\(/, "punctuation", "@typeParens"],
       ...types,
     ],
-    typeParens: [[/\)/, "punctuation", "@pop"], [/\(/, "punctuation", "@typeParens"], ...types],
+    typeParens: [[/\)/, "punctuation", "@pop"], [/\(\)/, "constant"], [/\(/, "punctuation", "@typeParens"], ...types],
 
     // data T a = A Int | B { campo :: Tipo } deriving Show
     dataHead: [
@@ -102,7 +103,7 @@ export default defineLanguage({
     ],
     record: [
       [/\}/, "punctuation", "@pop"],
-      [new RegExp(`(${LOWER})(?=\\s*(?:,|::))`), "variable"],
+      [new RegExp(`(${LOWER})(?=\\s*(?:,|::))`), "haskell-field"],
       [/::/, "type-operator", "@signature"],
       ...types,
     ],
@@ -115,6 +116,7 @@ export default defineLanguage({
       [/$/, "", "@pop"],
       [/\bwhere\b/, "storage", "@pop"],
       [/=(?![>=])/, "type-operator", ["@pop", "@signature"]],
+      [/\(\)/, "constant"],
       [/\(/, "punctuation", "@typeParens"],
       ...types,
     ],
@@ -149,13 +151,13 @@ export default defineLanguage({
     // {-# LANGUAGE A, B #-}: las extensiones son palabras clave; en {-# INLINE f #-} el resto no se pinta.
     // Un pragma sin cerrar termina en la primera línea que no está sangrada.
     pragma: [
-      [/(LANGUAGE)\b/, "storage", ["@pop", "@pragmaWords"]],
-      [/\w+/, "storage", ["@pop", "@pragmaBody"]],
+      [/(LANGUAGE)\b/, "haskell-pragma", ["@pop", "@pragmaWords"]],
+      [/\w+/, "haskell-pragma", ["@pop", "@pragmaBody"]],
       [/#-\}/, "punctuation", "@pop"],
       [/\s+/, "punctuation"],
     ],
-    pragmaWords: [[/^(?=[^\s#])/, "", "@pop"], [/#-\}/, "punctuation", "@pop"], [/\w+/, "storage"], [/[^\w#]+|#/, "punctuation"]],
-    pragmaBody: [[/^(?=[^\s#])/, "", "@pop"], [/#-\}/, "punctuation", "@pop"], [/[^#]+|#/, "punctuation"]],
+    pragmaWords: [[/^(?=[^\s#])/, "", "@pop"], [/#-\}/, "haskell-preprocessor", "@pop"], [/\w+/, "haskell-extension"], [/[^\w#]+|#/, "haskell-preprocessor"]],
+    pragmaBody: [[/^(?=[^\s#])/, "", "@pop"], [/#-\}/, "haskell-preprocessor", "@pop"], [/[^#]+|#/, "haskell-preprocessor"]],
     blockComment: [[/\{-/, "comment", "@blockComment"], [/-\}/, "comment", "@pop"], [/[^{-]+|[{-]/, "comment"]],
     gap: [[/^\s*\\/, "escape", "@pop"], [/^/, "", "@pop"]],
     string: [

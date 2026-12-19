@@ -1,0 +1,27 @@
+def render(assigns) do
+// <- keyword
+//  ^^^^^^ function
+//                  ^^ keyword
+  ~H"""
+  <div class={@clase} :if={@ver}><%= @nombre %></div>
+//^ tag-punctuation
+// ^^^ tag
+//     ^^^^^ attribute
+//           ^^^^^^^^ attribute-value
+//                    ^^^ attribute
+//                        ^^^^^^ attribute-value
+//                              ^ tag-punctuation
+//                                             ^^ tag-punctuation
+//                                               ^^^ tag
+//                                                  ^ tag-punctuation
+  <.link navigate="/a">x</.link>
+  """
+end
+// <- keyword
+def doble(x), do: ^x |> to_string
+// <- keyword
+//  ^^^^^ function
+//            ^^ atom-key
+//              ^ atom-punctuation
+//                ^^ variable
+//                      ^^^^^^^^^ function

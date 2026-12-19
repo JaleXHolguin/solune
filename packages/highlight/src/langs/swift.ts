@@ -16,9 +16,12 @@ const METHODS = "sort|sorted|split|contains|index|partition|filter|first|forEach
   "prefix|suffix|starts|hasPrefix|hasSuffix|lowercased|uppercased|replacingOccurrences|components|trimmingCharacters|" +
   "lazy|zip|elementsEqual|lexicographicallyPrecedes|makeIterator|next|encode|decode|withUnsafeBytes|withUnsafeMutableBytes";
 /** Propiedades que Shiki marca como de la biblioteca estándar, tras un punto. */
-const PROPERTIES = "count|isEmpty|first|last|startIndex|endIndex|indices|rawValue|description|debugDescription|" +
-  "hashValue|capacity|min|max|keys|values|utf8|utf16|unicodeScalars|characters|lowercaseString|uppercaseString|" +
-  "byteSize|bitPattern|bigEndian|littleEndian|magnitude|isZero|nonzeroBitCount|leadingZeroBitCount|trailingZeroBitCount";
+const PROPERTIES = (
+  "count isEmpty first last startIndex endIndex indices rawValue description debugDescription hashValue capacity " +
+  "min max keys values utf8 utf16 unicodeScalars characters lowercaseString uppercaseString byteSize bitPattern " +
+  "bigEndian littleEndian size url start end none some text view error bool int float double color image range up " +
+  "down pointee elements base buffer lazy optional point "
+).trim().split(" ").join("|");
 
 const words = {
   keywords: ["if", "else", "guard", "switch", "case", "default", "for", "in", "while", "repeat", "return", "throw",
@@ -52,7 +55,7 @@ const words = {
 
 const pick = (fallback: "" | "library-method") => ({
   cases: {
-    "@keywords": "keyword", "@storage": "storage", "@languageVars": "language-variable", "@constants": "constant",
+    "@keywords": "keyword", "@storage": "storage", "@languageVars": "swift-self", "@constants": "constant",
     "@builtins": "library-class", "@globals": "builtin-function", "@default": fallback,
   },
 }) as const;
@@ -67,7 +70,10 @@ export default defineLanguage({
       [/^#!.*/, "comment"],
       // #if DEBUG   #endif   #available(iOS 15, *)
       [/(#)(if|elseif|else|endif|sourceLocation|warning|error)\b/, ["", "keyword"]],
-      [/#(?:available|unavailable|selector|keyPath|file\w*|line|column|function|dsohandle|colorLiteral|imageLiteral)\b/, "builtin-function"],
+      [/#(?:available|unavailable|selector|keyPath|file\w*|line|column|function|dsohandle|colorLiteral|imageLiteral|externalMacro)\b/, "builtin-function", "@call"],
+      // macro nombre   #externalMacro(module: "M")
+      [/(macro)(\s+)(\w+)/, ["storage", "", "function"], "@funcHead"],
+      [/#\w+(?=\s{0,20}\()/, "function", "@call"],
       [/#\w+/, "function"],
       [/(import)(\s+)(?:(class|struct|enum|protocol|func|var|let|typealias)(\s+))?([\w.]+)/, ["keyword", "", "storage", "", "type"]],
       [/((?:class|struct|enum|protocol|actor|extension)\s+)(\w+)/, ["storage", "type"], "@typeHead"],
@@ -82,21 +88,29 @@ export default defineLanguage({
       [/"""/, "string-punctuation", "@block"],
       [/(#{1,3})(")/, "string-punctuation", "@raw"],
       [/"/, "string-punctuation", "@string"],
+      // Regex: #/a/b/#   /(?<año>\d+)/ tras = ( , : o return, si se cierra en la misma línea
+      [/#{1,3}\/[^\n]{0,400}?\/#{1,3}/, "regex"],
+      [/(?<=(?:^|[=(,:[{!&|?]|\breturn)\s{0,20})\/(?=[^\s/*](?:\\.|[^\\/\n]){0,400}\/)/, "regex", "@regex"],
+      // consume x   copy x
+      [/\beach(?=\s+[A-Z])/, "keyword"],
+      [/\b(consume|copy)(?=\s+[\w$])(?!\s+(?:in|as|is)\b)/, "keyword"],
       [/\$\d+|\$\w+/, "language-variable"],
       // @MainActor   @escaping
       [/@\w+/, "storage"],
       [NUMBER, "number"],
       // .self   T.Type
       [/(\.)(self|Type|Protocol)\b/, ["", "keyword"]],
-      [/(\.)(init)(?=\s*\()/, ["", "storage"]],
+      [/(\.)(init)(?=\s*\()/, ["", "storage"], "@call"],
       // Métodos y propiedades de la biblioteca estándar: .map { }   .count
       [new RegExp(`(?<=\\.)(?:${METHODS})(?=\\s{0,20}[({])`, "u"), "builtin-function", "@call"],
-      [new RegExp(`(?<=\\.)(?:${PROPERTIES})(?![\\w(])`, "u"), "constant-variable"],
+      [new RegExp(`(?<=\\.)(?:${PROPERTIES})(?![\\w(])`, "u"), "swift-property"],
       // Llamada con etiquetas: foo(label: x)
       [new RegExp(`${IDENT}(?=\\s{0,20}\\()`, "u"), pick("library-method"), "@call"],
       // Llamada con solo un cierre: items.forEach { }
       // ...salvo en la cabecera de un for, if o while: for x in a.b {
       [new RegExp(`(?<=\\w\\.)(?<!^\\s{0,40}(?:for|if|while|guard|switch|else if)\\b.{0,200})${IDENT}(?=\\s{0,20}\\{)`, "u"), "library-method"],
+      // Vista de SwiftUI con solo un cierre: HStack {   GeometryReader { geo in
+      [/^(\s*)([A-Z]\w*)(?=\s{0,20}\{)/, ["", "builtin-function"]],
       [new RegExp(`(?<=\\.)${IDENT}`, "u"), "variable"],
       [WORD, pick("")],
       [/->/, "type-operator"],
@@ -126,6 +140,8 @@ export default defineLanguage({
     generics: [
       [/>/, "", "@pop"],
       [/(\w+)(\s*)(:)/, ["language-variable", "", ""]],
+      // Paquete de parámetros: <each T>
+      [/each(?=\s+\w)/, "keyword"],
       [new RegExp(IDENT, "u"), { cases: { "@builtins": "library-class", "@default": "type" } }],
       [/[\s,.&]+/, ""],
       [/(?=.)|$/, "", "@pop"],
@@ -138,8 +154,8 @@ export default defineLanguage({
     params: [
       [/\)/, "punctuation", "@pop"],
       // _ nombre: Tipo   etiqueta nombre: Tipo   nombre: Tipo
-      [/(\w+)(\s+)(\w+)(?=\s*:)/, ["function", "", "function-parameter"], "@paramType"],
-      [/(\w+)(?=\s*:)/, "function", "@paramType"],
+      [/(\w+)(\s+)(\w+)(?=\s*:)/, ["function", "", "swift-parameter"], "@paramType"],
+      [/(\w+)(?=\s*:)/, "swift-parameter-label", "@paramType"],
       [/@\w+/, "storage"],
       [/[\s,]+/, ""],
       // Los parámetros pueden seguir en la línea siguiente
@@ -159,9 +175,20 @@ export default defineLanguage({
     interpolated: [
       [/\)/, "interpolation", "@pop"],
       [/\(/, "", "@parens"],
+      // Nombres sueltos, puntos y espacios: sin color propio, salvo en GitHub
+      [/(?<![.\w])[a-z_]\w*(?![\w(:])/, { cases: { "@languageVars": "swift-self", "@keywords": "keyword", "@storage": "storage", "@constants": "constant", "@default": "swift-embedded" } }],
+      [/[\s.,]+/, "swift-embedded"],
       { include: "@expression" },
     ],
     parens: [[/\)/, "", "@pop"], [/\(/, "", "@parens"], { include: "@expression" }],
+    regex: [
+      [/\//, "regex", "@pop"],
+      [/\[(?:\\.|[^\]\\\n])*\]|\\[dDsSwWbB]/, "number"],
+      [/(\(\?<)(\w+)(>)/, ["keyword", "variable", "keyword"]],
+      [/\\./, "escape"],
+      [/\|/, "type-operator"],
+      [/[^\\/[|]+/, "regex"],
+    ],
     string: [...escapes, [/"/, "string-punctuation", "@pop"], [/$/, "", "@pop"], [/[^"\\]+|\\/, "string"]],
     block: [...escapes, [/"""/, "string-punctuation", "@pop"], [/[^"\\]+|["\\]/, "string"]],
     raw: [[/"#{1,3}/, "string-punctuation", "@pop"], [/$/, "", "@pop"], [/[^"]+|"/, "string"]],

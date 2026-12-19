@@ -48,7 +48,8 @@ export default defineLanguage({
       [/'''/, "string", "@charHeredoc"],
       [/"/, "string", "@double"],
       [/'/, "string", "@single"],
-      // Sigilos
+      // Sigilos. ~H es una plantilla HEEx de Phoenix: se resalta como HTML
+      [/~H"""/, "", "@heex"],
       [/~[a-zA-Z]"""/, "string", "@heredoc"],
       [/~[a-zA-Z]\//, "string", "@sigilSlash"],
       [/~[a-zA-Z]\|/, "string", "@sigilPipe"],
@@ -60,20 +61,24 @@ export default defineLanguage({
       [/~[a-zA-Z]</, "string", "@sigilAngle"],
       // Átomos y claves: :ok   :"con espacios"   clave:
       [/:"(?:[^"\\]|\\.)*"/, "atom"],
-      [/(?<![:\w]):(?:[a-zA-Z_][\w@]*[?!]?|<<>>|[-+*/<>=!|&.^~]+)/, "atom"],
-      [/[a-zA-Z_][\w]*[?!]?:(?!:)/, "atom-key"],
+      [/(?<![:\w])(:)([a-zA-Z_][\w@]*[?!]?|<<>>|[-+*/<>=!|&.^~]+)/, ["atom-punctuation", "atom"]],
+      [/([a-zA-Z_][\w]*[?!]?)(:)(?!:)/, ["atom-key", "atom-punctuation"]],
       [/\?(?:\\.|[^\s\\])/, "number"],
       [/0x[\da-fA-F_]+|0o[0-7_]+|0b[01_]+|\d[\d_]*(?:\.\d[\d_]*)?(?:[eE][+-]?\d+)?/, "number"],
       [/@[a-z_]\w*/, "variable"],
       [/&\d*/, "variable"],
-      [/__\w+__/, "language-variable"],
+      [/(?<!\.)__\w+__/, "language-variable"],
+      // Variable fijada: ^valor
+      [/(\^)([a-z_]\w*)/, ["variable", "variable"]],
+      // Función sin paréntesis al final de una tubería: |> to_string
+      [new RegExp(`(?<=\\|>\\s{0,20})${NAME}(?![\\w?!]|\\s{0,20}[(.])`, "u"), "function"],
       // _ y _ignorada
       [/_\w*(?!\w|\s{0,20}\()/, "comment"],
       [/[A-Z][\w]*/, "type"],
       // def nombre
       [new RegExp(`(def(?:p|macrop?|guardp?|delegate)?)(\\s+)(${NAME})`, "u"), ["keyword", "", "function"]],
       [new RegExp(`${NAME}(?=\\s{0,20}\\()`, "u"), { cases: { "@keywords": "keyword", "@operators": "type-operator", "@constants": "language-variable", "@default": "function" } }],
-      [/[a-z_]\w*\.(?=\s*\()/, "function"],
+      [/[a-z_]\w*[?!]?\.(?=\s*\()/, "function"],
       [new RegExp(NAME, "u"), {
         cases: {
           "@keywords": "keyword", "@operators": "type-operator", "@constants": "language-variable",
@@ -93,6 +98,18 @@ export default defineLanguage({
     ],
     braces: [[/\}/, "", "@pop"], [/\{/, "", "@braces"], { include: "@expression" }],
     docBlock: [[/^\s*"""/, "comment", "@pop"], [/.+/, "comment"]],
+    heex: [
+      [/"""/, "", "@pop"],
+      [/(<\/?)([a-zA-Z][\w-]*)/, ["tag-punctuation", "tag"], "@heexTag"],
+      [/[^"<]+|["<]/, ""],
+    ],
+    heexTag: [
+      [/\/?>/, "tag-punctuation", "@pop"],
+      [/(?=""")/, "", "@pop"],
+      [/[:@]?[a-zA-Z][\w:.-]*/, "attribute"],
+      [/\{[^}\n]*\}|"[^"\n]*"/, "attribute-value"],
+      [/[^/>"{:@a-zA-Z]+|./, ""],
+    ],
     heredoc: quoted('"""', true),
     charHeredoc: quoted("'''", true),
     double: quoted('"', true),

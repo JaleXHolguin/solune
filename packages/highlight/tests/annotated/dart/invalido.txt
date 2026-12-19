@@ -12,7 +12,7 @@ var ok = 1;
 // <- comment
 /// codigo()
 // <- comment
-//  ^^^^^^^^ variable
+//  ^^^^^^^^ dart-doc-code
 /// ```
 // <- comment
 void f() {}

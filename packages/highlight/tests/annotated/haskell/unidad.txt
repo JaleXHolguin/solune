@@ -1,0 +1,13 @@
+main :: IO ()
+// <- function
+//   ^^ haskell-double-colon
+//      ^^ haskell-type
+//         ^^ constant
+main = pure ()
+//          ^^ constant
+log :: String -> m ()
+// <- function
+//  ^^ haskell-double-colon
+//     ^^^^^^ haskell-type
+//               ^ haskell-type-variable
+//                 ^^ constant

@@ -15,7 +15,8 @@ defmodule MyApp.User do
   def create(%{name: name} = attrs, opts \\ []) when is_binary(name) do
 //^^^ keyword
 //    ^^^^^^ function
-//             ^^^^^ atom-key
+//             ^^^^ atom-key
+//                 ^ atom-punctuation
 //                                                   ^^^^^^^^^ function
 //                                                                   ^^ keyword
     case Repo.insert(attrs) do
@@ -24,10 +25,13 @@ defmodule MyApp.User do
 //            ^^^^^^ function
 //                          ^^ keyword
       {:ok, user} -> {:ok, user}
-//     ^^^ atom
-//                    ^^^ atom
+//     ^ atom-punctuation
+//      ^^ atom
+//                    ^ atom-punctuation
+//                     ^^ atom
       {:error, _} = err -> err
-//     ^^^^^^ atom
+//     ^ atom-punctuation
+//      ^^^^^ atom
 //             ^ comment
     end
 //  ^^^ keyword
@@ -36,7 +40,8 @@ defmodule MyApp.User do
   def greet(name), do: "Hola #{name}!\n" <> ~r/ab+c/i
 //^^^ keyword
 //    ^^^^^ function
-//                 ^^^ atom-key
+//                 ^^ atom-key
+//                   ^ atom-punctuation
 //                     ^^^^^ string
 //                           ^^ interpolation
 //                                 ^ interpolation
@@ -47,8 +52,10 @@ defmodule MyApp.User do
   def atoms, do: [:foo, :"a b", true, nil, __MODULE__, &1, ?a, 0x1F]
 //^^^ keyword
 //    ^^^^^ function
-//           ^^^ atom-key
-//                ^^^^ atom
+//           ^^ atom-key
+//             ^ atom-punctuation
+//                ^ atom-punctuation
+//                 ^^^ atom
 //                      ^^^^^^ atom
 //                              ^^^^ language-variable
 //                                    ^^^ language-variable

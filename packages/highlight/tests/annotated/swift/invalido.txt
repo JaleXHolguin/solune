@@ -8,10 +8,10 @@ func f(
 // <- storage
 //   ^ function
   a: Int,
-//^ function
+//^ swift-parameter-label
 //   ^^^ library-class
   _ b: String
 //^ function
-//  ^ function-parameter
+//  ^ swift-parameter
 //     ^^^^^^ library-class
 ) {}

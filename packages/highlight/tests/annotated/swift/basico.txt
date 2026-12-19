@@ -14,10 +14,10 @@ import Foundation
 //          ^ language-variable
 //             ^^^^^^^^^ library-class
 //                        ^ function
-//                          ^^^ function-parameter
+//                          ^^^ swift-parameter
 //                               ^^^ library-class
 //                                    ^^ function
-//                                       ^^^^ function-parameter
+//                                       ^^^^ swift-parameter
 //                                               ^^^^ keyword
 //                                                     ^^^^^ storage
 //                                                           ^^^^^^ storage
@@ -53,9 +53,9 @@ let r = #"crudo \(no)"#
 // <- storage
 //        ^^^^^^^^^^^ string
 self.count = items.count
-// <- language-variable
-//   ^^^^^ constant-variable
-//                 ^^^^^ constant-variable
+// <- swift-self
+//   ^^^^^ swift-property
+//                 ^^^^^ swift-property
 /* uno /* dos */ tres */ let z = nil
 // <- comment
 //                       ^^^ storage

@@ -1,0 +1,44 @@
+let fecha = /(?<año>\d{4})-[0-9]+|x/
+// <- storage
+//          ^^^^^^^^ regex
+//                  ^^ number
+//                    ^^^^^ regex
+//                         ^^^^^ number
+//                              ^ regex
+//                                ^^ regex
+let ruta = #/a/b/#
+// <- storage
+//         ^^^^^^^ regex
+let mitad = total / 2 / 3
+// <- storage
+//                  ^ number
+//                      ^ number
+func tomar(_ s: consuming String) -> String { let v = consume s; return copy v }
+// <- storage
+//   ^^^^^ function
+//         ^ function
+//           ^ swift-parameter
+//              ^^^^^^^^^ storage
+//                        ^^^^^^ library-class
+//                                   ^^^^^^ library-class
+//                                            ^^^ storage
+//                                                    ^^^^^^^ keyword
+//                                                               ^^^^^^ keyword
+//                                                                      ^^^^ keyword
+macro stringify<T>(_ value: T) -> (T, String) = #externalMacro(module: "M", type: "S")
+// <- storage
+//    ^^^^^^^^^ function
+//              ^ type
+//                 ^ function
+//                   ^^^^^ swift-parameter
+//                                    ^^^^^^ library-class
+//                                              ^^^^^^^^^^^^^^ builtin-function
+//                                                             ^^^^^^ library-method
+//                                                                      ^ string
+//                                                                          ^^^^ library-method
+//                                                                                 ^ string
+struct Par<each T> {}
+// <- storage
+//     ^^^ type
+//         ^^^^ keyword
+//              ^ type

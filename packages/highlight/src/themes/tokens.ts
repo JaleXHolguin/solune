@@ -164,10 +164,31 @@ const defs = {
   atom: { inherits: "constant-variable", scopes: "source.elixir constant.other.symbol.elixir", only: ["source.elixir"] },
   "enum-case": { inherits: "constant-variable", scopes: "source.php meta.enum.body.php constant.enum.php", only: ["source.php"] },
   "atom-key": { inherits: "constant", scopes: "source.elixir constant.other.keywords.elixir", only: ["source.elixir"] },
+  // Los dos puntos de :ok y de clave: (catppuccin los pinta como puntuación)
+  "atom-punctuation": { inherits: "atom-key", scopes: "source.elixir constant.other.symbol.elixir punctuation.definition.constant.elixir", only: ["source.elixir"] },
+  // Dart: [Referencias] y `código` en los comentarios /// y las anotaciones @override, con colores propios en catppuccin
+  "dart-doc-reference": { inherits: "parameter", scopes: "source.dart comment.block.documentation.dart variable.name.source.dart", only: ["source.dart"] },
+  "dart-doc-code": { inherits: "variable", scopes: "source.dart comment.block.documentation.dart variable.other.source.dart", only: ["source.dart"] },
+  "dart-annotation": { inherits: "storage", scopes: "source.dart storage.type.annotation.dart", only: ["source.dart"] },
+  // Parámetros de Swift: one-dark-pro y catppuccin los ponen en cursiva y con su propio color
+  "swift-parameter": { inherits: "parameter", scopes: "source.swift meta.definition.function.swift meta.parameter-clause.swift variable.parameter.function.swift", only: ["source.swift"] },
+  "swift-parameter-label": { inherits: "function", scopes: "source.swift meta.definition.function.swift meta.parameter-clause.swift variable.parameter.function.swift entity.name.function.swift", only: ["source.swift"] },
+  // Propiedades de la biblioteca estándar: .count   .isEmpty
+  "swift-property": { inherits: "constant-variable", scopes: "source.swift meta.definition.function.swift meta.definition.function.body.swift support.variable.swift", only: ["source.swift"] },
+  // self, Self y super: catppuccin no les da el color de this
+  "swift-self": { inherits: "language-variable", scopes: "source.swift meta.definition.function.swift meta.definition.function.body.swift variable.language.swift", only: ["source.swift"] },
+  // Código dentro de \( ... ): GitHub lo pinta con el color del string
+  "swift-embedded": { inherits: "fg", scopes: "source.swift meta.function-call.swift string.quoted.double.single-line.swift meta.embedded.line.swift source.swift", only: ["source.swift"] },
   "haskell-type": { inherits: "type", scopes: "source.haskell meta.function.type-declaration.haskell storage.type.haskell", only: ["source.haskell"] },
   "haskell-type-variable": { inherits: "parameter", scopes: "source.haskell meta.function.type-declaration.haskell variable.other.generic-type.haskell", only: ["source.haskell"] },
   "haskell-namespace": { inherits: "namespace", scopes: "source.haskell meta.import.haskell entity.name.namespace.haskell", only: ["source.haskell"] },
   "haskell-constructor": { inherits: "constant", scopes: "source.haskell constant.other.haskell", only: ["source.haskell"] },
+  // Campos de registro, el :: de las firmas y los pragmas {-# LANGUAGE X #-}: catppuccin y dark-plus les dan colores propios
+  "haskell-field": { inherits: "variable", scopes: "source.haskell meta.record.haskell variable.other.member.haskell", only: ["source.haskell"] },
+  "haskell-double-colon": { inherits: "type-operator", scopes: "source.haskell meta.function.type-declaration.haskell keyword.operator.double-colon.haskell", only: ["source.haskell"] },
+  "haskell-preprocessor": { inherits: "punctuation", scopes: "source.haskell meta.preprocessor.haskell", only: ["source.haskell"] },
+  "haskell-pragma": { inherits: "storage", scopes: "source.haskell meta.preprocessor.haskell keyword.other.preprocessor.pragma.haskell", only: ["source.haskell"] },
+  "haskell-extension": { inherits: "storage", scopes: "source.haskell meta.preprocessor.haskell keyword.other.preprocessor.extension.haskell", only: ["source.haskell"] },
 } satisfies Record<string, TokenDef>;
 
 export type TokenId = keyof typeof defs;

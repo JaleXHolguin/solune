@@ -4,12 +4,12 @@ import 'package:a/b.dart' as b;
 //                        ^^ keyword
 /// Usa [Foo] y `bar`.
 // <- comment
-//      ^^^^^ parameter
+//      ^^^^^ dart-doc-reference
 //            ^ comment
-//              ^^^^^ variable
+//              ^^^^^ dart-doc-code
 //                   ^ comment
 @override
-// <- storage
+// <- dart-annotation
 Future<List<int>> load(String url, {required int n}) async {
 // <- library-class
 //     ^^^^ library-class

@@ -1,6 +1,6 @@
 {-# LANGUAGE OverloadedStrings #-}
-//  ^^^^^^^^ storage
-//           ^^^^^^^^^^^^^^^^^ storage
+//  ^^^^^^^^ haskell-pragma
+//           ^^^^^^^^^^^^^^^^^ haskell-extension
 module Data.Forma (Forma(..), area) where
 // <- storage
 //     ^^^^^^^^^^ haskell-namespace
@@ -20,7 +20,7 @@ data Forma = Circulo Double | Rect { ancho :: Int }
 //           ^^^^^^^ haskell-constructor
 //                   ^^^^^^ haskell-type
 //                            ^^^^ haskell-constructor
-//                                   ^^^^^ variable
+//                                   ^^^^^ haskell-field
 //                                            ^^^ haskell-type
   deriving (Show, Eq)
 //^^^^^^^^ storage
@@ -47,7 +47,7 @@ main = do
 //                ^^ escape
 //                  ^ string
   r { ancho = 0x1F }
-//    ^^^^^ variable
+//    ^^^^^ haskell-field
 //            ^^^^ number
 {- bloque {- anidado -} -}
 // <- comment

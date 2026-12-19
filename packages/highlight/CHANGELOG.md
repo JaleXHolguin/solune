@@ -2,6 +2,33 @@
 
 Este proyecto sigue [SemVer](https://semver.org/lang/es/). La API, los nombres de tokens (`--sol-*`, `.sol-*`) y los nombres de temas y lenguajes son públicos.
 
+## Sin publicar
+
+### Tokens nuevos
+
+Algunos temas (one-dark-pro, catppuccin-mocha, dark-plus, GitHub) dan a estas partes un color o una cursiva propios, distintos del token general que usaban antes:
+
+- Swift: `swift-parameter` y `swift-parameter-label` (parámetros de funciones), `swift-property` (`.count`), `swift-self` y `swift-embedded` (código dentro de `\( … )`).
+- Dart: `dart-annotation` (`@override`), `dart-doc-reference` (`[Clase]`) y `dart-doc-code` (código en los comentarios `///`).
+- Elixir: `atom-punctuation` (los dos puntos de `:ok` y de `clave:`).
+- Haskell: `haskell-field` (campos de registro), `haskell-double-colon` (`::` de las firmas), `haskell-preprocessor`, `haskell-pragma` y `haskell-extension` (`{-# LANGUAGE X #-}`).
+
+Coincidencia con Shiki en los temas principales (github-light / one-dark-pro / dark-plus / catppuccin-mocha), antes y después:
+
+| Lenguaje | Antes | Ahora |
+|---|---|---|
+| Swift | 97,5 / 94,5 / 97,1 / 97,0 | 98,4 / 97,3 / 97,7 / 97,9 |
+| Dart | 99,1 / 98,0 / 99,6 / 96,2 | 99,2 / 98,6 / 99,6 / 98,8 |
+| Elixir | 99,1 / 97,7 / 98,9 / 98,2 | 99,4 / 98,8 / 99,7 / 99,4 |
+| Haskell | 99,8 / 99,9 / 99,0 / 96,2 | 99,9 / 99,9 / 99,8 / 98,6 |
+
+### Lenguajes
+
+- Swift: literales regex (`/(?<año>\d+)/` y `#/…/#`), `consume` y `copy`, `macro nombre`, `<each T>`, las etiquetas en las llamadas a macros (`#externalMacro(module:)`) y las vistas de SwiftUI con solo un cierre (`HStack {`).
+- Elixir: las plantillas `~H"""` de Phoenix se resaltan como HTML; variables fijadas (`^valor`) y funciones al final de una tubería sin paréntesis (`|> to_string`).
+- Dart: `extension type`, y el `>` de los argumentos de tipo con palabras reservadas (`drain<void>()`) ya no se toma por un operador.
+- Haskell: `()` en las firmas de tipo es una constante, como en las expresiones.
+
 ## 0.2.0 (2026-12-19)
 
 ### Lenguajes nuevos
