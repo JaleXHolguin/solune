@@ -1,62 +1,62 @@
 import Foundation
-// <- keyword
-//     ^^^^^^^^^^ type
+// <- flow-keyword
+//     ^^^^^^^^^^ plain-type
 @MainActor final class Store: ObservableObject, Sendable {
-// <- storage
-//         ^^^^^ storage
+// <- modifier
+//         ^^^^^ other-keyword
 //               ^^^^^ storage
-//                     ^^^^^ type
-//                            ^^^^^^^^^^^^^^^^ type
+//                     ^^^^^ plain-type
+//                            ^^^^^^^^^^^^^^^^ plain-type
 //                                              ^^^^^^^^ library-class
   func load<T: Decodable>(_ url: URL, as type: T.Type) async throws -> [String: T] {
 //^^^^ storage
-//     ^^^^ function
+//     ^^^^ function-name
 //          ^ language-variable
 //             ^^^^^^^^^ library-class
-//                        ^ function
+//                        ^ function-name
 //                          ^^^ swift-parameter
 //                               ^^^ library-class
-//                                    ^^ function
+//                                    ^^ function-name
 //                                       ^^^^ swift-parameter
-//                                               ^^^^ keyword
-//                                                     ^^^^^ storage
-//                                                           ^^^^^^ storage
+//                                               ^^^^ flow-keyword
+//                                                     ^^^^^ other-keyword
+//                                                           ^^^^^^ other-keyword
 //                                                                      ^^^^^^ library-class
     let x = foo.bar(1.5, label: true)
-//  ^^^ storage
-//              ^^^ library-method
+//  ^^^ other-keyword
+//              ^^^ swift-method
 //                  ^^^ number
-//                       ^^^^^ library-method
+//                       ^^^^^ swift-method
 //                              ^^^^ constant
     items.map { $0 + 1 }
-//        ^^^ builtin-function
+//        ^^^ library-function
 //              ^^ language-variable
 //                   ^ number
     print("hola \(name) \n")
-//  ^^^^^ builtin-function
+//  ^^^^^ library-function
 //         ^^^^ string
 //              ^^ interpolation
 //                    ^ interpolation
 //                      ^^ escape
     return [:]
-//  ^^^^^^ keyword
+//  ^^^^^^ flow-keyword
   }
 }
 enum E { case a, b(Int) }
 // <- storage
-//   ^ type
+//   ^ plain-type
 //       ^^^^ storage
-//            ^ constant-variable
-//               ^ constant-variable
+//            ^ enum-member
+//               ^ enum-member
 //                 ^^^ library-class
 let r = #"crudo \(no)"#
-// <- storage
+// <- other-keyword
 //        ^^^^^^^^^^^ string
 self.count = items.count
 // <- swift-self
 //   ^^^^^ swift-property
 //                 ^^^^^ swift-property
 /* uno /* dos */ tres */ let z = nil
-// <- comment
-//                       ^^^ storage
+// <- plain-comment
+//                       ^^^ other-keyword
 //                               ^^^ constant

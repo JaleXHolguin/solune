@@ -5,8 +5,8 @@
   var x = where.Trim();
 //        ^^^^^ variable
   var y = typeof (DateTime);
-//                ^^^^^^^^ type
+//                ^^^^^^^^ plain-type
   var q = from a in b where a.Ok select a;
 //        ^^^^ type-operator
-//                    ^^^^^ storage
+//                    ^^^^^ modifier
 //                               ^^^^^^ type-operator

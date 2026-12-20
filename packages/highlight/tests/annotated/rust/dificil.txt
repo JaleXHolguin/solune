@@ -1,9 +1,9 @@
 /* a /* b */ sigue */ let z = 'x';
-// <- comment
-//                    ^^^ storage
+// <- plain-comment
+//                    ^^^ declaration
 //                            ^^^ string
 let r = r#"a "b" c"#;
-// <- storage
+// <- declaration
 //         ^^^^^^^ string
 let l: &'static str = "a
 //       ^^^^^^ rust-lifetime

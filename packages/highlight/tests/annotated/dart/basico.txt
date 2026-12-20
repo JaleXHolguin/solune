@@ -1,58 +1,58 @@
 import 'package:a/b.dart' as b;
-// <- storage
-//     ^^^^^^^^^^^^^^^^^^ string
-//                        ^^ keyword
+// <- declaration
+//     ^^^^^^^^^^^^^^^^^^ interpolated-string
+//                        ^^ flow-keyword
 /// Usa [Foo] y `bar`.
-// <- comment
+// <- plain-comment
 //      ^^^^^ dart-doc-reference
-//            ^ comment
+//            ^ plain-comment
 //              ^^^^^ dart-doc-code
-//                   ^ comment
+//                   ^ plain-comment
 @override
 // <- dart-annotation
 Future<List<int>> load(String url, {required int n}) async {
-// <- library-class
-//     ^^^^ library-class
-//          ^^^ library-class
-//                ^^^^ function
-//                     ^^^^^^ library-class
-//                                  ^^^^^^^^ storage
-//                                           ^^^ library-class
-//                                                   ^^^^^ keyword
+// <- dart-class
+//     ^^^^ dart-class
+//          ^^^ dart-class
+//                ^^^^ function-name
+//                     ^^^^^^ dart-class
+//                                  ^^^^^^^^ modifier
+//                                           ^^^ dart-class
+//                                                   ^^^^^ flow-keyword
   final x = await http.get(Uri.parse('$base/x?q=${q.trim()}'));
-//^^^^^ storage
-//          ^^^^^ keyword
-//                     ^^^ function
-//                         ^^^ library-class
-//                             ^^^^^ function
-//                                   ^ string
+//^^^^^ modifier
+//          ^^^^^ flow-keyword
+//                     ^^^ function-name
+//                         ^^^ dart-class
+//                             ^^^^^ function-name
+//                                   ^ interpolated-string
 //                                    ^ interpolation
 //                                     ^^^^ parameter
-//                                         ^^^^^ string
+//                                         ^^^^^ interpolated-string
 //                                              ^^ interpolation
 //                                                ^ parameter
-//                                                  ^^^^ function
+//                                                  ^^^^ function-name
 //                                                        ^ interpolation
-//                                                         ^ string
+//                                                         ^ interpolated-string
   return items.where((e) => e.ok ? true : null).toList();
-//^^^^^^ keyword
-//             ^^^^^ function
+//^^^^^^ flow-keyword
+//             ^^^^^ function-name
 //                               ^ system-operator
-//                                 ^^^^ language-variable
+//                                 ^^^^ language-constant
 //                                      ^ system-operator
-//                                        ^^^^ language-variable
-//                                              ^^^^^^ function
+//                                        ^^^^ language-constant
+//                                              ^^^^^^ function-name
 }
 class _$Gen<T> extends Base with M implements I {}
-// <- storage
-//    ^^^^^ library-class
-//          ^ library-class
-//             ^^^^^^^ storage
-//                     ^^^^ library-class
-//                          ^^^^ storage
-//                               ^ library-class
-//                                 ^^^^^^^^^^ storage
-//                                            ^ library-class
+// <- declaration
+//    ^^^^^ dart-class
+//          ^ dart-class
+//             ^^^^^^^ declaration
+//                     ^^^^ dart-class
+//                          ^^^^ declaration
+//                               ^ dart-class
+//                                 ^^^^^^^^^^ declaration
+//                                            ^ dart-class
 const r = r'sin $nada';
-// <- storage
-//        ^^^^^^^^^^^^ string
+// <- modifier
+//        ^^^^^^^^^^^^ interpolated-string

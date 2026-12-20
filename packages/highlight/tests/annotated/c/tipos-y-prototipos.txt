@@ -1,12 +1,12 @@
   static struct Entry *find_entry(Key key, size_t count) {
 //              ^^^^^ c-type
-//                     ^^^^^^^^^^ function
+//                     ^^^^^^^^^^ function-name
 //                                ^^^ c-parameter-type
 //                                    ^^^ parameter
-//                                         ^^^^^^ storage
+//                                         ^^^^^^ storage-type
 //                                                ^^^^^ parameter
   return NULL;
-//^^^^^^ keyword
+//^^^^^^ flow-keyword
   }
   int inspect(Location, Bucket *, handle_t handle);
 //            ^^^^^^^^ c-parameter-type
@@ -19,9 +19,9 @@
   const Entry* item = find_entry(key, count);
 //      ^^^^^ c-type
 //                    ^^^^^^^^^^ function
-//                               ^^^ texto
+//                               ^^^ plain-text
   #define NEXT(p) ((struct Entry*) (p)->next)
 //                         ^^^^^ c-type
-//                                      ^^^^ variable
+//                                      ^^^^ plain-variable
   goto cleanup;
-//     ^^^^^^^ texto
+//     ^^^^^^^ plain-text

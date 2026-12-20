@@ -2,20 +2,20 @@
 //  ^^^^^^^^ haskell-pragma
 //           ^^^^^^^^^^^^^^^^^ haskell-extension
 module Data.Forma (Forma(..), area) where
-// <- storage
+// <- other-keyword
 //     ^^^^^^^^^^ haskell-namespace
 //                 ^^^^^ haskell-type
 //                       ^^ variable
 //                            ^^^^ function
-//                                  ^^^^^ storage
+//                                  ^^^^^ other-keyword
 import qualified Data.Map as M
-// <- storage
-//     ^^^^^^^^^ storage
+// <- other-keyword
+//     ^^^^^^^^^ other-keyword
 //               ^^^^^^^^ haskell-namespace
-//                        ^^ storage
+//                        ^^ other-keyword
 //                           ^ haskell-namespace
 data Forma = Circulo Double | Rect { ancho :: Int }
-// <- storage
+// <- other-keyword
 //   ^^^^^ haskell-type
 //           ^^^^^^^ haskell-constructor
 //                   ^^^^^^ haskell-type
@@ -23,7 +23,7 @@ data Forma = Circulo Double | Rect { ancho :: Int }
 //                                   ^^^^^ haskell-field
 //                                            ^^^ haskell-type
   deriving (Show, Eq)
-//^^^^^^^^ storage
+//^^^^^^^^ other-keyword
 //          ^^^^ haskell-type
 //                ^^ haskell-type
 area :: Num a => Forma -> M.Map k a
@@ -39,17 +39,17 @@ area (Circulo r) = pi * r `div` 2
 //    ^^^^^^^ haskell-constructor
 //                              ^ number
 main = do
-//     ^^ keyword
+//     ^^ flow-keyword
   let c = 'x' : "a\tb"
-//^^^ storage
+//^^^ other-keyword
 //         ^ string
-//               ^ string
+//               ^ quoted-string
 //                ^^ escape
-//                  ^ string
+//                  ^ quoted-string
   r { ancho = 0x1F }
 //    ^^^^^ haskell-field
 //            ^^^^ number
 {- bloque {- anidado -} -}
-// <- comment
+// <- plain-comment
 -- comentario
-// <- comment
+// <- plain-comment

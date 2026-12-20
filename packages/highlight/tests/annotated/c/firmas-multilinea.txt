@@ -4,11 +4,11 @@
       (Region *area, size_t size);
 //     ^^^^^^ c-parameter-type
 //             ^^^^ parameter
-//                   ^^^^^^ storage
+//                   ^^^^^^ storage-type
 //                          ^^^^ parameter
   Result
   open_region(region_t *region, size_t count)
-//^^^^^^^^^^^ function
+//^^^^^^^^^^^ function-name
 //            ^^^^^^^^ reserved-type
 //                      ^^^^^^ parameter
 //                                     ^^^^^ parameter
@@ -17,7 +17,7 @@
 //    ^^^^^^ reserved-type
       run(x * y);
 //    ^^^ function
-//        ^ texto
-//            ^ texto
+//        ^ plain-text
+//            ^ plain-text
       return data;
   }

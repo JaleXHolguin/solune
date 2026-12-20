@@ -18,21 +18,22 @@ export default defineLanguage({
   },
   states: {
     root: [
+      [/\/\/\/(?!\/).*/, "plain-comment"],
       [/\/\/(?=.*\b(?:TODO|FIXME|XXX)\b)/, "comment", "@todoComment"],
       [/\/\/.*/, "comment"],
-      [/\\\\.*/, "string"],
+      [/\\\\.*/, "plain-string"],
       [/"/, "string", "@string"],
       [/'(?:[^'\\]|\\(?:x[\da-fA-F]{2}|u\{[\da-fA-F]+\}|.))'/, "string"],
       [/0x[\da-fA-F_]+(?:\.[\da-fA-F_]+)?(?:[pP][+-]?\d+)?|0o[0-7_]+|0b[01_]+|\d[\d_]*(?:\.\d[\d_]*)?(?:[eE][+-]?\d+)?/, "number"],
       // Identificador con comillas: @"nombre raro"
-      [/@"(?:[^"\\\n]|\\.)*"?/, "field"],
-      [/@\w+/, "builtin-function"],
+      [/@"(?:[^"\\\n]|\\.)*"?/, "base-variable"],
+      [/@\w+/, "native-function"],
       // u8   i32   u0
-      [/\b[iu]\d+\b/, "storage"],
+      [/\b[iu]\d+\b/, "declaration"],
       // ArrayList(u8)
-      [new RegExp(`[A-Z]\\w*(?=\\s{0,20}\\()`, "u"), "type"],
-      [new RegExp(`${IDENT}(?=\\s{0,20}\\()`, "u"), { cases: { "@keywords": "keyword", "@storage": "storage", "@default": "function" } }],
-      [new RegExp(IDENT, "u"), { cases: { "@keywords": "keyword", "@storage": "storage", "@default": "field" } }],
+      [new RegExp(`[A-Z]\\w*(?=\\s{0,20}\\()`, "u"), "plain-type"],
+      [new RegExp(`${IDENT}(?=\\s{0,20}\\()`, "u"), { cases: { "@keywords": "keyword", "@storage": "declaration", "@default": "function-name" } }],
+      [new RegExp(IDENT, "u"), { cases: { "@keywords": "keyword", "@storage": "declaration", "@default": "base-variable" } }],
       [/[.:]/, "accessor"],
       [/[;,]/, "punctuation"],
       [/[{}()[\]]/, ""],

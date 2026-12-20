@@ -1,7 +1,7 @@
 def render(assigns) do
-// <- keyword
-//  ^^^^^^ function
-//                  ^^ keyword
+// <- flow-keyword
+//  ^^^^^^ function-name
+//                  ^^ flow-keyword
   ~H"""
   <div class={@clase} :if={@ver}><%= @nombre %></div>
 //^ tag-punctuation
@@ -17,11 +17,11 @@ def render(assigns) do
   <.link navigate="/a">x</.link>
   """
 end
-// <- keyword
+// <- flow-keyword
 def doble(x), do: ^x |> to_string
-// <- keyword
-//  ^^^^^ function
+// <- flow-keyword
+//  ^^^^^ function-name
 //            ^^ atom-key
 //              ^ atom-punctuation
-//                ^^ variable
-//                      ^^^^^^^^^ function
+//                ^^ plain-variable
+//                      ^^^^^^^^^ function-name

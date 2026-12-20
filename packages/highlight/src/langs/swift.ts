@@ -53,10 +53,10 @@ const words = {
     "SetAlgebra", "Strideable", "AdditiveArithmetic", "SignedNumeric", "SignedInteger", "UnsignedInteger"],
 };
 
-const pick = (fallback: "" | "library-method") => ({
+const pick = (fallback: "" | "call-argument" | "swift-method") => ({
   cases: {
-    "@keywords": "keyword", "@storage": "storage", "@languageVars": "swift-self", "@constants": "constant",
-    "@builtins": "library-class", "@globals": "builtin-function", "@default": fallback,
+    "@keywords": "flow-keyword", "@storage": "other-keyword", "@languageVars": "swift-self", "@constants": "constant",
+    "@builtins": "library-class", "@globals": "library-function", "@default": fallback,
   },
 }) as const;
 
@@ -65,21 +65,22 @@ export default defineLanguage({
   words,
   states: {
     root: [
+      [/\/\/\/.*/, "plain-comment"],
       [/\/\/.*/, "comment"],
-      [/\/\*/, "comment", "@comment"],
-      [/^#!.*/, "comment"],
+      [/\/\*/, "plain-comment", "@comment"],
+      [/^#!.*/, "plain-comment"],
       // #if DEBUG   #endif   #available(iOS 15, *)
-      [/(#)(if|elseif|else|endif|sourceLocation|warning|error)\b/, ["", "keyword"]],
-      [/#(?:available|unavailable|selector|keyPath|file\w*|line|column|function|dsohandle|colorLiteral|imageLiteral|externalMacro)\b/, "builtin-function", "@call"],
+      [/(#)(if|elseif|else|endif|sourceLocation|warning|error)\b/, ["", "flow-keyword"]],
+      [/#(?:available|unavailable|selector|keyPath|file\w*|line|column|function|dsohandle|colorLiteral|imageLiteral|externalMacro)\b/, "library-function", "@call"],
       // macro nombre   #externalMacro(module: "M")
-      [/(macro)(\s+)(\w+)/, ["storage", "", "function"], "@funcHead"],
-      [/#\w+(?=\s{0,20}\()/, "function", "@call"],
-      [/#\w+/, "function"],
-      [/(import)(\s+)(?:(class|struct|enum|protocol|func|var|let|typealias)(\s+))?([\w.]+)/, ["keyword", "", "storage", "", "type"]],
-      [/((?:class|struct|enum|protocol|actor|extension)\s+)(\w+)/, ["storage", "type"], "@typeHead"],
-      [/(typealias|associatedtype)(\s+)(\w+)/, ["storage", "", "type"]],
+      [/(macro)(\s+)(\w+)/, ["storage", "", "function-name"], "@funcHead"],
+      [/#\w+(?=\s{0,20}\()/, "function-name", "@call"],
+      [/#\w+/, "function-name"],
+      [/(import)(\s+)(?:(class|struct|enum|protocol|func|var|let|typealias)(\s+))?([\w.]+)/, ["flow-keyword", "", "storage", "", "plain-type"]],
+      [/((?:class|struct|enum|protocol|actor|extension)\s+)(\w+)/, ["storage", "plain-type"], "@typeHead"],
+      [/(typealias|associatedtype)(\s+)(\w+)/, ["storage", "", "plain-type"]],
       [/(case)(\s+)(?=\w+\s*(?:[(,=]|$))/, ["storage", ""], "@enumCases"],
-      [/(func)(\s+)([^\s(<]+)/, ["storage", "", "function"], "@funcHead"],
+      [/(func)(\s+)([^\s(<]+)/, ["storage", "", "function-name"], "@funcHead"],
       [/(init|subscript)([?!]?)(?=\s*[(<])/, ["storage", "operator"], "@funcHead"],
       { include: "@expression" },
     ],
@@ -92,38 +93,40 @@ export default defineLanguage({
       [/#{1,3}\/[^\n]{0,400}?\/#{1,3}/, "regex"],
       [/(?<=(?:^|[=(,:[{!&|?]|\breturn)\s{0,20})\/(?=[^\s/*](?:\\.|[^\\/\n]){0,400}\/)/, "regex", "@regex"],
       // consume x   copy x
-      [/\beach(?=\s+[A-Z])/, "keyword"],
-      [/\b(consume|copy)(?=\s+[\w$])(?!\s+(?:in|as|is)\b)/, "keyword"],
+      [/\beach(?=\s+[A-Z])/, "flow-keyword"],
+      [/\b(consume|copy)(?=\s+[\w$])(?!\s+(?:in|as|is)\b)/, "flow-keyword"],
       [/\$\d+|\$\w+/, "language-variable"],
       // @MainActor   @escaping
-      [/@\w+/, "storage"],
+      [/@\w+/, "modifier"],
       [NUMBER, "number"],
       // .self   T.Type
-      [/(\.)(self|Type|Protocol)\b/, ["", "keyword"]],
+      [/(\.)(self|Type|Protocol)\b/, ["", "flow-keyword"]],
       [/(\.)(init)(?=\s*\()/, ["", "storage"], "@call"],
       // Métodos y propiedades de la biblioteca estándar: .map { }   .count
-      [new RegExp(`(?<=\\.)(?:${METHODS})(?=\\s{0,20}[({])`, "u"), "builtin-function", "@call"],
+      [new RegExp(`(?<=\\.)(?:${METHODS})(?=\\s{0,20}[({])`, "u"), "library-function", "@call"],
       [new RegExp(`(?<=\\.)(?:${PROPERTIES})(?![\\w(])`, "u"), "swift-property"],
       // Llamada con etiquetas: foo(label: x)
-      [new RegExp(`${IDENT}(?=\\s{0,20}\\()`, "u"), pick("library-method"), "@call"],
+      [new RegExp(`${IDENT}(?=\\s{0,20}\\()`, "u"), pick("swift-method"), "@call"],
       // Llamada con solo un cierre: items.forEach { }
       // ...salvo en la cabecera de un for, if o while: for x in a.b {
-      [new RegExp(`(?<=\\w\\.)(?<!^\\s{0,40}(?:for|if|while|guard|switch|else if)\\b.{0,200})${IDENT}(?=\\s{0,20}\\{)`, "u"), "library-method"],
+      [new RegExp(`(?<=\\w\\.)(?<!^\\s{0,40}(?:for|if|while|guard|switch|else if)\\b.{0,200})${IDENT}(?=\\s{0,20}\\{)`, "u"), "swift-method"],
       // Vista de SwiftUI con solo un cierre: HStack {   GeometryReader { geo in
-      [/^(\s*)([A-Z]\w*)(?=\s{0,20}\{)/, ["", "builtin-function"]],
-      [new RegExp(`(?<=\\.)${IDENT}`, "u"), "variable"],
+      [/^(\s*)([A-Z]\w*)(?=\s{0,20}\{)/, ["", "library-function"]],
+      [new RegExp(`(?<=\\.)${IDENT}`, "u"), "plain-variable"],
       [WORD, pick("")],
       [/->/, "type-operator"],
-      [/[{}()[\]]/, "punctuation"],
+      [/[{}()[\]]/, "sign"],
       [/[,;.:]/, ""],
       [/[-+*/%=<>!&|^~?]+/, "type-operator"],
     ],
-    call: [[/\(/, "punctuation", ["@pop", "@args"]], [/(?=.)|$/, "", "@pop"]],
+    call: [[/\(/, "sign", ["@pop", "@args"]], [/(?=.)|$/, "", "@pop"]],
     args: [
-      [/\)/, "punctuation", "@pop"],
-      [/\(/, "punctuation", "@args"],
+      [/\)/, "sign", "@pop"],
+      [/\(/, "sign", "@args"],
       // Etiqueta de argumento
-      [new RegExp(`(${IDENT})(\\s*)(:)(?!:)`, "u"), ["library-method", "", "punctuation"]],
+      [new RegExp(`(${IDENT})(\\s*)(:)(?!:)`, "u"), ["swift-method", "", "sign"]],
+      // Un nombre suelto como argumento
+      [new RegExp(`(?<![\\w.$@#])(?=[a-z_])${IDENT}(?!\\w|\\s{0,20}[({"])`, "u"), pick("call-argument")],
       { include: "@expression" },
     ],
     typeHead: [
@@ -132,8 +135,9 @@ export default defineLanguage({
       [/(?=.)|$/, "", "@pop"],
     ],
     inherits: [
-      [/\{|(?=where\b)/, "", "@pop"],
-      [new RegExp(IDENT, "u"), { cases: { "@builtins": "library-class", "@default": "type" } }],
+      [/\{/, "sign", "@pop"],
+      [/(?=where\b)/, "", "@pop"],
+      [new RegExp(IDENT, "u"), { cases: { "@builtins": "library-class", "@default": "plain-type" } }],
       [/[\s,.&<>]+/, ""],
       [/(?=.)|$/, "", "@pop"],
     ],
@@ -141,34 +145,34 @@ export default defineLanguage({
       [/>/, "", "@pop"],
       [/(\w+)(\s*)(:)/, ["language-variable", "", ""]],
       // Paquete de parámetros: <each T>
-      [/each(?=\s+\w)/, "keyword"],
-      [new RegExp(IDENT, "u"), { cases: { "@builtins": "library-class", "@default": "type" } }],
+      [/each(?=\s+\w)/, "flow-keyword"],
+      [new RegExp(IDENT, "u"), { cases: { "@builtins": "library-class", "@default": "plain-type" } }],
       [/[\s,.&]+/, ""],
       [/(?=.)|$/, "", "@pop"],
     ],
     funcHead: [
       [/</, "", "@generics"],
-      [/\(/, "punctuation", ["@pop", "@params"]],
+      [/\(/, "sign", ["@pop", "@params"]],
       [/(?=.)|$/, "", "@pop"],
     ],
     params: [
-      [/\)/, "punctuation", "@pop"],
+      [/\)/, "sign", "@pop"],
       // _ nombre: Tipo   etiqueta nombre: Tipo   nombre: Tipo
-      [/(\w+)(\s+)(\w+)(?=\s*:)/, ["function", "", "swift-parameter"], "@paramType"],
+      [/(\w+)(\s+)(\w+)(?=\s*:)/, ["function-name", "", "swift-parameter"], "@paramType"],
       [/(\w+)(?=\s*:)/, "swift-parameter-label", "@paramType"],
-      [/@\w+/, "storage"],
+      [/@\w+/, "modifier"],
       [/[\s,]+/, ""],
       // Los parámetros pueden seguir en la línea siguiente
       [/(?=.)/, "", "@pop"],
     ],
     paramType: [
       [/(?=[,)])/, "", "@pop"],
-      [/\(/, "", "@args"],
+      [/\(/, "sign", "@args"],
       { include: "@expression" },
     ],
     enumCases: [
-      [/\w+/, "constant-variable"],
-      [/\(/, "", "@args"],
+      [/\w+/, "enum-member"],
+      [/\(/, "sign", "@args"],
       [/[\s,]+/, ""],
       [/(?=.)|$/, "", "@pop"],
     ],
@@ -176,7 +180,7 @@ export default defineLanguage({
       [/\)/, "interpolation", "@pop"],
       [/\(/, "", "@parens"],
       // Nombres sueltos, puntos y espacios: sin color propio, salvo en GitHub
-      [/(?<![.\w])[a-z_]\w*(?![\w(:])/, { cases: { "@languageVars": "swift-self", "@keywords": "keyword", "@storage": "storage", "@constants": "constant", "@default": "swift-embedded" } }],
+      [/(?<![.\w])[a-z_]\w*(?![\w(:])/, { cases: { "@languageVars": "swift-self", "@keywords": "flow-keyword", "@storage": "storage", "@constants": "constant", "@default": "swift-embedded" } }],
       [/[\s.,]+/, "swift-embedded"],
       { include: "@expression" },
     ],
@@ -184,7 +188,7 @@ export default defineLanguage({
     regex: [
       [/\//, "regex", "@pop"],
       [/\[(?:\\.|[^\]\\\n])*\]|\\[dDsSwWbB]/, "number"],
-      [/(\(\?<)(\w+)(>)/, ["keyword", "variable", "keyword"]],
+      [/(\(\?<)(\w+)(>)/, ["flow-keyword", "plain-variable", "flow-keyword"]],
       [/\\./, "escape"],
       [/\|/, "type-operator"],
       [/[^\\/[|]+/, "regex"],
@@ -194,6 +198,6 @@ export default defineLanguage({
     raw: [[/"#{1,3}/, "string-punctuation", "@pop"], [/$/, "", "@pop"], [/[^"]+|"/, "string"]],
     rawBlock: [[/"""#{1,3}/, "string-punctuation", "@pop"], [/[^"]+|"/, "string"]],
     // Los comentarios de bloque se anidan
-    comment: [[/\*\//, "comment", "@pop"], [/\/\*/, "comment", "@comment"], [/[^*/]+|[*/]/, "comment"]],
+    comment: [[/\*\//, "plain-comment", "@pop"], [/\/\*/, "plain-comment", "@comment"], [/[^*/]+|[*/]/, "plain-comment"]],
   },
 });

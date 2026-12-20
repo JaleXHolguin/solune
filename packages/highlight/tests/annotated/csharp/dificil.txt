@@ -1,5 +1,5 @@
 var a = $"x {b.C:N2} {{no}}";
-// <- storage
+// <- modifier
 //        ^ string
 //             ^ object
 //              ^^^ string
@@ -7,10 +7,10 @@ var d = @"C:\a ""b"" \n";
 //        ^^^^ string
 //             ^^ escape
 var e = "sin cerrar
-//       ^^^^^^^^^^ string
+//       ^^^^^^^^^^ quoted-string
 #region Cosas
 //^^^^^ storage
 int f = 1;
-// <- storage
+// <- declaration
 //  ^ declared-variable
 //      ^ number

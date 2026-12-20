@@ -1,23 +1,23 @@
 package a.b
-// <- storage
+// <- declaration
 //      ^^^ package
 data class Foo(val x: Int = 1) : Bar()
-// <- storage
+// <- modifier
 //   ^^^^^ storage
-//         ^^^ type
-//             ^^^ storage
-//                    ^^^ type
+//         ^^^ plain-type
+//             ^^^ modifier
+//                    ^^^ plain-type
 //                          ^ number
-//                               ^^^ type
+//                               ^^^ plain-type
 fun <T> lista(a: T?): List<T> = if (a == null) emptyList() else listOf(a)
 // <- storage
-//      ^^^^^ function
-//                    ^^^^ type
+//      ^^^^^ function-name
+//                    ^^^^ plain-type
 //                              ^^ keyword
 //                                       ^^^^ language-variable
-//                                                              ^^^^^^ function
+//                                                              ^^^^^^ function-name
 val s = "hola $x ${y + 1}\n"
-// <- storage
+// <- modifier
 //       ^^^^ string
 //            ^^ variable
 //               ^^ interpolation

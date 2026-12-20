@@ -1,12 +1,12 @@
 <?php
 $a = <<<FIN
-// <- variable
+// <- plain-variable
 hola $b
 // <- string
-//   ^^ variable
+//   ^^ plain-variable
 FIN;
 $c = 'sin cerrar
-// <- variable
+// <- plain-variable
 //    ^^^^^^^^^^ string
 return
 // <- string

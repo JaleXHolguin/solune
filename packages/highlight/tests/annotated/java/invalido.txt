@@ -7,5 +7,5 @@ String t = """
 //^^^^^^^ string
   """;
 int x = 1;
-// <- keyword
+// <- flow-keyword
 //      ^ number

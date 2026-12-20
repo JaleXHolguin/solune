@@ -1,31 +1,31 @@
 template <typename T>
 // <- storage
 //        ^^^^^^^^ storage
-//                 ^ type
+//                 ^ plain-type
 class Foo : public Bar {
 // <- storage
-//    ^^^ type
+//    ^^^ plain-type
 //          ^^^^^^ storage
-//                 ^^^ type
+//                 ^^^ plain-type
  public:
 //^^^^^ storage
   explicit Foo(int x) : x_(x) {}
 //^^^^^^^^ storage
-//         ^^^ function
+//         ^^^ function-name
 //             ^^^ storage
 //                 ^ parameter
   std::string f() const { return nullptr; }
 //^^^ scope-name
-//            ^ function
-//                ^^^^^ storage
-//                        ^^^^^^ keyword
-//                               ^^^^^^^ language-variable
+//            ^ function-name
+//                ^^^^^ modifier
+//                        ^^^^^^ flow-keyword
+//                               ^^^^^^^ language-constant
 };
 auto r = R"x(a "b" )" c)x"; // nota
 // <- storage
 //           ^^^^^^^^^^ string
 //                          ^^^^^^^ comment
 auto p = new Foo(static_cast<int>(1.5));
-//       ^^^ keyword
+//       ^^^ flow-keyword
 //               ^^^^^^^^^^^ type-operator
 //                                ^^^ number

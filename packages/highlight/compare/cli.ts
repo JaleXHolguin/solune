@@ -19,15 +19,12 @@ if (unknown.length) {
 /** Excepciones aceptadas en las fases 0 y 3: su techo no permite llegar a 95 %. */
 const MATCH_EXCEPTIONS: Record<string, Record<string, number>> = {
   "catppuccin-mocha": { javascript: 90, typescript: 90, jsx: 90, tsx: 90, bash: 90, graphql: 90, scss: 90 },
-  // one-dark-pro pone en cursiva los parámetros de Swift, con el color de función: ningún token tiene esa combinación
-  "one-dark-pro": { swift: 93 },
 };
 /**
  * Diferencias a propósito; estos mínimos solo detectan regresiones.
  * mdx: Shiki no distingue negrita, cursiva ni títulos, y Solune los pinta como en .md.
- * sql: Shiki deja sin color true, false y lo que va dentro de ARRAY[...].
  */
-const MATCH_FLOOR: Record<string, number> = { mdx: 74, sql: 92 };
+const MATCH_FLOOR: Record<string, number> = { mdx: 74 };
 const MAIN_GOAL = 98;
 const OTHER_GOAL = 93;
 const themes = await loadThemes(flags.includes("--all-themes") ? THEME_NAMES : MAIN_THEMES);

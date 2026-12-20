@@ -4,15 +4,15 @@ select status, o.oid as owner from t where status = $1
 //                                                   ^ number
 create table t (key text, data jsonb)
 //              ^^^ texto
-//                  ^^^^ storage
+//                  ^^^^ storage-type
 //                        ^^^^ texto
-//                             ^^^^^ storage
+//                             ^^^^^ storage-type
 returns text as $$
 //              ^^ texto
 comment on table t is 'x'
-// <- storage
+// <- other-keyword
 select array['abc', 1], [mi columna], true
-//            ^^^ string
+//            ^^^ quoted-string
 //                  ^ number
 //                     ^^^^^^^^^^^^ texto
 //                                    ^^^^ constant

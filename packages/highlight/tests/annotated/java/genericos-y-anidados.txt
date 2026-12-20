@@ -1,12 +1,12 @@
   public <T> Box<T> of(T value) { return null; }
-//        ^ builtin
+//        ^ class-name
 //           ^^^ class-name
 //                  ^^ function
   Outer.Inner target = outer.new Inner(VALUE);
 //^^^^^ class-name
-//      ^^^^^ class-name
-//            ^^^^^^ variable
-//                           ^^^ keyword
+//      ^^^^^ texto
+//            ^^^^^^ plain-variable
+//                           ^^^ flow-keyword
 //                               ^^^^^ java-constructor
   for (Map.Entry<String, Integer> e : all) {}
 //     ^^^ class-name
@@ -16,4 +16,4 @@
 //                                   ^^^^^^^^^ class-name
   boolean b = left < RIGHT && other.VALUE > 2;
 //                   ^^^^^ texto
-//                                  ^^^^^ object
+//                                  ^^^^^ java-object

@@ -1,20 +1,20 @@
 var s = 'sin cerrar
-// <- storage
-//      ^^^^^^^^^^^ string
+// <- declaration
+//      ^^^^^^^^^^^ interpolated-string
 var ok = 1;
-// <- storage
+// <- declaration
 //       ^ number
 /* a /* b */ c */ int n = 0;
-// <- comment
-//                ^^^ library-class
+// <- plain-comment
+//                ^^^ dart-class
 //                        ^ number
 /// ```
-// <- comment
+// <- plain-comment
 /// codigo()
-// <- comment
+// <- plain-comment
 //  ^^^^^^^^ dart-doc-code
 /// ```
-// <- comment
+// <- plain-comment
 void f() {}
-// <- storage
-//   ^ function
+// <- declaration
+//   ^ function-name

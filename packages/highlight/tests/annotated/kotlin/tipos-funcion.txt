@@ -1,17 +1,17 @@
 fun <A> usar(crear: (A, B) -> C) = 1
-//                   ^ type
-//                      ^ type
+//                   ^ plain-type
+//                      ^ plain-type
 //                         ^^ storage
-//                            ^ type
+//                            ^ plain-type
 val x = y as okio.Options
 //        ^^ storage
-//           ^^^^^^^^^^^^ type
+//           ^^^^^^^^^^^^ plain-type
 single { Servicio(get(), otro) }
-//                ^^^ function
+//                ^^^ function-name
 val total: Int get() = 1
 //             ^^^ storage
 return@bucle this
 //    ^^^^^^ texto
 @file:Suppress
-// <- type
+// <- plain-type
 //^^^ storage

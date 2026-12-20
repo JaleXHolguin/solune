@@ -1,29 +1,29 @@
 defmodule MyApp.User do
-// <- keyword
-//        ^^^^^ type
-//              ^^^^ type
-//                   ^^ keyword
+// <- flow-keyword
+//        ^^^^^ plain-type
+//              ^^^^ plain-type
+//                   ^^ flow-keyword
   @moduledoc """
-//^^^^^^^^^^^^^^ comment
+//^^^^^^^^^^^^^^ plain-comment
   Docs
-//^^^^ comment
+//^^^^ plain-comment
   """
-//^^^ comment
+//^^^ plain-comment
   @max 10
-//^^^^ variable
+//^^^^ plain-variable
 //     ^^ number
   def create(%{name: name} = attrs, opts \\ []) when is_binary(name) do
-//^^^ keyword
-//    ^^^^^^ function
+//^^^ flow-keyword
+//    ^^^^^^ function-name
 //             ^^^^ atom-key
 //                 ^ atom-punctuation
-//                                                   ^^^^^^^^^ function
-//                                                                   ^^ keyword
+//                                                   ^^^^^^^^^ function-name
+//                                                                   ^^ flow-keyword
     case Repo.insert(attrs) do
-//  ^^^^ keyword
-//       ^^^^ type
-//            ^^^^^^ function
-//                          ^^ keyword
+//  ^^^^ flow-keyword
+//       ^^^^ plain-type
+//            ^^^^^^ function-name
+//                          ^^ flow-keyword
       {:ok, user} -> {:ok, user}
 //     ^ atom-punctuation
 //      ^^ atom
@@ -32,36 +32,37 @@ defmodule MyApp.User do
       {:error, _} = err -> err
 //     ^ atom-punctuation
 //      ^^^^^ atom
-//             ^ comment
+//             ^ plain-comment
     end
-//  ^^^ keyword
+//  ^^^ flow-keyword
   end
-//^^^ keyword
+//^^^ flow-keyword
   def greet(name), do: "Hola #{name}!\n" <> ~r/ab+c/i
-//^^^ keyword
-//    ^^^^^ function
+//^^^ flow-keyword
+//    ^^^^^ function-name
 //                 ^^ atom-key
 //                   ^ atom-punctuation
-//                     ^^^^^ string
+//                     ^ string-punctuation
+//                      ^^^^ string
 //                           ^^ interpolation
 //                                 ^ interpolation
 //                                  ^ string
 //                                   ^^ escape
-//                                     ^ string
+//                                     ^ string-punctuation
 //                                          ^^^^^^^^^ string
   def atoms, do: [:foo, :"a b", true, nil, __MODULE__, &1, ?a, 0x1F]
-//^^^ keyword
-//    ^^^^^ function
+//^^^ flow-keyword
+//    ^^^^^ function-name
 //           ^^ atom-key
 //             ^ atom-punctuation
 //                ^ atom-punctuation
 //                 ^^^ atom
 //                      ^^^^^^ atom
-//                              ^^^^ language-variable
-//                                    ^^^ language-variable
+//                              ^^^^ language-constant
+//                                    ^^^ language-constant
 //                                         ^^^^^^^^^^ language-variable
-//                                                     ^^ variable
+//                                                     ^^ plain-variable
 //                                                         ^^ number
 //                                                             ^^^^ number
 end
-// <- keyword
+// <- flow-keyword

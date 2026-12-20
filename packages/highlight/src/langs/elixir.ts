@@ -9,7 +9,7 @@ const interpolation: Rule = [/#\{/, "interpolation", "@interpolated"];
 const quoted = (close: string, multiline = false): Rule[] => [
   ...escapes,
   interpolation,
-  [new RegExp(close), "string", "@pop"],
+  [new RegExp(close), "string-punctuation", "@pop"],
   ...(multiline ? [] : [[/$/, "", "@pop"] as Rule]),
   [/[^\\#"']+|./, "string"],
 ];
@@ -36,17 +36,17 @@ export default defineLanguage({
   },
   states: {
     root: [
-      [/#.*/, "comment"],
+      [/#.*/, "plain-comment"],
       // La documentación cuenta como comentario: @doc """ … """
-      [/@(?:module|type)?doc\s+"""/, "comment", "@docBlock"],
-      [/@(?:module|type)?doc\s+~[sS]"""/, "comment", "@docBlock"],
-      [/@(?:module|type)?doc\s+(?:"(?:[^"\\]|\\.)*"|false\b)/, "comment"],
+      [/@(?:module|type)?doc\s+"""/, "plain-comment", "@docBlock"],
+      [/@(?:module|type)?doc\s+~[sS]"""/, "plain-comment", "@docBlock"],
+      [/@(?:module|type)?doc\s+(?:"(?:[^"\\]|\\.)*"|false\b)/, "plain-comment"],
       { include: "@expression" },
     ],
     expression: [
       [/"""/, "string", "@heredoc"],
       [/'''/, "string", "@charHeredoc"],
-      [/"/, "string", "@double"],
+      [/"/, "string-punctuation", "@double"],
       [/'/, "string", "@single"],
       // Sigilos. ~H es una plantilla HEEx de Phoenix: se resalta como HTML
       [/~H"""/, "", "@heex"],
@@ -65,30 +65,30 @@ export default defineLanguage({
       [/([a-zA-Z_][\w]*[?!]?)(:)(?!:)/, ["atom-key", "atom-punctuation"]],
       [/\?(?:\\.|[^\s\\])/, "number"],
       [/0x[\da-fA-F_]+|0o[0-7_]+|0b[01_]+|\d[\d_]*(?:\.\d[\d_]*)?(?:[eE][+-]?\d+)?/, "number"],
-      [/@[a-z_]\w*/, "variable"],
-      [/&\d*/, "variable"],
+      [/@[a-z_]\w*/, "plain-variable"],
+      [/&\d*/, "plain-variable"],
       [/(?<!\.)__\w+__/, "language-variable"],
       // Variable fijada: ^valor
-      [/(\^)([a-z_]\w*)/, ["variable", "variable"]],
+      [/(\^)([a-z_]\w*)/, ["plain-variable", "plain-variable"]],
       // Función sin paréntesis al final de una tubería: |> to_string
-      [new RegExp(`(?<=\\|>\\s{0,20})${NAME}(?![\\w?!]|\\s{0,20}[(.])`, "u"), "function"],
+      [new RegExp(`(?<=\\|>\\s{0,20})${NAME}(?![\\w?!]|\\s{0,20}[(.])`, "u"), "function-name"],
       // _ y _ignorada
-      [/_\w*(?!\w|\s{0,20}\()/, "comment"],
-      [/[A-Z][\w]*/, "type"],
+      [/_\w*(?!\w|\s{0,20}\()/, "plain-comment"],
+      [/[A-Z][\w]*/, "plain-type"],
       // def nombre
-      [new RegExp(`(def(?:p|macrop?|guardp?|delegate)?)(\\s+)(${NAME})`, "u"), ["keyword", "", "function"]],
-      [new RegExp(`${NAME}(?=\\s{0,20}\\()`, "u"), { cases: { "@keywords": "keyword", "@operators": "type-operator", "@constants": "language-variable", "@default": "function" } }],
-      [/[a-z_]\w*[?!]?\.(?=\s*\()/, "function"],
+      [new RegExp(`(def(?:p|macrop?|guardp?|delegate)?)(\\s+)(${NAME})`, "u"), ["flow-keyword", "", "function-name"]],
+      [new RegExp(`${NAME}(?=\\s{0,20}\\()`, "u"), { cases: { "@keywords": "flow-keyword", "@operators": "type-operator", "@constants": "language-constant", "@default": "function-name" } }],
+      [/[a-z_]\w*[?!]?\.(?=\s*\()/, "function-name"],
       [new RegExp(NAME, "u"), {
         cases: {
-          "@keywords": "keyword", "@operators": "type-operator", "@constants": "language-variable",
+          "@keywords": "flow-keyword", "@operators": "type-operator", "@constants": "language-constant",
           "@languageVars": "language-variable", "@default": "",
         },
       }],
       [/::|->|<-|\\\\/, "type-operator"],
       [/\|>|<>|=>|\+\+|--|\.\./, "operator"],
       [/[-+*/=<>!&|^~]+/, "operator"],
-      [/[{}()[\],.;]/, "punctuation"],
+      [/[{}()[\],.;]/, "sign"],
       [/%/, ""],
     ],
     interpolated: [
@@ -97,7 +97,7 @@ export default defineLanguage({
       { include: "@expression" },
     ],
     braces: [[/\}/, "", "@pop"], [/\{/, "", "@braces"], { include: "@expression" }],
-    docBlock: [[/^\s*"""/, "comment", "@pop"], [/.+/, "comment"]],
+    docBlock: [[/^\s*"""/, "plain-comment", "@pop"], [/.+/, "plain-comment"]],
     heex: [
       [/"""/, "", "@pop"],
       [/(<\/?)([a-zA-Z][\w-]*)/, ["tag-punctuation", "tag"], "@heexTag"],

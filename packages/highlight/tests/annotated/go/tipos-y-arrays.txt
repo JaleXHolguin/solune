@@ -1,22 +1,22 @@
   pairs := make(authPairs, 0, 2)
-//              ^^^^^^^^^ type
+//              ^^^^^^^^^ plain-type
   buf := new(bytes.Buffer)
-//                 ^^^^^^ type
+//                 ^^^^^^ plain-type
   item := authPair { key: "x" }
-//        ^^^^^^^^ type
+//        ^^^^^^^^ plain-type
   return &api.entry{value: 1}
-//            ^^^^^ type
+//            ^^^^^ plain-type
   var arr [length + 2]byte
-//         ^^^^^^ variable
+//         ^^^^^^ plain-variable
 //                  ^ number
-//                    ^^^^ keyword
+//                    ^^^^ storage
   arr = [1]int{3}
 //       ^ number
 //             ^ number
   if err != nil { return }
-//          ^^^ language-variable
+//          ^^^ language-constant
   if method == http.MethodPost { return }
-//                  ^^^^^^^^^^ variable
+//                  ^^^^^^^^^^ plain-variable
   m := other.make(value)
-//           ^^^^ function
-//                ^^^^^ variable
+//           ^^^^ go-function
+//                ^^^^^ plain-variable

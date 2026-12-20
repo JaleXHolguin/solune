@@ -20,22 +20,22 @@ export default defineLanguage({
   },
   states: {
     root: [
-      [/\/\*\*(?!\/)/, "comment", "@doc"],
+      [/\/\*\*(?!\/)/, "plain-comment", "@doc"],
       ...slashComments,
-      [/^#!.*/, "comment"],
-      [/(package|import)(\s+)([\w.`]+)(\.\*)?/, ["storage", "", "package", "package"]],
+      [/^#!.*/, "plain-comment"],
+      [/(package|import)(\s+)([\w.`]+)(\.\*)?/, ["declaration", "", "package", "package"]],
       // Etiquetas: return@map   loop@ while (true)
       [/(?<=\w)@(?:(?!(?:while|for|do)\b)\w+)?/, ""],
-      [/(@)(\w+)(:)([\w.]+)/, ["type", "storage", "", "type"]],
-      [/@[\w.]+/, "type"],
+      [/(@)(\w+)(:)([\w.]+)/, ["plain-type", "storage", "", "plain-type"]],
+      [/@[\w.]+/, "plain-type"],
       // val Receptor.nombre
-      [/(val|var)(\s+)([A-Z]\w*)(?=(?:<[^>]*>)?\??\.\w)/, ["storage", "", "type"]],
-      [/((?:class|interface|object)\s+)(\w+)/, ["storage", "type"], "@classHead"],
-      [/(typealias)(\s+)(\w+)/, ["storage", "", "type"]],
+      [/(val|var)(\s+)([A-Z]\w*)(?=(?:<[^>]*>)?\??\.\w)/, ["storage", "", "plain-type"]],
+      [/((?:class|interface|object)\s+)(\w+)/, ["storage", "plain-type"], "@classHead"],
+      [/(typealias)(\s+)(\w+)/, ["declaration", "", "plain-type"]],
       // fun <T> Receptor.nombre(
       [/(fun)(\s*)(?=<)/, ["storage", ""], "@generics"],
-      [/(?<=\bfun\s[^=({]{0,200})(\.)?([A-Z]\w*)(?=(?:<[^>]*>)?\??(?:\.\w+)+\s*\()/, ["", "type"]],
-      [/(?<=\bfun\s[^=({]{0,200})(\w+|`[^`]*`)(?=\s*\()/, "function"],
+      [/(?<=\bfun\s[^=({]{0,200})(\.)?([A-Z]\w*)(?=(?:<[^>]*>)?\??(?:\.\w+)+\s*\()/, ["", "plain-type"]],
+      [/(?<=\bfun\s[^=({]{0,200})(\w+|`[^`]*`)(?=\s*\()/, "function-name"],
       { include: "@expression" },
     ],
     expression: [
@@ -43,11 +43,11 @@ export default defineLanguage({
       [/"/, "string-punctuation", "@string"],
       [/'(?:[^'\\]|\\.[^']*)'/, "string"],
       [NUMBER, "number"],
-      [/(::)(class)\b/, ["", "storage"]],
-      [/(::)(\w+)/, ["", "function"]],
+      [/(::)(class)\b/, ["", "function-name"]],
+      [/(::)(\w+)/, ["", "function-name"]],
       // Tras un punto, "get" o "value" son nombres, no palabras clave
-      [/(\.)([a-zA-Z_]\w*)(?=<[\w\s,.?<>*]*>\s*[({])/, ["", "function"], "@generics"],
-      [/(\.)([a-zA-Z_]\w*)(?=\s*\(|\s+\{)/, ["", "function"]],
+      [/(\.)([a-zA-Z_]\w*)(?=<[\w\s,.?<>*]*>\s*[({])/, ["", "function-name"], "@generics"],
+      [/(\.)([a-zA-Z_]\w*)(?=\s*\(|\s+\{)/, ["", "function-name"]],
       [/(\.)([a-zA-Z_]\w*)/, ["", ""]],
       [/(as\??|is)(\s+)(?=(?:[a-z]\w*\.)*[A-Z])/, ["storage", ""], "@type"],
       // : (A, B) -> C
@@ -55,17 +55,17 @@ export default defineLanguage({
       // a: Tipo<X>   a: (A, B) -> C   a: ((A) -> B)?
       [/(:)(\s*)(?=\w|\((?:\(|[^()]*(?:\([^()]*\)[^()]*)?\)\s*->))/, ["", ""], "@type"],
       // "A : B<C> {" hereda; "lista<C> {" llama
-      [/[A-Z]\w*(?=<[\w\s,.?<>*]*>\s*(?:\{|::))/, "type", "@generics"],
+      [/[A-Z]\w*(?=<[\w\s,.?<>*]*>\s*(?:\{|::))/, "plain-type", "@generics"],
       // class X : A, B {   class X : A by a, B by b
-      [/[A-Z]\w*(?=\s+(?:by\s|\{))(?<=[:,]\s{1,40}\w+)/, "type"],
-      [/\w+(?=<[\w\s,.?<>*]*>\s*[({])/, "function", "@generics"],
+      [/[A-Z]\w*(?=\s+(?:by\s|\{))(?<=[:,]\s{1,40}\w+)/, "plain-type"],
+      [/\w+(?=<[\w\s,.?<>*]*>\s*[({])/, "function-name", "@generics"],
       // Palabras que solo son clave en ciertos sitios: set(value)   data = 1
       [/(?:value(?!\s+class)|data(?!\s+(?:class|object)))\b(?!\s*[({])|(?:inner|open|expect|actual|get|set|init|annotation|operator|by|where|constructor|final|infix|override)(?=\s*[.),;:=+\-*/%<>\]?!&|}])/, ""],
-      [/(?:get|set|value|open|constructor|annotation)(?=\s*\()(?<=[=(,{>]\s{0,9}\w+)|(?:get|annotation)(?=\(")/, "function"],
+      [/(?:get|set|value|open|constructor|annotation)(?=\s*\()(?<=[=(,{>]\s{0,9}\w+)|(?:get|annotation)(?=\(")/, "function-name"],
       [/<(?=(?:(?:out|in)\s+)?[A-Z][\w\s,.?<>*]*>)/, "", "@typeArgs"],
       // Con paréntesis o con lambda final: map { }
-      [/\w+(?=\s*[({])/, { cases: { "@keywords": "keyword", "@storage": "storage", "@languageVars": "language-variable", "@constants": "constant", "@default": "function" } }],
-      [/[a-zA-Z_\xC0-\u{10FFFF}][\w\xC0-\u{10FFFF}]*/u, { cases: { "@keywords": "keyword", "@storage": "storage", "@languageVars": "language-variable", "@constants": "constant", "@default": "" } }],
+      [/\w+(?=\s*[({])/, { cases: { "@keywords": "keyword", "@storage": "storage", "@languageVars": "language-variable", "@constants": "constant", "@default": "function-name" } }],
+      [/[a-zA-Z_\xC0-\u{10FFFF}][\w\xC0-\u{10FFFF}]*/u, { cases: { "@keywords": "keyword", "@storage": "modifier", "@languageVars": "language-variable", "@constants": "constant", "@default": "" } }],
       [/->/, "storage"],
       [/\.\.<?|\+\+|--/, "type-operator"],
       [/\?:/, ""],
@@ -81,10 +81,10 @@ export default defineLanguage({
     type: [
       [/\s+/, ""],
       [/suspend\b/, "storage"],
-      [/([\w.]*)(\()(?=\(|[^()]*(?:\([^()]*\)[^()]*)?\)\s*->)/, ["type", ""], ["@pop", "@typeParens"]],
+      [/([\w.]*)(\()(?=\(|[^()]*(?:\([^()]*\)[^()]*)?\)\s*->)/, ["plain-type", ""], ["@pop", "@typeParens"]],
       [/(?:this|super)(?=\()/, "language-variable", "@pop"],
-      [/[\w.]+(?=\s*[({])/, "type", "@pop"],
-      [/[\w.]+/, "type", ["@pop", "@typeEnd"]],
+      [/[\w.]+(?=\s*[({])/, "plain-type", "@pop"],
+      [/[\w.]+/, "plain-type", ["@pop", "@typeEnd"]],
       [/(?=.)|$/, "", "@pop"],
     ],
     typeEnd: [[/</, "", ["@pop", "@typeArgs"]], [/(?=.)|$/, "", "@pop"]],
@@ -94,7 +94,7 @@ export default defineLanguage({
       [/</, "", "@typeArgs"],
       [/->|(?:suspend|vararg)\b/, "storage"],
       [/\w+(?=\s*:)/, ""],
-      [/\w+/, "type"],
+      [/\w+/, "plain-type"],
       [/[\s,.?*:&@]+/, ""],
       [/(?=.)|$/, "", "@pop"],
     ],
@@ -103,7 +103,7 @@ export default defineLanguage({
       [/</, "", "@typeArgs"],
       [/(?:out|in|reified)\b/, "storage"],
       [/->/, "storage"],
-      [/\w+/, "type"],
+      [/\w+/, "plain-type"],
       [/[\s,.?*:&()]+/, ""],
       [/(?=.)|$/, "", "@pop"],
     ],
@@ -115,14 +115,14 @@ export default defineLanguage({
     ],
     braces: [[/\}/, "", "@pop"], [/\{/, "", "@braces"], { include: "@expression" }],
     doc: [
-      [/\*\//, "comment", "@pop"],
-      [/(@(?:throws|exception|see|param|property|sample))(\s+)([\w.]+)/, ["doc-tag", "comment", "doc-type"]],
+      [/\*\//, "plain-comment", "@pop"],
+      [/(@(?:throws|exception|see|param|property|sample))(\s+)([\w.]+)/, ["doc-tag", "plain-comment", "doc-type"]],
       [/@\w+/, "doc-tag"],
-      [/[^*@]+|[*@]/, "comment"],
+      [/[^*@]+|[*@]/, "plain-comment"],
     ],
     string: quoted('"', { extra: interpolations }),
     rawString: [...interpolations, [/"""/, "string-punctuation", "@pop"], [/[^"$]+|["$]/, "string"]],
     // Los comentarios de bloque de Kotlin se anidan
-    comment: [[/\*\//, "comment", "@pop"], [/\/\*/, "comment", "@comment"], [/[^*/]+|[*/]/, "comment"]],
+    comment: [[/\*\//, "plain-comment", "@pop"], [/\/\*/, "plain-comment", "@comment"], [/[^*/]+|[*/]/, "plain-comment"]],
   },
 });

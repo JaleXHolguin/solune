@@ -2,24 +2,24 @@
 // <- comment
 #[derive(Debug)]
 //^^^^^^ attribute-macro
-//       ^^^^^ type
+//       ^^^^^ plain-type
 pub fn foo<'a>(x: &'a str) -> Option<u32> {
-// <- storage
-//  ^^ storage
-//     ^^^ function
-//             ^ variable
-//                    ^^^ type
-//                            ^^^^^^ type
-//                                   ^^^ type
+// <- declaration
+//  ^^ other-keyword
+//     ^^^ function-name
+//             ^ plain-variable
+//                    ^^^ plain-type
+//                            ^^^^^^ plain-type
+//                                   ^^^ plain-type
     let mut y = 1_000u32;
-//  ^^^ storage
-//      ^^^ storage
-//          ^ variable
+//  ^^^ declaration
+//      ^^^ declaration
+//          ^ plain-variable
     println!("{} \n", y);
-//  ^^^^^^^^ function
+//  ^^^^^^^^ function-name
 //               ^^ escape
     match self.b { Some(_) => true, _ => false }
-//  ^^^^^ keyword
+//  ^^^^^ flow-keyword
 //        ^^^^ language-variable
 //                            ^^^^ rust-boolean
 }

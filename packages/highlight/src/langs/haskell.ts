@@ -15,9 +15,9 @@ const NAMESPACE = "haskell-namespace";
 const basics: Rule[] = [
   [/^#.*/, "macro-text"],
   [/\{-#/, "haskell-preprocessor", "@pragma"],
-  [/\{-/, "comment", "@blockComment"],
-  [new RegExp(`--+(?![!#$%&*+./<=>?@\\\\^|~:]).*`), "comment"],
-  [/"/, "string-punctuation", "@string"],
+  [/\{-/, "plain-comment", "@blockComment"],
+  [new RegExp(`--+(?![!#$%&*+./<=>?@\\\\^|~:]).*`), "plain-comment"],
+  [/"/, "quoted-string", "@string"],
   [/(?<![\w'])(')(\\(?:[^\s']{1,10}|'))(')/, ["string-punctuation", "escape", "string-punctuation"]],
   [/(?<![\w'])(')([^'\\\n])(')/, ["string-punctuation", "string", "string-punctuation"]],
   [/0[xX][\da-fA-F_]+|0[oO][0-7_]+|0[bB][01_]+|\d[\d_]*(?:\.\d[\d_]*)?(?:[eE][+-]?\d+)?/, "number"],
@@ -26,7 +26,7 @@ const basics: Rule[] = [
 /** Lo que va después de "::": tipos, variables de tipo y flechas. */
 const types: Rule[] = [
   ...basics,
-  [/\bforall\b/, "storage"],
+  [/\bforall\b/, "other-keyword"],
   [new RegExp(`(?:${UPPER}\\.)+(?=[A-Za-z_])`), NAMESPACE],
   [new RegExp(UPPER), TYPE],
   [new RegExp(`(?<![\\w'])${LOWER}`), TYPE_VAR],
@@ -46,14 +46,14 @@ export default defineLanguage({
   states: {
     root: [
       ...basics,
-      [/^(module)\b/, "storage", "@moduleHead"],
-      [/^(import)\b/, "storage", "@importHead"],
-      [/^(\s*)(data|newtype)(\s+)(?:(instance|family)\b)?/, ["", "storage", "", "storage"], "@dataHead"],
-      [/^(\s*)(type)(\s+)(?:(family|instance)\b)?/, ["", "storage", "", "storage"], "@typeHead"],
-      [/^(\s*)(class|instance)\b/, ["", "storage"], "@typeHead"],
-      [/^(\s*)(deriving)\b/, ["", "storage"], "@typeHead"],
+      [/^(module)\b/, "other-keyword", "@moduleHead"],
+      [/^(import)\b/, "other-keyword", "@importHead"],
+      [/^(\s*)(data|newtype)(\s+)(?:(instance|family)\b)?/, ["", "other-keyword", "", "other-keyword"], "@dataHead"],
+      [/^(\s*)(type)(\s+)(?:(family|instance)\b)?/, ["", "other-keyword", "", "other-keyword"], "@typeHead"],
+      [/^(\s*)(class|instance)\b/, ["", "other-keyword"], "@typeHead"],
+      [/^(\s*)(deriving)\b/, ["", "other-keyword"], "@typeHead"],
       // Sinónimo de patrón: pattern Vacio = []
-      [/^(\s*)(pattern)(?=\s+[A-Z(])/, ["", "storage"]],
+      [/^(\s*)(pattern)(?=\s+[A-Z(])/, ["", "other-keyword"]],
       // Firma: nombre :: Tipo   (<+>) :: Tipo   a, b :: Tipo
       [new RegExp(`^(\\s*)(${LOWER}(?:\\s*,\\s*${LOWER}){0,10})(\\s*)(::)(?!${SYMBOL})`), ["", "function", "", "haskell-double-colon"], "@signature"],
       [new RegExp(`^(\\s*)(\\()(${SYMBOL})(\\))(\\s*)(::)(?!${SYMBOL})`), ["", "punctuation", "function", "punctuation", "", "haskell-double-colon"], "@signature"],
@@ -69,7 +69,7 @@ export default defineLanguage({
       [new RegExp(`(?:${UPPER}\\.)+(?=[A-Za-z_(]|${SYMBOL})`), NAMESPACE],
       [new RegExp(UPPER), CONSTRUCTOR],
       [/(`)([\w'.]+)(`)/, "type-operator"],
-      [new RegExp(`(?<![\\w'])${LOWER}`), { cases: { "@keywords": "keyword", "@storage": "storage", "@default": "" } }],
+      [new RegExp(`(?<![\\w'])${LOWER}`), { cases: { "@keywords": "flow-keyword", "@storage": "other-keyword", "@default": "" } }],
       [/\(\)|\[\]/, "constant"],
       [/[()[\],;{}]/, "punctuation"],
       [new RegExp(SYMBOL), "type-operator"],
@@ -93,11 +93,11 @@ export default defineLanguage({
     // data T a = A Int | B { campo :: Tipo } deriving Show
     dataHead: [
       [/^(?=\S)/, "", "@pop"],
-      [/^(\s+)(deriving)\b/, ["", "storage"]],
-      [/\bwhere\b/, "storage", ["@pop", "@gadt"]],
+      [/^(\s+)(deriving)\b/, ["", "other-keyword"]],
+      [/\bwhere\b/, "other-keyword", ["@pop", "@gadt"]],
       [new RegExp(`(?<=[=|]\\s{0,20})${UPPER}`), CONSTRUCTOR],
       [/\{/, "punctuation", "@record"],
-      [/\b(?:deriving|stock|anyclass|newtype|via)\b/, "storage"],
+      [/\b(?:deriving|stock|anyclass|newtype|via)\b/, "other-keyword"],
       [/=(?![>=])|\|/, "type-operator"],
       ...types,
     ],
@@ -114,7 +114,7 @@ export default defineLanguage({
     // class (Eq a) => Ord a where   instance Show T where   type F a = ...
     typeHead: [
       [/$/, "", "@pop"],
-      [/\bwhere\b/, "storage", "@pop"],
+      [/\bwhere\b/, "other-keyword", "@pop"],
       [/=(?![>=])/, "type-operator", ["@pop", "@signature"]],
       [/\(\)/, "constant"],
       [/\(/, "punctuation", "@typeParens"],
@@ -123,7 +123,7 @@ export default defineLanguage({
 
     // module X (exports) where   import qualified X as Y (lista)
     moduleHead: [
-      [/\bwhere\b/, "storage", "@pop"],
+      [/\bwhere\b/, "other-keyword", "@pop"],
       [/\(/, "punctuation", "@exports"],
       [/[A-Z][\w'.]*/, NAMESPACE],
       ...basics,
@@ -131,7 +131,7 @@ export default defineLanguage({
     ],
     importHead: [
       [/$/, "", "@pop"],
-      [/\b(?:qualified|as|hiding)\b/, "storage"],
+      [/\b(?:qualified|as|hiding)\b/, "other-keyword"],
       [/\(/, "punctuation", ["@pop", "@exports"]],
       [/[A-Z][\w'.]*/, NAMESPACE],
       ...basics,
@@ -141,7 +141,7 @@ export default defineLanguage({
       [/(\()(\.\.)(\))/, ["punctuation", "variable", "punctuation"]],
       [new RegExp(`(\\()(${SYMBOL})(\\))`), ["punctuation", "function", "punctuation"]],
       [/\(/, "punctuation", "@exports"],
-      [/\b(?:module|type|pattern)\b/, "storage"],
+      [/\b(?:module|type|pattern)\b/, "other-keyword"],
       ...basics,
       [new RegExp(UPPER), TYPE],
       [new RegExp(LOWER), "function"],
@@ -158,15 +158,15 @@ export default defineLanguage({
     ],
     pragmaWords: [[/^(?=[^\s#])/, "", "@pop"], [/#-\}/, "haskell-preprocessor", "@pop"], [/\w+/, "haskell-extension"], [/[^\w#]+|#/, "haskell-preprocessor"]],
     pragmaBody: [[/^(?=[^\s#])/, "", "@pop"], [/#-\}/, "haskell-preprocessor", "@pop"], [/[^#]+|#/, "haskell-preprocessor"]],
-    blockComment: [[/\{-/, "comment", "@blockComment"], [/-\}/, "comment", "@pop"], [/[^{-]+|[{-]/, "comment"]],
+    blockComment: [[/\{-/, "plain-comment", "@blockComment"], [/-\}/, "plain-comment", "@pop"], [/[^{-]+|[{-]/, "plain-comment"]],
     gap: [[/^\s*\\/, "escape", "@pop"], [/^/, "", "@pop"]],
     string: [
-      [/"/, "string-punctuation", "@pop"],
+      [/"/, "quoted-string", "@pop"],
       [/\\(?:[abfnrtv\\"'&]|x[\da-fA-F]+|o[0-7]+|\d+|\^[A-Z@[\\\]^_]|NUL|SOH|STX|ETX|EOT|ENQ|ACK|BEL|BS|HT|LF|VT|FF|CR|SO|SI|DLE|DC[1-4]|NAK|SYN|ETB|CAN|EM|SUB|ESC|FS|GS|RS|US|SP|DEL)/, "escape"],
       // Hueco de string: una barra al final de la línea y otra al empezar la siguiente
       [/\\\s*$/, "escape", "@gap"],
       [/$/, "", "@pop"],
-      [/[^"\\]+|\\/, "string"],
+      [/[^"\\]+|\\/, "quoted-string"],
     ],
   },
 });

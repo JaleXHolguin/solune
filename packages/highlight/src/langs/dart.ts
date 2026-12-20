@@ -14,9 +14,9 @@ const escapes: Rule[] = [[/\\(?:u\{[\da-fA-F]+\}|u[\da-fA-F]{4}|x[\da-fA-F]{2}|.
 const line = (q: string): Rule[] => [
   ...escapes,
   ...interpolations,
-  [new RegExp(q), "string", "@pop"],
+  [new RegExp(q), "interpolated-string", "@pop"],
   [/$/, "", "@pop"],
-  [new RegExp(`[^${q}\\\\$]+|\\$`), "string"],
+  [new RegExp(`[^${q}\\\\$]+|\\$`), "interpolated-string"],
 ];
 const block = (q: string): Rule[] => [
   ...escapes,
@@ -25,18 +25,18 @@ const block = (q: string): Rule[] => [
   [/[^'"\\$]+|['"$]/, "string"],
 ];
 const raw = (q: string, multi: boolean): Rule[] => [
-  [new RegExp(q), "string", "@pop"],
+  [new RegExp(q), "interpolated-string", "@pop"],
   ...(multi ? [] : [[/$/, "", "@pop"] as Rule]),
-  [/[^'"]+|['"]/, "string"],
+  [/[^'"]+|['"]/, "interpolated-string"],
 ];
 
 // Referencias de la documentación: [Clase.metodo]   `codigo`
 const docRefs: Rule[] = [[/\[[^\]\n]{0,200}\]/, "dart-doc-reference"], [/`[^`\n]{0,200}`/, "dart-doc-code"]];
 
-const pick = (fallback: "" | "function" | "parameter") => ({
+const pick = (fallback: "" | "function-name" | "parameter") => ({
   cases: {
-    "@keywords": "keyword", "@storage": "storage", "@modifiers": "storage", "@languageVars": "language-variable",
-    "@constants": "language-variable", "@classes": "library-class", "@default": fallback,
+    "@keywords": "flow-keyword", "@storage": "declaration", "@modifiers": "modifier", "@languageVars": "language-variable",
+    "@constants": "language-constant", "@classes": "dart-class", "@default": fallback,
   },
 }) as const;
 
@@ -58,44 +58,44 @@ export default defineLanguage({
   states: {
     root: [
       // Código dentro de la documentación: bloque ``` o línea con sangría de cuatro espacios
-      [/\/\/\/ ?```.*/, "comment", "@docFence"],
-      [/(\/\/\/)( {4,}\S.*)/, ["comment", "variable"]],
-      [/\/\/\//, "comment", "@docLine"],
+      [/\/\/\/ ?```.*/, "plain-comment", "@docFence"],
+      [/(\/\/\/)( {4,}\S.*)/, ["plain-comment", "dart-doc-code"]],
+      [/\/\/\//, "plain-comment", "@docLine"],
       [/\/\/.*/, "comment"],
-      [/\/\*\*(?!\/)/, "comment", "@docBlock"],
-      [/\/\*/, "comment", "@comment"],
-      [/^#!.*/, "comment"],
+      [/\/\*\*(?!\/)/, "plain-comment", "@docBlock"],
+      [/\/\*/, "plain-comment", "@comment"],
+      [/^#!.*/, "plain-comment"],
       { include: "@expression" },
     ],
     // Las referencias [Clase] de un comentario de documentación
-    docLine: [[/$/, "", "@pop"], ...docRefs, [/[^[`]+|[[`]/, "comment"]],
+    docLine: [[/$/, "", "@pop"], ...docRefs, [/[^[`]+|[[`]/, "plain-comment"]],
     docFence: [
-      [/^\s*\/\/\/ ?```.*/, "comment", "@pop"],
-      [/^\s*\/\/\/ ?/, "comment"],
+      [/^\s*\/\/\/ ?```.*/, "plain-comment", "@pop"],
+      [/^\s*\/\/\/ ?/, "plain-comment"],
       [/^(?!\s*\/\/\/)/, "", "@pop"],
       [/.+/, "dart-doc-code"],
     ],
-    docBlock: [[/\*\//, "comment", "@pop"], ...docRefs, [/[^[`*]+|[[`*]/, "comment"]],
+    docBlock: [[/\*\//, "plain-comment", "@pop"], ...docRefs, [/[^[`*]+|[[`*]/, "plain-comment"]],
     expression: [
-      [/r'''/, "string", "@rawSingleBlock"],
-      [/r"""/, "string", "@rawDoubleBlock"],
-      [/r'/, "string", "@rawSingle"],
-      [/r"/, "string", "@rawDouble"],
+      [/r'''/, "interpolated-string", "@rawSingleBlock"],
+      [/r"""/, "interpolated-string", "@rawDoubleBlock"],
+      [/r'/, "interpolated-string", "@rawSingle"],
+      [/r"/, "interpolated-string", "@rawDouble"],
       [/'''/, "string", "@singleBlock"],
       [/"""/, "string", "@doubleBlock"],
-      [/'/, "string", "@single"],
-      [/"/, "string", "@double"],
+      [/'/, "interpolated-string", "@single"],
+      [/"/, "interpolated-string", "@double"],
       [NUMBER, "number"],
       [/@[a-zA-Z]\w*/, "dart-annotation"],
       // Tipos: en Dart todo nombre con mayúscula inicial es una clase (también _$Generada)
-      [/_?\$?[A-Z][\w$]*/, "library-class"],
+      [/_?\$?[A-Z][\w$]*/, "dart-class"],
       // Tras un punto, get o set son nombres: http.get(url)
-      [new RegExp(`(?<=\\.)${IDENT}(?=\\s{0,20}\\()`, "u"), "function"],
+      [new RegExp(`(?<=\\.)${IDENT}(?=\\s{0,20}\\()`, "u"), "function-name"],
       [new RegExp(`(?<=\\.)${IDENT}`, "u"), ""],
       // extension type Id(int id)
       [/(?<=\bextension\s{1,20})type\b/, "storage"],
       // map<T>(   nombre(
-      [new RegExp(`${IDENT}(?=\\s{0,20}(?:<[\\w\\s,.?<>]{0,200}>\\s{0,20})?\\()`, "u"), pick("function")],
+      [new RegExp(`${IDENT}(?=\\s{0,20}(?:<[\\w\\s,.?<>]{0,200}>\\s{0,20})?\\()`, "u"), pick("function-name")],
       [new RegExp(IDENT, "u"), pick("")],
       [/=>/, "type-operator"],
       // Argumentos de tipo: Map<String, int>
@@ -130,6 +130,6 @@ export default defineLanguage({
     rawDouble: raw('"', false),
     rawSingleBlock: raw("'''", true),
     rawDoubleBlock: raw('"""', true),
-    comment: [[/\*\//, "comment", "@pop"], [/\/\*/, "comment", "@comment"], [/[^*/]+|[*/]/, "comment"]],
+    comment: [[/\*\//, "plain-comment", "@pop"], [/\/\*/, "plain-comment", "@comment"], [/[^*/]+|[*/]/, "plain-comment"]],
   },
 });

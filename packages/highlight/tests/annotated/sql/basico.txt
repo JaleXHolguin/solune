@@ -1,12 +1,12 @@
 -- nota
-// <- comment
+// <- plain-comment
 SELECT a.id, count(*) FROM t WHERE x = 'it''s' AND n > 10;
-// <- storage
-//           ^^^^^ builtin-function
-//                    ^^^^ storage
-//                           ^^^^^ storage
+// <- other-keyword
+//           ^^^^^ library-function
+//                    ^^^^ other-keyword
+//                           ^^^^^ other-keyword
 //                                                     ^^ number
 select 1 /* b */ as y
-// <- storage
+// <- other-keyword
 //     ^ number
-//       ^^^^^^^ comment
+//       ^^^^^^^ plain-comment

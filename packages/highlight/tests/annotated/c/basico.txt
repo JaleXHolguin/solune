@@ -6,21 +6,21 @@
 //      ^^^ macro-name
 static int suma(const char *s, size_t n) { // nota
 // <- storage
-//     ^^^ storage
-//         ^^^^ function
+//     ^^^ storage-type
+//         ^^^^ function-name
 //                                    ^ parameter
-//                             ^^^^^^ storage
+//                             ^^^^^^ storage-type
 //                                         ^^^^^^^ comment
   struct foo *p = NULL;
 //^^^^^^ storage
-//                ^^^^ language-variable
+//                ^^^^ language-constant
   printf("%d\n", p->x + 0xFF);
 //^^^^^^ function
 //        ^^ number
 //          ^^ escape
-//               ^ object
-//                  ^ variable
+//               ^ java-object
+//                  ^ plain-variable
   return sizeof(p);
-//^^^^^^ keyword
+//^^^^^^ flow-keyword
 //       ^^^^^^ storage
 }

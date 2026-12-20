@@ -1,5 +1,6 @@
 x = "sin cerrar
-//  ^^^^^^^^^^^ string
+//  ^ string-punctuation
+//   ^^^^^^^^^^ string
 y = ~s(abierto
 // <- string
 z = 1

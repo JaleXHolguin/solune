@@ -5,4 +5,4 @@ sigue`
 b := "sin cerrar
 //    ^^^^^^^^^^ string
 return
-// <- keyword
+// <- flow-keyword

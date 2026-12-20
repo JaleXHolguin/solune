@@ -1,17 +1,17 @@
 let s = "sin cerrar
-// <- storage
+// <- other-keyword
 //       ^^^^^^^^^^ string
 let ok = 1
-// <- storage
+// <- other-keyword
 //       ^ number
 func f(
 // <- storage
-//   ^ function
+//   ^ function-name
   a: Int,
 //^ swift-parameter-label
 //   ^^^ library-class
   _ b: String
-//^ function
+//^ function-name
 //  ^ swift-parameter
 //     ^^^^^^ library-class
 ) {}

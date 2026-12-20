@@ -1,5 +1,5 @@
 let fecha = /(?<año>\d{4})-[0-9]+|x/
-// <- storage
+// <- other-keyword
 //          ^^^^^^^^ regex
 //                  ^^ number
 //                    ^^^^^ regex
@@ -7,38 +7,38 @@ let fecha = /(?<año>\d{4})-[0-9]+|x/
 //                              ^ regex
 //                                ^^ regex
 let ruta = #/a/b/#
-// <- storage
+// <- other-keyword
 //         ^^^^^^^ regex
 let mitad = total / 2 / 3
-// <- storage
+// <- other-keyword
 //                  ^ number
 //                      ^ number
 func tomar(_ s: consuming String) -> String { let v = consume s; return copy v }
 // <- storage
-//   ^^^^^ function
-//         ^ function
+//   ^^^^^ function-name
+//         ^ function-name
 //           ^ swift-parameter
-//              ^^^^^^^^^ storage
+//              ^^^^^^^^^ other-keyword
 //                        ^^^^^^ library-class
 //                                   ^^^^^^ library-class
-//                                            ^^^ storage
-//                                                    ^^^^^^^ keyword
-//                                                               ^^^^^^ keyword
-//                                                                      ^^^^ keyword
+//                                            ^^^ other-keyword
+//                                                    ^^^^^^^ flow-keyword
+//                                                               ^^^^^^ flow-keyword
+//                                                                      ^^^^ flow-keyword
 macro stringify<T>(_ value: T) -> (T, String) = #externalMacro(module: "M", type: "S")
 // <- storage
-//    ^^^^^^^^^ function
-//              ^ type
-//                 ^ function
+//    ^^^^^^^^^ function-name
+//              ^ plain-type
+//                 ^ function-name
 //                   ^^^^^ swift-parameter
 //                                    ^^^^^^ library-class
-//                                              ^^^^^^^^^^^^^^ builtin-function
-//                                                             ^^^^^^ library-method
+//                                              ^^^^^^^^^^^^^^ library-function
+//                                                             ^^^^^^ swift-method
 //                                                                      ^ string
-//                                                                          ^^^^ library-method
+//                                                                          ^^^^ swift-method
 //                                                                                 ^ string
 struct Par<each T> {}
 // <- storage
-//     ^^^ type
-//         ^^^^ keyword
-//              ^ type
+//     ^^^ plain-type
+//         ^^^^ flow-keyword
+//              ^ plain-type

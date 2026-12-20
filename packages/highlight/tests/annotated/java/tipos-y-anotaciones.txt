@@ -6,19 +6,19 @@ class Demo {
 //^^^ class-name
 //    ^^^^^ class-name
 //           ^^^^ java-annotation
-//                ^^^^^^ builtin
-//                             ^^^^^^^ builtin
+//                ^^^^^^ class-name
+//                             ^^^^^^^ class-name
   Object make() { return new example.Box<String>(); }
 //                                   ^^^ class-name
-//                                       ^^^^^^ builtin
+//                                       ^^^^^^ class-name
   Object plain() { return new example.Box(); }
 //                                    ^^^ java-constructor
   Object cast(Object value) { return (Box) value; }
-//                                    ^^^ class-name
+//                                    ^^^ texto
   boolean test(Object value) { return value instanceof example.Box box; }
-//                                                             ^^^ class-name
+//                                                             ^^^ texto
   Class<?> kind = Box.class;
-//                ^^^ object
+//                ^^^ java-object
   long bits = 0b1010_0101L;
 //            ^^^^^^^^^^^^ number
   double amount = 0x1.f8p-4F + 1_000.5e+2;
@@ -26,4 +26,4 @@ class Demo {
 //                             ^^^^^^^^^^ number
 }
 non-sealed class Box extends Demo {}
-// <- storage
+// <- modifier

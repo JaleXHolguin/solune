@@ -1,26 +1,26 @@
   using Counts = std::vector<unsigned>;
-//      ^^^^^^ type
-//                    ^^^^^^ type
+//      ^^^^^^ plain-type
+//                    ^^^^^^ plain-type
   auto first = new model::Entry(1);
-//                        ^^^^^ type
+//                        ^^^^^ plain-type
   auto second = new count_t;
 //                  ^^^^^^^ reserved-type
   auto third = new char8_t;
 //                 ^^^^^^^ storage
   auto last = model::Entry{2};
-//                   ^^^^^ type
+//                   ^^^^^ plain-type
   counter_type counter(3);
-//^^^^^^^^^^^^ type
-//             ^^^^^^^ variable
+//^^^^^^^^^^^^ plain-type
+//             ^^^^^^^ plain-variable
   model::Timer timer(&source);
-//             ^^^^^ variable
+//             ^^^^^ plain-variable
   model::notify(4);
-//       ^^^^^^ function
+//       ^^^^^^ function-name
   co_return finish(5);
-//          ^^^^^^ function
+//          ^^^^^^ function-name
   auto text = std::wstring(L"ok");
 //                         ^^ string-punctuation
   auto raw = u8R"q(alpha "beta")q";
 //           ^^^^^^^^^^^^^^^^^^^^^ string
   std::function<bool(const std::string*)> callback;
-//                              ^^^^^^ type
+//                              ^^^^^^ plain-type

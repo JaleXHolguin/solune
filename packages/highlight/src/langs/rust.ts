@@ -7,9 +7,9 @@ const KEYWORDS = ["if", "else", "match", "loop", "while", "for", "return", "brea
 const STORAGE = ["let", "mut", "const", "static", "fn", "pub", "use", "mod", "struct", "enum", "trait", "impl", "type",
   "where", "as", "in", "ref", "move", "unsafe", "async", "extern", "crate", "dyn", "box", "macro"];
 const RESERVED = [...KEYWORDS, ...STORAGE].join("|");
-const NUMBER: Rule = [/(0[xob][\da-fA-F_]+?|\d[\d_]*(?:\.\d[\d_]*)?(?:[eE][+-]?\d+)?_?)([iuf](?:8|16|32|64|128|size))?(?![\w])/, ["number", "type"]];
+const NUMBER: Rule = [/(0[xob][\da-fA-F_]+?|\d[\d_]*(?:\.\d[\d_]*)?(?:[eE][+-]?\d+)?_?)([iuf](?:8|16|32|64|128|size))?(?![\w])/, ["number", "plain-type"]];
 // El espacio es válido en una macro, pero "if !(...)" es una negación.
-const MACRO: Rule = [re`(?!(?:${RESERVED})\b)(${NAME})([ \t]{0,20})(!)(?!=)`, ["function", "", "function"]];
+const MACRO: Rule = [re`(?!(?:${RESERVED})\b)(${NAME})([ \t]{0,20})(!)(?!=)`, ["function-name", "", "function-name"]];
 
 export default defineLanguage({
   name: "rust",
@@ -27,64 +27,65 @@ export default defineLanguage({
   },
   states: {
     root: [
-      ...slashComments,
+      { include: "@comments" },
       { include: "@strings" },
       // #[derive(Debug)]
-      [/(#!?)(\[)/, ["attribute-macro", "punctuation"], "@attribute"],
-      [re`(mod)([ \t]+)(${NAME})`, ["storage", "", "package"]],
-      [re`(fn)([ \t]+)(${NAME})`, ["storage", "", "function"]],
-      [re`(struct|enum|union|trait|type)([ \t]+)(${NAME})`, ["storage", "", "type"]],
-      [/(macro_rules!)(\s*)(\w+)/, ["function", "", "function"]],
+      [/(#!?)(\[)/, ["attribute-macro", "sign"], "@attribute"],
+      [re`(mod)([ \t]+)(${NAME})`, ["other-keyword", "", "package"]],
+      [re`(fn)([ \t]+)(${NAME})`, ["other-keyword", "", "function-name"]],
+      [re`(struct|enum|union|trait|type)([ \t]+)(${NAME})`, ["storage", "", "plain-type"]],
+      [/(macro_rules!)(\s*)(\w+)/, ["function-name", "", "function-name"]],
       [re`(const|static)([ \t]+)(?:(mut)([ \t]+))?(${NAME})(?=[ \t]{0,20}:)`, ["storage", "", "storage", "", "rust-constant"]],
       { include: "@expression" },
     ],
     expression: [
       NUMBER,
       // 'a
-      [re`(')(${ID})(?!')`, ["punctuation", "rust-lifetime"]],
+      [re`(')(${ID})(?!')`, ["sign", "rust-lifetime"]],
       MACRO,
-      [/(\.)(await)\b/, ["type-operator", "keyword"]],
-      [re`(\.)(${NAME})(?=[ \t]{0,20}(?:\(|::<))`, ["type-operator", "function"]],
+      [/(\.)(await)\b/, ["type-operator", "flow-keyword"]],
+      [re`(\.)(${NAME})(?=[ \t]{0,20}(?:\(|::<))`, ["type-operator", "function-name"]],
       [re`(\.)(${NAME})`, ["type-operator", "rust-field"]],
-      [re`${NAME}(?=::<[^>]{0,200}>+\()`, "function"],
+      [re`${NAME}(?=::<[^>]{0,200}>+\()`, "function-name"],
       [re`(r#${ID}|[a-z_]\w*)(?=[ \t]{0,20}::)`, {
-        cases: { "@languageVars": "language-variable", "@storage": "storage", "@types": "type", "@default": "rust-namespace" },
+        cases: { "@languageVars": "language-variable", "@storage": "storage", "@types": "plain-type", "@default": "rust-namespace" },
       }],
       [re`([a-z_]\w*|r#${ID})(?=[ \t]{0,20}\()`, { cases: {
-        "@languageVars": "language-variable", "@keywords": "keyword", "@storage": "storage", "@types": "type", "@default": "function",
+        "@languageVars": "language-variable", "@keywords": "flow-keyword", "@storage": "storage", "@types": "plain-type", "@default": "function-name",
       } }],
-      [re`r#${ID}`, "variable"],
+      [re`r#${ID}`, "plain-variable"],
       [/(?:true|false)\b/, "rust-boolean"],
-      [/(?<=(?:\b(?:dyn|impl)|(?<!:):|\+)[ \t]{0,20})(?:FnOnce|FnMut|Fn)(?=[ \t]{0,20}\()/, "type"],
-      [/(?<=(?:[A-Z]\w{0,100}|::)<[^;{}]{0,160})(?<!\w)_(?=[ \t]{0,20}[>,])/, "type"],
-      [/(?!(?:Some|None|Ok|Err)\b)[A-Z\xC0-\xDE]\w*(?=\()/u, "function"],
+      [/(?<=(?:\b(?:dyn|impl)|(?<!:):|\+)[ \t]{0,20})(?:FnOnce|FnMut|Fn)(?=[ \t]{0,20}\()/, "plain-type"],
+      [/(?<=(?:[A-Z]\w{0,100}|::)<[^;{}]{0,160})(?<!\w)_(?=[ \t]{0,20}[>,])/, "plain-type"],
+      [/(?!(?:Some|None|Ok|Err)\b)[A-Z\xC0-\xDE]\w*(?=\()/u, "function-name"],
       [/[A-Z\xC0-\xDE][A-Z\xC0-\xDE\d_]+(?![a-zA-Z\xC0-\u{10FFFF}\d_])/u, "rust-constant"],
-      [/[A-Z\xC0-\xDE][\w\xC0-\u{10FFFF}]*/u, { cases: { "@languageVars": "language-variable", "@default": "type" } }],
+      [/[A-Z\xC0-\xDE][\w\xC0-\u{10FFFF}]*/u, { cases: { "@languageVars": "language-variable", "@default": "plain-type" } }],
       [/[a-zA-Z\xC0-\u{10FFFF}][\w\xC0-\u{10FFFF}]*|_\w*/u, { cases: {
-        "@languageVars": "language-variable", "@keywords": "keyword", "@storage": "storage", "@types": "type", "@default": "variable",
+        "@languageVars": "language-variable", "@keywords": "flow-keyword", "@storage": "declaration", "@types": "plain-type", "@default": "plain-variable",
       } }],
-      [/<(?![=<])(?=[\w\s,'&:<>()[\];=+?]{1,200}(?<!=)>)|(?<=[\w>)\]?])>(?![=\s]*\d|=)|(?<=->.{0,80}|<(?![=<])[^<>]{0,120})>(?!=)/, ""],
+      [/<(?![=<])(?=[\w\s,'&:<>()[\];=+?]{1,200}(?<!=)>)|(?<=[\w>)\]?])>(?![=\s]*\d|=)|(?<=->.{0,80}|<(?![=<])[^<>]{0,120})>(?!=)/, "sign"],
       [/=>|->|::|\.{2,3}=?|[+\-*/%^?&$@:.](?!=)(?<!&&)(?!&&)/, "type-operator"],
       [/[=<>!&|+\-*/%^]+/, "operator"],
-      [/[()[\]{},;]/, "punctuation"],
+      [/[()[\]]/, "sign"],
+      [/[{},;]/, "sign"],
     ],
     attribute: [
-      [/\]/, "punctuation", "@pop"],
-      [/[[({]/, "punctuation", "@attributeGroup"],
+      [/\]/, "sign", "@pop"],
+      [/[[({]/, "sign", "@attributeGroup"],
       { include: "@attributeBody" },
     ],
-    attributeGroup: [[/[\])}]/, "punctuation", "@pop"], [/[[({]/, "punctuation", "@attributeGroup"], { include: "@attributeBody" }],
+    attributeGroup: [[/[\])}]/, "sign", "@pop"], [/[[({]/, "sign", "@attributeGroup"], { include: "@attributeBody" }],
     attributeBody: [
-      ...slashComments,
+      { include: "@comments" },
       { include: "@strings" },
       NUMBER,
       MACRO,
       [/(?:true|false)\b/, "rust-boolean"],
-      [/[A-Z\xC0-\xDE]\w*/u, "type"],
-      [re`${NAME}`, { cases: { "@types": "type", "@default": "attribute-macro" } }],
+      [/[A-Z\xC0-\xDE]\w*/u, "plain-type"],
+      [re`${NAME}`, { cases: { "@types": "plain-type", "@default": "attribute-macro" } }],
       [/::/, "attribute-macro"],
       [/=/, "operator"],
-      [/,/, "punctuation"],
+      [/,/, "sign"],
     ],
 
     strings: [
@@ -99,6 +100,8 @@ export default defineLanguage({
     ],
     raw: [['"$1', "string", "@pop"], [/[^"]+|"/, "string"]],
     // Los comentarios de bloque de Rust se anidan
-    comment: [[/\*\//, "comment", "@pop"], [/\/\*/, "comment", "@comment"], [/[^*/]+|[*/]/, "comment"]],
+    // Los de documentación (/// y //!) tienen otro estilo en algunos temas
+    comments: [[/\/\/[/!].*/, "plain-comment"], ...slashComments],
+    comment: [[/\*\//, "plain-comment", "@pop"], [/\/\*/, "plain-comment", "@comment"], [/[^*/]+|[*/]/, "plain-comment"]],
   },
 });

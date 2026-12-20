@@ -1,5 +1,5 @@
 x = "sin cerrar
-//   ^^^^^^^^^^ string
+//   ^^^^^^^^^^ quoted-string
 y = 1
 //  ^ number
 {-# INLINE f

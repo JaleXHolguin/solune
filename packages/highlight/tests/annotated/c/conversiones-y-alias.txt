@@ -5,7 +5,7 @@
 //       ^^^^^^ c-type
 //                ^^^ c-type
   int (*select)(Entry *item);
-//      ^^^^^^ variable
+//      ^^^^^^ plain-variable
 //              ^^^^^ c-parameter-type
 //                     ^^^^ parameter
   } Bucket, *BucketPtr;
@@ -13,25 +13,25 @@
 //           ^^^^^^^^^ c-type
   Entry *make_entry(int value) {
 //^^^^^ c-type
-//       ^^^^^^^^^^ function
+//       ^^^^^^^^^^ function-name
   return (Entry*)value;
 //        ^^^^^ c-type
   }
   int verify(void) {
   left *right;
 //^^^^ c-type
-//      ^^^^^ texto
+//      ^^^^^ plain-text
   if (ready) submit();
-//    ^^^^^ texto
+//    ^^^^^ plain-text
   return (Result)value;
 //        ^^^^^^ c-type
   return (Entry){0};
 //        ^^^^^ c-type
   return (callback)(arg);
-//        ^^^^^^^^ texto
+//        ^^^^^^^^ plain-text
   }
   enum Size {
     OVERALL =
       WIDTH *HEIGHT,
-//    ^^^^^ texto
+//    ^^^^^ plain-text
   };

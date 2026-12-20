@@ -5,22 +5,22 @@
   let value = output.r#type;
 //                   ^^^^^^ rust-field
   let value = output.stdout();
-//                   ^^^^^^ function
+//                   ^^^^^^ function-name
   let c = std::process::Command::new();
 //        ^^^ rust-namespace
 //             ^^^^^^^ rust-namespace
-//                      ^^^^^^^ type
+//                      ^^^^^^^ plain-type
   let handler = object_drop::<Error>;
 //              ^^^^^^^^^^^ rust-namespace
   let value = r#type;
-//            ^^^^^^ variable
+//            ^^^^^^ plain-variable
   fn r#match<'Data>(x: &'Data str) {}
-//   ^^^^^^^ function
+//   ^^^^^^^ function-name
 //            ^^^^ rust-lifetime
   let x: Vec<_> = Vec::new();
-//           ^ type
+//           ^ plain-type
   fn f<F: FnOnce(u32)>(f: F) {}
-//        ^^^^^^ type
+//        ^^^^^^ plain-type
   let x = c"text";
 //        ^^ string-punctuation
   let raw = cr#"text"#;
@@ -34,20 +34,20 @@
   #[repr(align(64))]
 //             ^^ number
   if !(ready) {}
-//^^ keyword
+//^^ flow-keyword
 //   ^ operator
   emit ! (42);
-//^^^^ function
-//     ^ function
+//^^^^ function-name
+//     ^ function-name
   emit!
-//^^^^^ function
+//^^^^^ function-name
   (42);
   let ok = true;
 //         ^^^^ rust-boolean
   #[doc = include_str!("guide.md")]
-//        ^^^^^^^^^^^^ function
+//        ^^^^^^^^^^^^ function-name
   fn label(value: &str) {
-//                 ^^^ type
+//                 ^^^ plain-type
       assert_eq!(str![[r#"value"#]], value);
-//               ^^^^ function
+//               ^^^^ function-name
   }

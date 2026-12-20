@@ -1,8 +1,8 @@
 const s = "sin cerrar
-// <- storage
-//    ^ field
+// <- declaration
+//    ^ base-variable
 //        ^^^^^^^^^^^ string
 const ok = 1;
-// <- storage
-//    ^^ field
+// <- declaration
+//    ^^ base-variable
 //         ^ number

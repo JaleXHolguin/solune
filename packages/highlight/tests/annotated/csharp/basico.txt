@@ -1,35 +1,35 @@
 using System.Text;
 // <- keyword
-//    ^^^^^^ type
+//    ^^^^^^ plain-type
 /// <summary>Nota</summary>
 //   ^^^^^^^ doc-name
 //           ^^^^ doc-comment
 public class Foo : Bar {
-// <- storage
-//     ^^^^^ storage
-//           ^^^ type
-//                 ^^^ type
+// <- modifier
+//     ^^^^^ storage-type
+//           ^^^ plain-type
+//                 ^^^ plain-type
   public string Nombre { get; set; }
-//       ^^^^^^ storage
+//       ^^^^^^ declaration
 //              ^^^^^^ package
 //                       ^^^ storage
   async Task<int> Suma(int a) => await x.F(a);
-//^^^^^ storage
-//      ^^^^ type
-//           ^^^ storage
-//                ^^^^ function
+//^^^^^ modifier
+//      ^^^^ plain-type
+//           ^^^ declaration
+//                ^^^^ csharp-function
 //                         ^ csharp-parameter
 //                               ^^^^^ type-operator
-//                                       ^ function
+//                                       ^ csharp-function
   var y = new Foo();
-//^^^ storage
+//^^^ modifier
 //    ^ declared-variable
 //        ^^^ type-operator
-//            ^^^ type
+//            ^^^ plain-type
   if (x is null) return true;
-//^^ keyword
+//^^ flow-keyword
 //      ^^ type-operator
 //         ^^^^ csharp-null
-//               ^^^^^^ keyword
+//               ^^^^^^ flow-keyword
 //                      ^^^^ constant
 }

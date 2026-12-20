@@ -4,6 +4,6 @@ declare(strict_types=1);
 $a = new static($b);
 //       ^^^^^^ storage
 $c = new class implements Foo {
-//             ^^^^^^^^^^ storage
+//             ^^^^^^^^^^ modifier
 require_once __DIR__;
-// <- keyword
+// <- flow-keyword

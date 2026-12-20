@@ -1,7 +1,7 @@
 fn f(p: *const c_void, n: size_t) -> __m128i {
-//             ^^^^^^ type
-//                        ^^^^^^ type
-//                                   ^^^^^^^ type
+//             ^^^^^^ plain-type
+//                        ^^^^^^ plain-type
+//                                   ^^^^^^^ plain-type
     match k { Kind::Min if a < b => Accept, _ => Skip }
 //                           ^ operator
 }

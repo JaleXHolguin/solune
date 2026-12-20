@@ -1,30 +1,30 @@
 package a.b;
-// <- storage
+// <- other-keyword
 /** @param x nota */
 //  ^^^^^^ doc-tag
 @Override
 //^^^^^^^ java-annotation
 public class Foo<T> extends Bar {
-// <- storage
+// <- modifier
 //     ^^^^^ storage
 //           ^^^ type
 //                  ^^^^^^^ storage
 //                          ^^^ type
   private final List<String> xs = new ArrayList<>();
-//^^^^^^^ storage
+//^^^^^^^ modifier
 //              ^^^^ class-name
-//                   ^^^^^^ builtin
-//                           ^^ variable
-//                                ^^^ keyword
+//                   ^^^^^^ class-name
+//                           ^^ plain-variable
+//                                ^^^ flow-keyword
   int suma(int a, String b) throws E { return this.n + 1; }
-//^^^ keyword
+//^^^ flow-keyword
 //    ^^^^ function
 //                       ^ parameter
-//                          ^^^^^^ storage
-//                                     ^^^^^^ keyword
+//                          ^^^^^^ modifier
+//                                     ^^^^^^ flow-keyword
 //                                            ^^^^ language-variable
 //                                                     ^ number
   Object f = x -> null;
 //             ^^ storage
-//                ^^^^ language-variable
+//                ^^^^ language-constant
 }

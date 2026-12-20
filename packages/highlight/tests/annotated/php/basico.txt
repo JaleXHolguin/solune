@@ -1,12 +1,12 @@
 <h1><?php echo $x->y; ?></h1>
-//        ^^^^ builtin-function
-//             ^^ variable
+//        ^^^^ library-function
+//             ^^ plain-variable
 <?php
 namespace App\Modelos;
-// <- storage
+// <- other-keyword
 //        ^^^^^^^^^^^ type
 use Psr\Log;
-// <- storage
+// <- other-keyword
 //      ^^^ library-class
 class Foo extends Bar { // nota
 // <- storage
@@ -14,18 +14,18 @@ class Foo extends Bar { // nota
 //                ^^^ type
 //                      ^^^^^^^ comment
   public function __construct(private ?string $a = null) {}
-//^^^^^^ storage
+//^^^^^^ modifier
 //       ^^^^^^^^ storage
-//                ^^^^^^^^^^^ builtin-function
+//                ^^^^^^^^^^^ library-function
 //                                     ^^^^^^ native-type
 //                                            ^^ variable
-//                                                 ^^^^ constant
+//                                                 ^^^^ language-constant
   function b(): int { return strlen("a {$this->c} $d\n"); }
-//         ^ function
+//         ^ function-name
 //              ^^^ native-type
-//                    ^^^^^^ keyword
-//                           ^^^^^^ builtin-function
+//                    ^^^^^^ flow-keyword
+//                           ^^^^^^ library-function
 //                                      ^^^^^ language-variable
-//                                                ^^ variable
+//                                                ^^ plain-variable
 //                                                  ^^ escape
 }

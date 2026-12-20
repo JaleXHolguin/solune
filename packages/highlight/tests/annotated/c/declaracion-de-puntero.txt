@@ -1,9 +1,9 @@
 void f(void) {
   Node *next;
 //^^^^ c-type
-//      ^^^^ texto
+//      ^^^^ plain-text
   a * b;
-//^ texto
+//^ plain-text
   return *next;
-//^^^^^^ keyword
+//^^^^^^ flow-keyword
 }
