@@ -77,8 +77,14 @@ export function themeVars(theme: ThemeColors): Map<string, string> {
   return vars;
 }
 
+/** Junta las variables que valen lo mismo: el orden no cambia nada y el CSS se comprime mejor. */
+function grouped(vars: Map<string, string>): [string, string][] {
+  const order = [...new Set(vars.values())];
+  return [...vars].sort(([a, x], [b, y]) => order.indexOf(x) - order.indexOf(y) || (a < b ? -1 : 1));
+}
+
 const block = (selector: string, vars: Map<string, string>, scheme: string) =>
-  `${selector}{color-scheme:${scheme};${[...vars].map(([k, v]) => `${k}:${v}`).join(";")}}`;
+  `${selector}{color-scheme:${scheme};${grouped(vars).map(([k, v]) => `${k}:${v}`).join(";")}}`;
 
 export const themeCss = (theme: ThemeColors) => block(".sol", themeVars(theme), theme.type) + "\n";
 
