@@ -25,9 +25,9 @@ export default defineLanguage({
 
   states: {
     typeDeclarations: [
-      [re`(type)(\s+)(${ID})(?=\s*[=<])`, ["storage", "", "type"], "@aliasHead"],
-      [re`(interface)(\s+)(${ID})`, ["storage", "", "type"], "@interfaceHead"],
-      [re`(enum)(\s+)(${ID})(\s*)(\{)`, ["storage", "", "type", "", "punctuation"], "@enumBody"],
+      [re`(type)(\s+)(${ID})(?=\s*[=<])`, ["storage", "", "plain-type"], "@aliasHead"],
+      [re`(interface)(\s+)(${ID})`, ["storage", "", "plain-type"], "@interfaceHead"],
+      [re`(enum)(\s+)(${ID})(\s*)(\{)`, ["storage", "", "plain-type", "", "punctuation"], "@enumBody"],
       [re`(namespace|module)(\s+)([\w\xC0-\u{10FFFF}$.]+)(?=\s*\{)`, ["storage", "", "namespace"]],
       [/(declare)(\s+)(module|global)(?=\s*["'{])/, ["storage", "", "storage"]],
       [re`(?:declare|abstract)(?=\s+[a-zA-Z\xC0-\u{10FFFF}])`, "storage"],
@@ -64,7 +64,7 @@ export default defineLanguage({
     enumBody: [
       { include: "@recover" },
       [/\}/, "punctuation", "@pop"],
-      [re`${ID}(?=\s*(?:[=,}]|$))`, "constant-variable"],
+      [re`${ID}(?=\s*(?:[=,}]|$))`, "enum-member"],
       [/=/, "operator", "@patternDefault"],
       { include: "@expression" },
     ],
@@ -132,7 +132,7 @@ export default defineLanguage({
       [re`(asserts)(\s+)(?!is\b)(${ID})`, ["type-operator", "", "parameter"]],
       [/(?:as|satisfies)\b/, "import"],
       [re`${ID}`, { cases: {
-        "@typeOperators": "storage", "@primitives": "builtin", "@languageVars": "language-variable", "@default": "type",
+        "@typeOperators": "modifier", "@primitives": "builtin", "@languageVars": "language-variable", "@default": "type",
       } }],
       [/,/, "punctuation"],
     ],

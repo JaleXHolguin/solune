@@ -7,7 +7,7 @@ FIN
 x = a / b / c
 //    ^ operator
 y = /a\/b/i
-// <- field
+// <- base-variable
 z = %w[uno dos]
 //     ^^^^^^^ string
 w = "sin cerrar

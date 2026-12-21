@@ -1,5 +1,5 @@
 a = "sin cerrar
 //   ^^^^^^^^^^ string
 b = 2
-// <- variable
+// <- toml-key
 //  ^ number

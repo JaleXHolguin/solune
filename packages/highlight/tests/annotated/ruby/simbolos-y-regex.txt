@@ -1,6 +1,6 @@
 def self.crear(datos)
-//  ^^^^ function
-//       ^^^^^ function
+//  ^^^^ function-name
+//       ^^^^^ function-name
 //             ^^^^^ function-parameter
 x = :"a_#{b}_c"
 //    ^^ symbol

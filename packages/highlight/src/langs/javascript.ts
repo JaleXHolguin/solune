@@ -56,7 +56,7 @@ export default defineLanguage({
     typeDeclarations: [],
     // También dentro de un valor: { a: function (b) {} }
     definitions: [
-      [re`(function)(?![\w\xC0-\u{10FFFF}$])(\s*)(\*?)(\s*)(${ID})?`, ["storage", "", "storage", "", "function"], "@signature"],
+      [re`(function)(?![\w\xC0-\u{10FFFF}$])(\s*)(\*?)(\s*)(${ID})?`, ["storage", "", "storage", "", "function-name"], "@signature"],
       [re`(class)(?:(\s+)(?!extends\b)(${ID})|(?=\s*(?:extends\b|\{)))`, ["storage", "", "type"], "@classHead"],
     ],
 
@@ -75,7 +75,7 @@ export default defineLanguage({
       [/as\b/, "import"],
       [/\*/, "constant"],
       [/,/, "punctuation"],
-      [re`${ID}`, "variable"],
+      [re`${ID}`, "import-alias"],
       [/(?=["';=(])|$/, "", "@pop"],
     ],
     importNames: [
@@ -83,7 +83,7 @@ export default defineLanguage({
       { include: "@comments" },
       [/\}/, "punctuation", "@pop"],
       [/(?:as|default|type)\b(?!\s*[,}])/, "import"],
-      [re`${ID}`, "variable"],
+      [re`${ID}`, "import-alias"],
       [/,/, "punctuation"],
       // Un import sin cerrar no pasa de la siguiente declaración
       [/(?=[=;(])/, "", "@pop"],
@@ -133,7 +133,7 @@ export default defineLanguage({
       [/[}\]]/, "punctuation", "@pop"],
       { include: "@strings" },
       [/[{[]/, "punctuation", "@pattern"],
-      [re`(${ID})(\s*)(:)`, ["property", "", "punctuation"]],
+      [re`(${ID})(\s*)(:)`, ["field", "", "punctuation"]],
       [/\d+(?=\s*:)/, "number"],
       [/:/, "punctuation"],
       [/=/, "operator", "@patternDefault"],
@@ -208,6 +208,8 @@ export default defineLanguage({
       [re`(\??\.)(#?${ID})${CALL}`, ["accessor", "function"]],
       [re`(\??\.)(${ID})(?=\s*=\s*${FUNCTION})`, ["accessor", "function"]],
       [re`(\??\.)([A-Z\xC0-\xDE][A-Z\xC0-\xDE\d_$]+)(?![\w\xC0-\u{10FFFF}$])`, ["accessor", "constant-variable"]],
+      // a.b.c: "b" también es un objeto
+      [re`(\??\.)(#?${ID})(?![\w\xC0-\u{10FFFF}$])(?=\??\.(?!\.))`, ["accessor", "object"]],
       [re`(\??\.)(#?${ID})`, ["accessor", "property"]],
     ],
 
@@ -218,7 +220,7 @@ export default defineLanguage({
       [re`(instanceof)(\s+)(${ID})(?!\s*[.([]|[\w\xC0-\u{10FFFF}$])`, ["storage", "", "type"]],
       [re`${ID}(?=\s*=>)`, "parameter"],
       [re`${ID}${CALL}`, { cases: {
-        "@storage": "storage", "@keywords": "keyword", "@imports": "import",
+        "@storage": "storage", "@keywords": "flow-keyword", "@imports": "import",
         "@languageVars": "language-variable", "@builtins": "builtin", "@default": "function",
       } }],
       [re`${ID}(?=\s*\??\.(?!\.))`, { cases: {
@@ -227,7 +229,7 @@ export default defineLanguage({
       } }],
       [re`[A-Z\xC0-\xDE][A-Z\xC0-\xDE\d_$]+(?![\w\xC0-\u{10FFFF}$])`, { cases: { "@builtins": "builtin", "@default": "constant-variable" } }],
       [re`${ID}`, { cases: {
-        "@storage": "storage", "@keywords": "keyword", "@imports": "import",
+        "@storage": "storage", "@keywords": "flow-keyword", "@imports": "import",
         "@languageVars": "language-variable", "@constants": "constant", "@default": "variable",
       } }],
     ],
@@ -236,7 +238,7 @@ export default defineLanguage({
       { include: "@comments" },
       [/\}/, "punctuation", "@pop"],
       [re`(?:async|get|set)\b(?=\s+[a-zA-Z_\xC0-\u{10FFFF}$#[*])`, "storage"],
-      [re`(${ID})(\s*)(:)(?=\s*${FUNCTION})`, ["function", "", "accessor"], "@objectValue"],
+      [re`(${ID})(\s*)(:)(?=\s*${FUNCTION})`, ["function-name", "", "accessor"], "@objectValue"],
       [re`(${ID})(\s*)(:)`, ["object-key", "", "accessor"], "@objectValue"],
       [/(?=["'`\d[])/, "", "@objectValue"],
       [re`(?!(?:if|for|while|switch|catch)\b)${ID}(?=\s*\(${INSIDE}\)\s*(?::[^{]{1,200})?\{)`, "function", ["@objectValue", "@signature"]],
@@ -259,10 +261,10 @@ export default defineLanguage({
 
     comments: [
       [/\/\/.*/, "comment"],
-      [/\/\*\*(?!\/)/, "comment", "@docComment"],
-      [/\/\*/, "comment", "@blockComment"],
+      [/\/\*\*(?!\/)/, "plain-comment", "@docComment"],
+      [/\/\*/, "plain-comment", "@blockComment"],
     ],
-    blockComment: [[/\*\//, "comment", "@pop"], [/[^*]+|\*/, "comment"]],
+    blockComment: [[/\*\//, "plain-comment", "@pop"], [/[^*]+|\*/, "plain-comment"]],
     docComment: [
       [/\*\//, "comment", "@pop"],
       [/(@(?:param|arg|argument|property|prop|template|typedef)\b)(\s+)(?=\{)/, ["doc-tag", "comment"], "@docType"],
@@ -270,7 +272,7 @@ export default defineLanguage({
       [/(@(?:param|arg|argument|property|prop)\b)(\s+)([\w$.]+)/, ["doc-tag", "comment", "variable"]],
       [/(@see)(\s+)(https?:\S+)/, ["doc-tag", "comment", "variable"]],
       [/@[a-zA-Z]+\b/, "doc-tag"],
-      [/[^*@]+|[*@]/, "comment"],
+      [/[^*@]+|[*@]/, "plain-comment"],
     ],
     // {tipo} nombre
     docType: [

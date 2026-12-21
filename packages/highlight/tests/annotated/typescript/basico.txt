@@ -7,9 +7,9 @@ const n: number = 1;
 //                ^ number
 interface Caja<T> extends Base {
 // <- storage
-//        ^^^^ type
+//        ^^^^ plain-type
 //             ^ type
-//                ^^^^^^^ storage
+//                ^^^^^^^ modifier
   valor?: T;
 //^^^^^ field
 //     ^^ type-operator
@@ -22,22 +22,22 @@ interface Caja<T> extends Base {
 //                         ^^^^ builtin
 }
 type Estado = "a" | Caja<string>;
-//   ^^^^^^ type
+//   ^^^^^^ plain-type
 //             ^ string
 //                  ^^^^ type
 //                       ^^^^^^ builtin
 function leer<T>(a: T, b?: string): Promise<T> {
-//       ^^^^ function
+//       ^^^^ function-name
 //               ^ parameter
 //                  ^ type
 //                     ^ parameter
 //                                  ^^^^^^^ type
   return a as T;
-//^^^^^^ keyword
+//^^^^^^ flow-keyword
 //       ^ variable
 //         ^^ import
 //            ^ type
 }
 enum Color { Rojo = 1 }
-//   ^^^^^ type
-//           ^^^^ constant-variable
+//   ^^^^^ plain-type
+//           ^^^^ enum-member

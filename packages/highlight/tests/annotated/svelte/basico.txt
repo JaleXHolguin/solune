@@ -1,15 +1,15 @@
 <script lang="ts">
-//^^^^^ tag
+//^^^^^ plain-tag
   let { x }: Props = $props();
 //^^^ storage
 //           ^^^^^ type
 </script>
 //^^^^^^ tag
 {#if x > 1}
-//^^ keyword
+//^^ flow-keyword
 //       ^ number
   <Foo on:click={() => f(1)} {...x} b="c {x}" />
-// ^^^ component
+// ^^^ jsx-component
 //     ^^ keyword
 //        ^^^^^ type
 //                     ^ function
@@ -17,13 +17,13 @@
 //                                  ^ attribute
 //                                     ^ string
 {:else}
-//^^^^ keyword
+//^^^^ flow-keyword
   {@render hijos()} texto {x}
-//  ^^^^^^ storage
+//  ^^^^^^ other-keyword
 //         ^^^^^ function
 //                  ^^^^^ texto
 {/if}
-//^^ keyword
+//^^ flow-keyword
 <style>.a { top: 0 }</style>
 //          ^^^ css-property
 //                    ^^^^^ tag

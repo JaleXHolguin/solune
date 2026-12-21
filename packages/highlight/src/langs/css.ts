@@ -4,7 +4,7 @@ import { CSS_IDENTIFIER as IDENTIFIER } from "./shared.ts";
 const string = (quote: string): Rule[] => [
   [/\\./, "escape"],
   [new RegExp(quote), "string-punctuation", "@pop"],
-  [new RegExp(`[^${quote}\\\\]+`), "string"],
+  [new RegExp(`[^${quote}\\\\]+`), "quoted-string"],
   [/$/, "string", "@pop"],
 ];
 
@@ -123,7 +123,7 @@ export default defineLanguage({
       // Falta el ";": la línea siguiente ya es una propiedad u otra directiva
       [/^(?=\s*(?:[\w-]+\s*:\s|@[a-z-]+\s))/, "", "@pop"],
       { include: "@comments" },
-      [/!important\b/, "storage"],
+      [/!important\b/, "other-keyword"],
       [/!/, "operator"],
       [/(?<![\w-])((?:[\w@*/-]|\[[^\]\s]{1,100}\]){1,80})(:)/, ["css-pseudo", "css-punctuation"]],
       [/\[/, "punctuation", "@arbitrary"],
@@ -148,7 +148,7 @@ export default defineLanguage({
       { include: "@values" },
     ],
     valueEnd: [
-      [/;/, "punctuation", "@pop"],
+      [/;/, "terminator", "@pop"],
       [/(?=\})/, "", "@pop"],
       // Falta el ";": la línea siguiente ya es otra propiedad
       [/^(?=\s*[\w-]+\s*:\s)/, "", "@pop"],
@@ -163,7 +163,7 @@ export default defineLanguage({
       [/(url)(\()(?=\s*["'])/, ["css-function", "punctuation"]],
       [/(url)(\()([^)]*)(\))?/, ["css-function", "punctuation", "css-url", "punctuation"]],
       [/#[\da-fA-F]{3,8}\b/, "css-color"],
-      [/!\s*important\b/, "storage"],
+      [/!\s*important\b/, "other-keyword"],
       [/([+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?)(%|[a-zA-Z]+)?/, ["number", "css-unit"]],
       // theme(colors.blue.500)   --spacing(4)   --value(--tab-size-*)
       [/(theme)(\()([\w.[\]-]+)/, ["css-function", "punctuation", "css-argument"]],
@@ -181,7 +181,7 @@ export default defineLanguage({
     ],
     dstring: string('"'),
     sstring: string("'"),
-    comments: [[/\/\*/, "comment", "@comment"]],
-    comment: [[/\*\//, "comment", "@pop"], [/[^*]+|\*/, "comment"]],
+    comments: [[/\/\*/, "plain-comment", "@comment"]],
+    comment: [[/\*\//, "plain-comment", "@pop"], [/[^*]+|\*/, "plain-comment"]],
   },
 });

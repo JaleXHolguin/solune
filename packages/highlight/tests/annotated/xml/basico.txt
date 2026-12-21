@@ -1,9 +1,9 @@
 <?xml version="1.0"?>
-//^^^ tag
+//^^^ plain-tag
 //    ^^^^^^^ attribute
 <!-- nota -->
-// <- comment
+// <- plain-comment
 <a:b c="d">x &amp; y</a:b>
 //   ^ attribute
-//      ^ string
+//      ^ xml-string
 <![CDATA[ <z> ]]>

@@ -11,7 +11,7 @@
 //        ^^^^^ css-pseudo
 //                ^^^^^ css-property
 //                       ^^^^ css-color
-//                            ^^^^^^^^^^ storage
+//                            ^^^^^^^^^^ other-keyword
 }
 a { --x: 1; width: calc(var(--x) * 2); background: url(a.png) }
 //  ^^^ css-variable

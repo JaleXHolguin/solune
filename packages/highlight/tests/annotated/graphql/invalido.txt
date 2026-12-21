@@ -1,8 +1,8 @@
 type A {
-// <- storage
+// <- declaration
   a: String
 //^ schema-field
 """ sin cerrar
-// <- comment
+// <- plain-comment
 type B
-// <- comment
+// <- plain-comment

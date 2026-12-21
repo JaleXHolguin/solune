@@ -6,10 +6,10 @@ export default defineLanguage({
   aliases: ["env", "dotenv", "properties", "editorconfig", "conf"],
   states: {
     root: [
-      [/^(\s*)([;#].*)/, ["", "comment"]],
+      [/^(\s*)([;#].*)/, ["", "plain-comment"]],
       [/^\s*\[[^\]]*\]?/, "config-section"],
-      [/([\w.-]+)(\s*)(=)/, ["storage", "", "accessor"]],
-      [/(?<=\s)[;#].*/, "comment"],
+      [/([\w.-]+)(\s*)(=)/, ["other-keyword", "", "accessor"]],
+      [/(?<=\s)[;#].*/, "plain-comment"],
       [/"/, "string-punctuation", "@dstring"],
       [/'/, "string-punctuation", "@sstring"],
       [/[^\s"'=;#]+|\s+|[=;#]/, "config-value"],

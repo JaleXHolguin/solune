@@ -1,51 +1,51 @@
 #!/usr/bin/env lua
-//^^^^^^^^^^^^^^^^ comment
+//^^^^^^^^^^^^^^^^ plain-comment
 -- nota
-// <- comment
+// <- plain-comment
 --[==[ a ]] b
-// <- comment
+// <- plain-comment
 c ]==] local x = 0xFF
-// <- comment
-//     ^^^^^ storage
-//           ^ variable
+// <- plain-comment
+//     ^^^^^ declaration
+//           ^ plain-variable
 //               ^^^^ number
 ---@param a tabla
 // ^^^^^^ doc-tag
 //        ^ doc-attribute
 //          ^^^^^ library-class
 function M.cola:push(a, ...)
-// <- keyword
+// <- flow-keyword
 //              ^^^^ function
 //                   ^ function-parameter
   if not self.items then return nil end
-//^^ keyword
+//^^ flow-keyword
 //   ^^^ operator
 //       ^^^^ language-variable
 //            ^^^^^ table-field
-//                  ^^^^ keyword
+//                  ^^^^ flow-keyword
 //                              ^^^ constant
   self:lista { a = 1.5e3 }
 //     ^^^^^ library-method
-//             ^ variable
+//             ^ plain-variable
 //                 ^^^^^ number
   table.insert(t, #a)
-//^^^^^^^^^^^^ builtin-function
+//^^^^^^^^^^^^ library-function
 //                ^ type-operator
   print("a\n" .. 'b\x41')
-//^^^^^ builtin-function
+//^^^^^ library-function
 //       ^ string
 //        ^^ escape
 //            ^^ type-operator
 //                ^ string
 //                 ^^^^ escape
 end
-// <- keyword
+// <- flow-keyword
 local s = [=[ uno
-// <- storage
+// <- declaration
 //            ^^^ string
 ]] dos ]=] goto fin
 // <- string
-//         ^^^^ keyword
+//         ^^^^ flow-keyword
 //              ^^^ string
 ::fin::
 //^^^ string

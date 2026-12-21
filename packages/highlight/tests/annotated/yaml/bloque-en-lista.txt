@@ -1,8 +1,8 @@
 args:
   - |
     uno: &
-//  ^^^^^^ string
+//  ^^^^^^ plain-string
     "dos
-//  ^^^^ string
+//  ^^^^ plain-string
 fin: 1
-// <- tag
+// <- yaml-key

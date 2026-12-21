@@ -1,18 +1,18 @@
 local s = "sin cerrar
-// <- storage
+// <- declaration
 //         ^^^^^^^^^^ string
 local t = 'sin cerrar
-// <- storage
+// <- declaration
 //         ^^^^^^^^^^ string
 function f(a, b
-// <- keyword
+// <- flow-keyword
 //       ^ function
 //            ^ function-parameter
 return f(1
-// <- keyword
+// <- flow-keyword
 //     ^ library-method
 //       ^ number
 --[[ abierto
-// <- comment
+// <- plain-comment
 fin
-// <- comment
+// <- plain-comment

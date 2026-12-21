@@ -1,15 +1,15 @@
   unset -v cache[3]
 //^^^^^ shell-builtin
-//      ^^ constant
+//      ^^ enum-value
 //         ^^^^^ shell-unset-variable
 //               ^ number
   unset -f callback
 //      ^^ constant
-//         ^^^^^^^^ string
+//         ^^^^^^^^ shell-unset-variable
   echo "${name}" -- > out
 //       ^ shell-expansion-brace
 //            ^ shell-expansion-brace
-//               ^^ constant
+//               ^^ enum-value
 //                  ^ shell-redirect
   alias ll='ls -l'
 //^^^^^ shell-alias

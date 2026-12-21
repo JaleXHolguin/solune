@@ -22,7 +22,7 @@ export default defineLanguage({
   embeds: [css, javascript, json],
   states: {
     root: [
-      [/<!--/, "comment", "@comment"],
+      [/<!--/, "plain-comment", "@comment"],
       [/(<!)(doctype)/, ["tag-punctuation", "tag"], "@tag"],
       [/(<)(script)(?=[^>]*\btype\s*=\s*["']?(?:application\/(?:ld\+)?json|importmap))/, ["tag-punctuation", "tag"], "@jsonTag"],
       [/(<)(script)(?![\w-])/, ["tag-punctuation", "tag"], "@scriptTag"],
@@ -31,7 +31,7 @@ export default defineLanguage({
       [/&(?:#\d+|#x[\da-f]+|[a-z]\w*);/, "entity"],
       [/[^<&]+|[<&]/, "html-text"],
     ],
-    comment: [[/-->/, "comment", "@pop"], [/[^-]+|-/, "comment"]],
+    comment: [[/-->/, "plain-comment", "@pop"], [/[^-]+|-/, "plain-comment"]],
 
     tag: [
       [/\/?>/, "tag-punctuation", "@pop"],

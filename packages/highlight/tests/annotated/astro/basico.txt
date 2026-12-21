@@ -2,7 +2,7 @@
 // <- comment
 import Base from "./b.astro";
 //^^^^ import
-//     ^^^^ variable
+//     ^^^^ import-alias
 const { title } = Astro.props;
 //      ^^^^^ constant-variable
 ---
@@ -24,13 +24,13 @@ const { title } = Astro.props;
 //                                         ^^^^^ variable
   {items.map((i) => { return <li key={i.id}>{i.name}</li> })}
 //       ^^^ function
-//                    ^^^^^^ keyword
+//                    ^^^^^^ flow-keyword
 //                            ^^ tag
 //                               ^^^ jsx-attribute
 //                                             ^^^^ property
 </Base>
 <style lang="scss">$a: 1px;</style>
-//                 ^^ css-argument
+//                 ^^ scss-variable
 //                           ^^^^^ tag
 <script is:inline>const z = 1;</script>
 //      ^^^^^^^^^ attribute

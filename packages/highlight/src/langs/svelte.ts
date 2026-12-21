@@ -12,15 +12,15 @@ export default defineLanguage({
   states: {
     root: [
       [/<!--/, "comment", "@htmlComment"],
-      [/(<)(script)(?![\w-])/, ["tag-punctuation", "tag"], "@scriptTag"],
-      [/(<)(style)(?=[^>]*\slang\s*=\s*["']?(?:scss|sass|less)\b)/, ["tag-punctuation", "tag"], "@scssTag"],
-      [/(<)(style)(?![\w-])/, ["tag-punctuation", "tag"], "@styleTag"],
-      [/(<\/?)(svelte)(:)([\w-]+)/, ["tag-punctuation", "keyword", "", "tag"], "@markupTag"],
-      [/(<\/?)([A-Z\xC0-\xDE]\w*|[a-z]\w*(?=\.))(\.)?([\w.]+)?/u, ["tag-punctuation", "component", "", "component"], "@markupTag"],
-      [/(<\/?)([a-zA-Z][\w:-]*)/, ["tag-punctuation", "tag"], "@markupTag"],
+      [/(<)(script)(?![\w-])/, ["tag-punctuation", "plain-tag"], "@scriptTag"],
+      [/(<)(style)(?=[^>]*\slang\s*=\s*["']?(?:scss|sass|less)\b)/, ["tag-punctuation", "plain-tag"], "@scssTag"],
+      [/(<)(style)(?![\w-])/, ["tag-punctuation", "plain-tag"], "@styleTag"],
+      [/(<\/?)(svelte)(:)([\w-]+)/, ["tag-punctuation", "keyword", "", "plain-tag"], "@markupTag"],
+      [/(<\/?)([A-Z\xC0-\xDE]\w*|[a-z]\w*(?=\.))(\.)?([\w.]+)?/u, ["tag-punctuation", "jsx-component", "", "jsx-component"], "@markupTag"],
+      [/(<\/?)([a-zA-Z][\w:-]*)/, ["tag-punctuation", "plain-tag"], "@markupTag"],
       // {#if x} {:else} {/if} {@render x()}
-      [/(\{)(\s*[#:/])(else if|\w+)/, ["punctuation", "", "keyword"], "@blockTag"],
-      [/(\{)(\s*@)(\w+)/, ["punctuation", "", "storage"], "@blockTag"],
+      [/(\{)(\s*[#:/])(else if|\w+)/, ["punctuation", "", "flow-keyword"], "@blockTag"],
+      [/(\{)(\s*@)(\w+)/, ["punctuation", "", "other-keyword"], "@blockTag"],
       [/\{/, "interpolation", "@interpolated"],
       [/&(?:#\d+|#x[\da-f]+|[a-z]\w*);/, "entity"],
       [/[^<{&]+|[<&]/, ""],

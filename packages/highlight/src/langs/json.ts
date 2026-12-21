@@ -41,7 +41,7 @@ export default defineLanguage({
       [/"(?!(?:[^"\\]|\\.)*"\s*:)/, "string-punctuation", "@string"],
       [/-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/, "number"],
       [/(?:true|false|null)\b/, "constant"],
-      [/[,:]/, "punctuation"],
+      [/[,:]/, "terminator"],
     ],
     key: key("json-key"),
     nestedKey: key("json-key-nested"),

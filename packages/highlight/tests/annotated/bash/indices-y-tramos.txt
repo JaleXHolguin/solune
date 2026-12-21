@@ -1,12 +1,12 @@
   echo ${nombre:3:1}
-//       ^^^^^^ variable
+//       ^^^^^^ shell-variable
 //              ^ number
 //                ^ number
   echo ${!clave}
 //       ^ operator
-//        ^^^^^ variable
+//        ^^^^^ shell-variable
   (( partes[i] < 2 ))
-//   ^^^^^^ variable
-//         ^ punctuation
-//          ^ variable
-//           ^ punctuation
+//   ^^^^^^ shell-variable
+//         ^ sign
+//          ^ shell-variable
+//           ^ sign

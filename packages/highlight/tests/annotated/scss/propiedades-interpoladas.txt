@@ -1,5 +1,5 @@
 $tone: #aabbcc;
-//     ^ css-value
+//     ^ hex-color
 //      ^^^^^^ hex-color
 .panel {
   &::before { content: "pill"; }
@@ -9,7 +9,7 @@ $tone: #aabbcc;
 //^^^^^^^^ css-variable
 //                 ^ css-punctuation
 //                   ^^^ css-function
-//                       ^^^^^^^ css-argument
+//                       ^^^^^^^ scss-variable
   border-#{$side}-width: 2px;
 //^^^^^^^ css-property
 //               ^^^^^^ css-property

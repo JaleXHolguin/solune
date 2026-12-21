@@ -4,15 +4,18 @@ import { defineLanguage, type Rule } from "../define/index.ts";
 const WORD = /[^\s"'`$\\;|&()<>*?]+/;
 
 /** `${nombre:-valor}`; `base` es el color de los signos y del texto de alrededor. */
+/** Muchos temas pintan distinto las variables que están dentro de un string. */
+const variableToken = (base: string) => (base === "string" ? "shell-string-variable" : "shell-variable");
+
 const parameter = (
   name: string,
-  base: "punctuation" | "string",
+  base: "sign" | "string",
   brace: "shell-expansion-brace" | "shell-unquoted-expansion-brace",
 ): Record<string, Rule[]> => ({
   [name]: [
     [/\}/, brace, "@pop"],
     [/!(?=[a-zA-Z_])/, "operator"],
-    [/[#!]?(?:\w+|[@*])|[#@*?]/, "variable", ["@pop", `@${name}Rest`]],
+    [/[#!]?(?:\w+|[@*])|[#@*?]/, variableToken(base), ["@pop", `@${name}Rest`]],
     [/$|(?=.)/, "", ["@pop", `@${name}Rest`]],
   ],
   [`${name}Rest`]: [
@@ -27,7 +30,7 @@ const parameter = (
     [/##?|%%?/, "operator", ["@pop", `@${name}Pattern`]],
     [/\/\/?|:|\^\^?|,,?/, "operator"],
     [/\d+(?!\w)/, "number"],
-    [/\w+/, "variable"],
+    [/\w+/, variableToken(base)],
     [/[^}$"'`\\[\]:/%#=?+^,\w-]+/, base],
   ],
   [`${name}Index`]: [
@@ -35,7 +38,7 @@ const parameter = (
     [/$|(?=\})/, "", "@pop"],
     { include: "@expansions" },
     [/\d+/, "number"],
-    [/[a-zA-Z_]\w*/, base === "string" ? "shell-quoted-index" : "variable"],
+    [/[a-zA-Z_]\w*/, base === "string" ? "shell-quoted-index" : "shell-variable"],
     [/[-+*/%<>=!&|^~?:,]+/, "operator"],
   ],
   [`${name}Word`]: [
@@ -44,7 +47,7 @@ const parameter = (
     ...(base === "string" ? [{ include: "@stringVariables" } as const] : []),
     { include: "@expansions" },
     // ${ENV:-dev}: Shiki pinta las palabras del valor como variables
-    [/[\w.-]+/, "variable"],
+    [/[\w.-]+/, variableToken(base)],
     [/\//, "operator"],
     [/[^}$"'\\\x60\w./-]+/, "string"],
   ],
@@ -71,34 +74,34 @@ export default defineLanguage({
   },
   states: {
     root: [
-      [/^#!.*/, "comment"],
+      [/^#!.*/, "plain-comment"],
       { include: "@comments" },
       { include: "@heredocStart" },
-      [/(function)(\s+)([\w:.+-]+)(\s*)(\(\s*\))?/, ["storage", "", "function", "", "punctuation"]],
-      [/([\w:.+-]+)(\s*)(\(\s*\))/, ["function", "", "punctuation"]],
-      [/case\b(?=\s)/, "keyword", "@caseHead"],
-      [/(for)([ \t]+)(\(\()/, ["keyword", "", "punctuation"], "@arithmeticFor"],
-      [/(for|select)(\s+)([a-zA-Z_]\w*)/, ["keyword", "", "variable"], "@forHead"],
-      [/(?:export|local|declare|readonly|typeset)\b(?![\w-])/, "storage", "@declaration"],
+      [/(function)(\s+)([\w:.+-]+)(\s*)(\(\s*\))?/, ["storage", "", "function-name", "", "sign"]],
+      [/([\w:.+-]+)(\s*)(\(\s*\))/, ["function-name", "", "sign"]],
+      [/case\b(?=\s)/, "flow-keyword", "@caseHead"],
+      [/(for)([ \t]+)(\(\()/, ["flow-keyword", "", "sign"], "@arithmeticFor"],
+      [/(for|select)(\s+)([a-zA-Z_]\w*)/, ["flow-keyword", "", "shell-variable"], "@forHead"],
+      [/(?:export|local|declare|readonly|typeset)\b(?![\w-])/, "modifier", "@declaration"],
       [/alias(?=[\s;|&<>)]|$)/, "shell-alias", "@declaration"],
       [/unset(?=[\s;|&<>)]|$)/, "shell-builtin", "@unsetArgs"],
       { include: "@assignment" },
-      [/\(\(/, "punctuation", "@arithmetic"],
-      [/\[\[?(?=\s|$)/, "punctuation", "@test"],
-      [/(?:return|break|continue)\b(?![\w-])/, "keyword", "@args"],
-      [/(?:if|then|else|elif|fi|while|until|do|done|in|esac|time)(?![\w-])/, "keyword"],
+      [/\(\(/, "sign", "@arithmetic"],
+      [/\[\[?(?=\s|$)/, "sign", "@test"],
+      [/(?:return|break|continue)\b(?![\w-])/, "flow-keyword", "@args"],
+      [/(?:if|then|else|elif|fi|while|until|do|done|in|esac|time)(?![\w-])/, "flow-keyword"],
       [/!(?=\s)/, "operator"],
-      [/\{(?=\s|$)|\}/, "punctuation"],
-      [/\(/, "punctuation", "@subshell"],
+      [/\{(?=\s|$)|\}/, "sign"],
+      [/\(/, "sign", "@subshell"],
       { include: "@separators" },
       { include: "@redirects" },
       [/\\$/, "escape"],
       [/(?=\S)/, "", ["@args", "@commandName"]],
     ],
     separators: [
-      [/&&/, "punctuation"],
+      [/&&/, "sign"],
       [/\|[|&]?|&/, "operator"],
-      [/;+&?/, "punctuation"],
+      [/;+&?/, "sign"],
     ],
 
     // Nombre del comando: puede mezclar texto y variables
@@ -116,37 +119,37 @@ export default defineLanguage({
       { include: "@comments" },
       { include: "@redirects" },
       [/(?=[;|&)])/, "", "@pop"],
-      [/(?<=\s)(?:--?[a-zA-Z][\w-]*|--(?=[\s;|&)]|$))/, "constant"],
+      [/(?<=\s)(?:--?[a-zA-Z][\w-]*|--(?=[\s;|&)]|$))/, "enum-value"],
       [/(?<=\s)\d+(?=[\s;|&)]|$)/, "number"],
       { include: "@words" },
     ],
     words: [
       { include: "@expansions" },
       [/[*?]/, "operator"],
-      [WORD, "string"],
+      [WORD, "shell-unset-variable"],
     ],
 
     unsetArgs: [
       [/(?<=\s)-f(?=[\s;|&)]|$)/, "constant", ["@pop", "@args"]],
-      [/([a-zA-Z_]\w*)(\[)(?=[^\]\s]{0,160}\])/, ["shell-unset-variable", "punctuation"], "@parameterIndex"],
+      [/([a-zA-Z_]\w*)(\[)(?=[^\]\s]{0,160}\])/, ["shell-unset-variable", "sign"], "@parameterIndex"],
       [/[a-zA-Z_]\w*(?=[\s;|&<>)]|$)/, "shell-unset-variable"],
       { include: "@args" },
     ],
 
     declaration: [
-      [/([a-zA-Z_]\w*)(=)(\d+)(?=[\s;|&)]|$)/, ["variable", "operator", "number"]],
+      [/([a-zA-Z_]\w*)(=)(\d+)(?=[\s;|&)]|$)/, ["shell-variable", "operator", "number"]],
       { include: "@assignment" },
       [/(?<=\s)-[a-zA-Z]+/, "constant"],
-      [/[a-zA-Z_]\w*(?=[\s;|&)]|$)/, "variable"],
+      [/[a-zA-Z_]\w*(?=[\s;|&)]|$)/, "shell-variable"],
       { include: "@args" },
     ],
     assignment: [
-      [/([a-zA-Z_]\w*)(\+?=)(\()/, ["variable", "operator", "punctuation"], "@array"],
-      [/([a-zA-Z_]\w*)(\+?=)/, ["variable", "operator"], "@assigned"],
-      [/([a-zA-Z_]\w*)(\[)(?=[^\]]*\]\+?=)/, ["variable", "punctuation"], "@index"],
+      [/([a-zA-Z_]\w*)(\+?=)(\()/, ["shell-variable", "operator", "sign"], "@array"],
+      [/([a-zA-Z_]\w*)(\+?=)/, ["shell-variable", "operator"], "@assigned"],
+      [/([a-zA-Z_]\w*)(\[)(?=[^\]]*\]\+?=)/, ["shell-variable", "sign"], "@index"],
     ],
     index: [
-      [/(\])(\+?=)/, ["punctuation", "operator"], ["@pop", "@assigned"]],
+      [/(\])(\+?=)/, ["sign", "operator"], ["@pop", "@assigned"]],
       { include: "@expansions" },
       [/[^\]$"'`]+/, "string"],
       [/$/, "", "@pop"],
@@ -157,25 +160,25 @@ export default defineLanguage({
     ],
     array: [
       { include: "@comments" },
-      [/\)/, "punctuation", "@pop"],
+      [/\)/, "sign", "@pop"],
       // Clave de un array asociativo: ([rojo]=...)
-      [/(\[)([^\]\s$]{1,100})(\])(=)/, ["punctuation", "attribute", "punctuation", "operator"]],
+      [/(\[)([^\]\s$]{1,100})(\])(=)/, ["sign", "attribute", "sign", "operator"]],
       [/\d+(?:\.\d+)*(?=[\s)]|$)/, "number"],
       { include: "@words" },
     ],
 
     forHead: [
-      [/in\b/, "keyword", ["@pop", "@args"]],
+      [/in\b/, "flow-keyword", ["@pop", "@args"]],
       [/(?=[;\S])|$/, "", "@pop"],
     ],
     caseHead: [
-      [/in\b(?=\s|$)/, "keyword", ["@pop", "@caseBody"]],
+      [/in\b(?=\s|$)/, "flow-keyword", ["@pop", "@caseBody"]],
       { include: "@words" },
       [/$|(?=;)/, "", "@pop"],
     ],
     caseBody: [
       { include: "@comments" },
-      [/esac\b/, "keyword", "@pop"],
+      [/esac\b/, "flow-keyword", "@pop"],
       [/\)/, "operator", "@caseClause"],
       [/[|(]/, "operator"],
       { include: "@expansions" },
@@ -183,19 +186,19 @@ export default defineLanguage({
       [WORD, "regex"],
     ],
     caseClause: [
-      [/;;&?|;&/, "punctuation", "@pop"],
+      [/;;&?|;&/, "sign", "@pop"],
       [/(?=esac\b)/, "", "@pop"],
       { include: "@root" },
     ],
 
     test: [
-      [/\]\]?(?=[\s;|&)]|$)/, "punctuation", "@pop"],
+      [/\]\]?(?=[\s;|&)]|$)/, "sign", "@pop"],
       [/$(?<!\\|&&\s*|\|\|\s*)/, "", "@pop"],
       [/\\$/, "escape"],
       [/=~/, "operator", "@testRegexStart"],
       [/(?<=\s)-[a-zA-Z]+(?=\s)|[=!]=|&&|\|\||[=<>!]/, "operator"],
       [/(?<=\s)\d+(?=\s)/, "number"],
-      [/[()]/, "punctuation"],
+      [/[()]/, "sign"],
       { include: "@expansions" },
       [/[*?]/, "operator"],
       [/[^\s"'`$\\()*?\]=]+|\]/, ""],
@@ -210,24 +213,24 @@ export default defineLanguage({
       { include: "@expansions" },
       [/[^\s"'$\x60\\]+/, "regex"],
     ],
-    arithmeticFor: [[/;/, "punctuation"], { include: "@arithmetic" }],
+    arithmeticFor: [[/;/, "sign"], { include: "@arithmetic" }],
     arithmetic: [
-      [/\)\)/, "punctuation", "@pop"],
-      [/\(/, "punctuation", "@arithmeticGroup"],
+      [/\)\)/, "sign", "@pop"],
+      [/\(/, "sign", "@arithmeticGroup"],
       { include: "@expansions" },
       [/0[xX][\da-fA-F]+|\d+(?:#\w+)?/, "number"],
-      [/[a-zA-Z_]\w*/, "variable"],
+      [/[a-zA-Z_]\w*/, "shell-variable"],
       [/[-+*/%<>=!&|^~?:,]+/, "operator"],
-      [/[[\]]/, "punctuation"],
+      [/[[\]]/, "sign"],
       [/(?=[;)])/, "", "@pop"],
     ],
-    arithmeticGroup: [[/\)/, "punctuation", "@pop"], { include: "@arithmetic" }],
-    subshell: [[/\)/, "punctuation", "@pop"], { include: "@root" }],
+    arithmeticGroup: [[/\)/, "sign", "@pop"], { include: "@arithmetic" }],
+    subshell: [[/\)/, "sign", "@pop"], { include: "@root" }],
     backticks: [[/`/, "string-punctuation", "@pop"], { include: "@root" }],
 
     redirects: [
       [/&>>?|\d*(?:>>|>\||[<>]&?)(?!\()(?:\d+|-)?(?=[\s"'$/&;|)\w.~]|$)/, "shell-redirect"],
-      [/[<>]\(/, "punctuation", "@subshell"],
+      [/[<>]\(/, "sign", "@subshell"],
     ],
     // El cuerpo empieza en la línea siguiente: al final de esta se mira atrás para saber el cierre
     heredocStart: [
@@ -240,11 +243,11 @@ export default defineLanguage({
       ["^\\s*$1$", "string-punctuation", "@pop"],
       { include: "@stringVariables" },
       [/\\./, "escape"],
-      [/[^$\\`]+|[$\\`]/, "string"],
+      [/[^$\\`]+|[$\\`]/, "shell-unset-variable"],
     ],
-    rawHeredoc: [["^\\s*$1$", "string-punctuation", "@pop"], [/.+/, "string"]],
+    rawHeredoc: [["^\\s*$1$", "string-punctuation", "@pop"], [/.+/, "shell-unset-variable"]],
 
-    comments: [[/(?<=^|[\s;(])#.*/, "comment"]],
+    comments: [[/(?<=^|[\s;(])#.*/, "plain-comment"]],
     expansions: [
       [/\\./, "escape"],
       [/"/, "string-punctuation", "@dstring"],
@@ -255,17 +258,17 @@ export default defineLanguage({
       [/\$/, ""],
     ],
     variables: [
-      [/\$\(\(/, "punctuation", "@arithmetic"],
-      [/\$\(/, "punctuation", "@subshell"],
-      [/(\$)(\{)/, ["punctuation", "shell-unquoted-expansion-brace"], "@parameter"],
+      [/\$\(\(/, "sign", "@arithmetic"],
+      [/\$\(/, "sign", "@subshell"],
+      [/(\$)(\{)/, ["sign", "shell-unquoted-expansion-brace"], "@parameter"],
       { include: "@simpleVariables" },
     ],
     simpleVariables: [
-      [/\$[a-zA-Z_]\w*/, "variable"],
+      [/\$[a-zA-Z_]\w*/, "shell-variable"],
       [/\$[\d@*]/, "parameter"],
       [/\$[#?$!-]/, "language-variable"],
     ],
-    ...parameter("parameter", "punctuation", "shell-unquoted-expansion-brace"),
+    ...parameter("parameter", "sign", "shell-unquoted-expansion-brace"),
 
     // Los strings de shell pueden ocupar varias líneas
     dstring: [
@@ -273,18 +276,19 @@ export default defineLanguage({
       [/"/, "string-punctuation", "@pop"],
       { include: "@stringVariables" },
       [/`/, "string-punctuation", "@backticks"],
-      [/[^"$\\`]+|[$\\]/, "string"],
+      [/[^"$\\`]+|[$\\]/, "shell-quoted-index"],
     ],
     // Las llaves de una expansión tienen su propio estilo dentro de comillas.
     stringVariables: [
-      [/\$\(\(/, "string", "@arithmetic"],
+      [/\$\(\(/, "sign", "@arithmetic"],
       [/\$\(/, "string", "@stringSubshell"],
-      [/(\$)(\{)/, ["string", "shell-expansion-brace"], "@stringParameter"],
+      [/(\$)(\{)/, ["shell-expansion-brace", "shell-expansion-brace"], "@stringParameter"],
+      [/\$[a-zA-Z_]\w*/, "shell-string-variable"],
       { include: "@simpleVariables" },
     ],
     stringSubshell: [[/\)/, "string", "@pop"], { include: "@root" }],
     ...parameter("stringParameter", "string", "shell-expansion-brace"),
-    sstring: [[/'/, "string-punctuation", "@pop"], [/[^']+/, "string"]],
+    sstring: [[/'/, "string-punctuation", "@pop"], [/[^']+/, "shell-quoted-index"]],
     // $'\n\t': los escapes de C sí cuentan
     ansiString: [[/'/, "string-punctuation", "@pop"], [/\\(?:x[\da-fA-F]{1,2}|u[\da-fA-F]{1,8}|[0-7]{1,3}|c.|.)/, "escape"], [/[^'\\]+/, "string"]],
   },

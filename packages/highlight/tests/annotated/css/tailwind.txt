@@ -1,6 +1,6 @@
 @import "tailwindcss" prefix(tw);
 // <- keyword
-//       ^^^^^^^^^^^ string
+//       ^^^^^^^^^^^ quoted-string
 //                    ^^^^^^ css-function
 @tailwind base;
 // <- keyword
@@ -8,10 +8,10 @@
 @source not "../a";
 // <- keyword
 //      ^^^ operator
-//           ^^^^ string
+//           ^^^^ quoted-string
 @plugin "@tailwindcss/forms";
 // <- keyword
-//       ^^^^^^^^^^^^^^^^^^ string
+//       ^^^^^^^^^^^^^^^^^^ quoted-string
 @theme inline {
 // <- keyword
 //     ^^^^^^ css-value
@@ -42,7 +42,7 @@
 //            ^^^^^^ css-class
 //                   ^^^^^ css-pseudo
 //                         ^^^^^^^^^^^^^^ css-class
-//                                        ^^^^^^^^^^ storage
+//                                        ^^^^^^^^^^ other-keyword
   @apply data-[state=open]:p-[2px] bg-(--fondo)
 //       ^^^^^^^^^^^^^^^^^ css-pseudo
 //                         ^^ css-class
@@ -53,7 +53,7 @@
 //       ^^ css-pseudo
 //          ^^^^ css-class
 //              ^ operator
-//                ^^^^^^^^^^ comment
+//                ^^^^^^^^^^ plain-comment
   color: theme(colors.blue.500 / 50%);
 //^^^^^ css-property
 //       ^^^^^ css-function

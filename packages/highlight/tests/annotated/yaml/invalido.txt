@@ -1,5 +1,5 @@
 a: "sin cerrar
-// <- tag
+// <- yaml-key
 //  ^^^^^^^^^^ string
 b: [1, 2
 // <- string

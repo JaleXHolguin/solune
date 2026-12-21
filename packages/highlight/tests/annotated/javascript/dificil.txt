@@ -27,9 +27,9 @@ x.map((v) => !/^\/[/*]/.test(v));
 //                ^^^^^ regex
 //                      ^^^^ function
 /* uno
-// <- comment
+// <- plain-comment
 dos */ let d;
-//^ comment
+//^ plain-comment
 //     ^^^ storage
 "a\"b\n";
 //^^ escape

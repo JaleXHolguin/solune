@@ -10,15 +10,15 @@ export default defineLanguage({
       { include: "@keys" },
       [/=/, "accessor", "@value"],
     ],
-    comments: [[/#.*/, "comment"]],
+    comments: [[/#.*/, "plain-comment"]],
     table: [
       [/\]\]?|$/, "punctuation", "@pop"],
       [/"[^"]*"|'[^']*'|[^\s.\]"']+/, "section"],
     ],
     keys: [
-      [/[\w-]+/, "variable"],
-      [/(["'])([^"']*)(\1)/, ["variable", "", "variable"]],
-      [/\./, "variable"],
+      [/[\w-]+/, "toml-key"],
+      [/(["'])([^"']*)(\1)/, ["toml-key", "", "toml-key"]],
+      [/\./, "toml-key"],
     ],
 
     value: [

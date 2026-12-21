@@ -1,6 +1,6 @@
 echo ${A ) done
 // <- shell-builtin
 if [ -z x
-// <- keyword
+// <- flow-keyword
 ls
 // <- function

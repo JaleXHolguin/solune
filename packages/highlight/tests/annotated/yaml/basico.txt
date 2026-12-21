@@ -1,18 +1,18 @@
 # nota
-// <- comment
+// <- plain-comment
 version: "3.9"
-// <- tag
+// <- yaml-key
 //        ^^^ string
 lista:
-// <- tag
+// <- yaml-key
   - 10
 //  ^^ number
   - clave: true
-//  ^^^^^ tag
+//  ^^^^^ yaml-key
 //         ^^^^ constant
 texto: |
   No: es una clave
-//^^^^^^^^^^^^^^^^ string
+//^^^^^^^^^^^^^^^^ plain-string
 fin: hola
-// <- tag
-//   ^^^^ string
+// <- yaml-key
+//   ^^^^ plain-string

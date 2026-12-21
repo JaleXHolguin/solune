@@ -1,22 +1,22 @@
 $ancho: 10px !default;
-// <- css-argument
-//           ^^^^^^^^ storage
+// <- scss-variable
+//           ^^^^^^^^ other-keyword
 @mixin caja($a, $b: 1px) {
 // <- keyword
 //     ^^^^ function
-//              ^^ field
+//              ^^ base-variable
   // nota
-//^^^^^^^ comment
+//^^^^^^^ plain-comment
   color: $a;
 //^^^^^ css-property
-//       ^^ css-argument
+//       ^^ scss-variable
   &:hover { top: 0 }
 //^ css-tag
 //  ^^^^^ css-pseudo
 //          ^^^ css-property
 }
 .a { @include caja(1px); width: calc(100% - #{$ancho}); }
-//   ^^^^^^^^ keyword
+//   ^^^^^^^^ import
 //            ^^^^ function
 //                       ^^^^^ css-property
 //                              ^^^^ css-function

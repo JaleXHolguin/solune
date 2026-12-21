@@ -2,24 +2,24 @@ cat <<EOF2 | sort
 //  ^^ operator
 //         ^ operator
 hola $X #no
-// <- string
-//   ^^ variable
-//      ^^^ string
+// <- shell-unset-variable
+//   ^^ shell-string-variable
+//      ^^^ shell-unset-variable
 EOF2
 // <- string-punctuation
 cat <<'FIN'
 $X
-// <- string
+// <- shell-unset-variable
 FIN
 case "$1" in
   a|b) return 1 ;;
 //^ regex
 // ^ operator
-//     ^^^^^^ keyword
+//     ^^^^^^ flow-keyword
   *) ls ;;
 //   ^^ function
 esac
-// <- keyword
+// <- flow-keyword
 n=$(ls "$(pwd)")
 //  ^^ function
 //        ^^^ shell-builtin

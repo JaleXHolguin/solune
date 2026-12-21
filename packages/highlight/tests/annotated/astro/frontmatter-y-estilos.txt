@@ -10,9 +10,9 @@ const banner = `
 //      ^^^^ string
 >
 $gap: 1rem;
-// <- css-argument
+// <- scss-variable
 .item { gap: $gap; }
-//           ^^^^ css-argument
+//           ^^^^ scss-variable
 </style>
 <style data-demo=" lang=scss">
 .wide { & .item { width: 100%; } }

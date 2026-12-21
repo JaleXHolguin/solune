@@ -16,12 +16,12 @@ export default defineLanguage({
   },
   states: {
     root: [
-      [/^#!.*/, "comment"],
-      [/---(?!-)/, "comment", "@doc"],
-      [/--\[(=*)\[/, "comment", "@longComment.$1"],
-      [/--.*/, "comment"],
-      [/(function)(\s+)((?:\w+[.:]){0,8})(\w+)/, ["keyword", "", "function", "function"], "@parameters"],
-      [/(function)(\s*)(?=\()/, ["keyword", ""], "@parameters"],
+      [/^#!.*/, "plain-comment"],
+      [/---(?!-)/, "plain-comment", "@doc"],
+      [/--\[(=*)\[/, "plain-comment", "@longComment.$1"],
+      [/--.*/, "plain-comment"],
+      [/(function)(\s+)((?:\w+[.:]){0,8})(\w+)/, ["flow-keyword", "", "function", "function"], "@parameters"],
+      [/(function)(\s*)(?=\()/, ["flow-keyword", ""], "@parameters"],
       { include: "@values" },
     ],
     // Anotaciones de LuaLS: ---@param nombre tipo
@@ -29,7 +29,7 @@ export default defineLanguage({
       [/$/, "", "@pop"],
       [/(@(?:param|field)\b)(\s*)([\w.]+\??)?/, ["doc-tag", "", "doc-attribute"], "@docType"],
       [/@\w+/, "doc-tag", "@docType"],
-      [/[^@]+|@/, "comment"],
+      [/[^@]+|@/, "plain-comment"],
     ],
     docType: [[/.+/, "library-class", "@pop"], [/$/, "", "@pop"]],
     parameters: [
@@ -43,18 +43,18 @@ export default defineLanguage({
       [/\[(=*)\[/, "string-punctuation", "@long.$1"],
       [/0[xX][\da-fA-F.]+(?:[pP][+-]?\d+)?|(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?/, "number"],
       [/(::)(\s*\w+\s*)(::)/, ["interpolation", "string", "interpolation"]],
-      [/(goto)(\s+)(\w+)/, ["keyword", "", "string"]],
-      [/<(?:const|close)>/, "storage"],
+      [/(goto)(\s+)(\w+)/, ["flow-keyword", "", "string"]],
+      [/<(?:const|close)>/, "declaration"],
       [/math\.(?:huge|pi)\b/, "constant"],
       // Solo la biblioteca estándar: en los demás casos es una función normal
-      [/(?:string|table|math|io|os|debug|coroutine|utf8|package)\.\w+/, "builtin-function"],
+      [/(?:string|table|math|io|os|debug|coroutine|utf8|package)\.\w+/, "library-function"],
       [/(?<=[.:]\s{0,20})\w+(?=\s{0,20}(?:[({"']|\[=*\[))/, "library-method"],
       [/\w+(?=\s{0,20}(?:[({"']|\[=*\[))/, {
-        cases: { "@keywords": "keyword", "@storage": "storage", "@operators": "operator", "@constants": "constant", "@self": "language-variable", "@builtins": "builtin-function", "@default": "library-method" },
+        cases: { "@keywords": "flow-keyword", "@storage": "declaration", "@operators": "operator", "@constants": "constant", "@self": "language-variable", "@builtins": "library-function", "@default": "library-method" },
       }],
       [/(?<=[^.]\.\s{0,20})\w+/, "table-field"],
       [/\w+/, {
-        cases: { "@keywords": "keyword", "@storage": "storage", "@operators": "operator", "@constants": "constant", "@self": "language-variable", "@builtins": "builtin-function", "@default": "variable" },
+        cases: { "@keywords": "flow-keyword", "@storage": "declaration", "@operators": "operator", "@constants": "constant", "@self": "language-variable", "@builtins": "library-function", "@default": "plain-variable" },
       }],
       [/\.{3}/, "constant"],
       [/\.\.|[-+*/%^#]+|[=<>~]=|[=<>]+/, "type-operator"],
@@ -62,6 +62,6 @@ export default defineLanguage({
     dstring: quoted('"', { escapes: ESCAPE }),
     sstring: quoted("'", { escapes: ESCAPE }),
     long: [["\\]$1\\]", "string-punctuation", "@pop"], [/[^\]]+|\]/, "string"]],
-    longComment: [["\\]$1\\]", "comment", "@pop"], [/[^\]]+|\]/, "comment"]],
+    longComment: [["\\]$1\\]", "plain-comment", "@pop"], [/[^\]]+|\]/, "plain-comment"]],
   },
 });

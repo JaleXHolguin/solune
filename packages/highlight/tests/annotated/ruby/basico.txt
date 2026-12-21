@@ -1,33 +1,33 @@
 # nota
-// <- comment
+// <- plain-comment
 require 'json'
-// <- storage
+// <- native-type
 //       ^^^^ string
 module A
-// <- keyword
-//     ^ type
+// <- flow-keyword
+//     ^ plain-type
   class Foo < Bar
-//^^^^^ keyword
-//      ^^^ type
-//            ^^^ type
+//^^^^^ flow-keyword
+//      ^^^ plain-type
+//            ^^^ plain-type
     attr_reader :x
-//  ^^^^^^^^^^^ storage
+//  ^^^^^^^^^^^ native-type
 //               ^ symbol
     def suma(a, b: 1)
-//  ^^^ keyword
-//      ^^^^ function
+//  ^^^ flow-keyword
+//      ^^^^ function-name
 //           ^ function-parameter
 //                 ^ number
       @y = "hola #{a + 1}\n"
-//    ^^ variable
+//    ^^ property
 //          ^^^^ string
 //               ^^ interpolation
 //                       ^^ escape
       xs.each { |z| puts z } if nil
 //       ^^^^ function
-//               ^ variable
-//                  ^^^^ builtin-function
-//                           ^^ keyword
+//               ^ plain-variable
+//                  ^^^^ library-function
+//                           ^^ flow-keyword
 //                              ^^^ language-variable
     end
-//  ^^^ keyword
+//  ^^^ flow-keyword

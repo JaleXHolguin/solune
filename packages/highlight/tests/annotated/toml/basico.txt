@@ -1,12 +1,12 @@
 # nota
-// <- comment
+// <- plain-comment
 [servidor.web]
 //^^^^^^^ section
 puerto = 8080
-// <- variable
+// <- toml-key
 //       ^^^^ number
 activo = true
-// <- variable
+// <- toml-key
 //       ^^^^ constant
 nombre = "a\n"
 //        ^ string

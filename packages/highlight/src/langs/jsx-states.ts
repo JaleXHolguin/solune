@@ -9,7 +9,7 @@ const COMPONENT = String.raw`[A-Z\xC0-\xDE][\w\xC0-\u{10FFFF}$.]*|${NAME}\.[\w\x
 
 const openTag = (before: string): Rule[] => [
   [re`(<)${before}(>)`, ["tag-punctuation", "tag-punctuation"], "@jsxChildren"],
-  [re`(<)${before}(${COMPONENT})`, ["tag-punctuation", "component"], "@jsxTag"],
+  [re`(<)${before}(${COMPONENT})`, ["tag-punctuation", "jsx-component"], "@jsxTag"],
   [re`(<)${before}(${NAME})`, ["tag-punctuation", "tag"], "@jsxTag"],
 ];
 
@@ -34,7 +34,7 @@ export const jsxStates: Record<string, Rule[]> = {
     [/[^"]+/, "string"],
   ],
   jsxChildren: [
-    [re`(<\/)(${COMPONENT})?(\s*)(>)`, ["tag-punctuation", "component", "", "tag-punctuation"], "@pop"],
+    [re`(<\/)(${COMPONENT})?(\s*)(>)`, ["tag-punctuation", "jsx-component", "", "tag-punctuation"], "@pop"],
     [re`(<\/)(${NAME})(\s*)(>)`, ["tag-punctuation", "tag", "", "tag-punctuation"], "@pop"],
     ...openTag(""),
     [/\{/, "interpolation", "@interpolated"],

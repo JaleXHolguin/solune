@@ -1,7 +1,7 @@
 const App = () => <Caja ancho={2} alto="3">
 //    ^^^ function
 //                ^ tag-punctuation
-//                 ^^^^ component
+//                 ^^^^ jsx-component
 //                      ^^^^^ jsx-attribute
 //                            ^ interpolation
 //                             ^ number
@@ -17,7 +17,7 @@ const App = () => <Caja ancho={2} alto="3">
 //                                ^^^^^ entity
 </Caja>;
 // <- tag-punctuation
-//^^^^ component
+//^^^^ jsx-component
 //     ^ punctuation
 const y = a < b;
 //          ^ operator
@@ -26,6 +26,6 @@ const id = <T,>(x: T) => <></>;
 //          ^ type
 //                       ^^^^^ tag-punctuation
 {lista.map((i) => <Fila key={i.id} {...i} />)}
-//                 ^^^^ component
+//                 ^^^^ jsx-component
 //                             ^^ property
 //                                        ^^ tag-punctuation

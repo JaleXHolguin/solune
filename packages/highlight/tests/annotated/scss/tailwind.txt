@@ -1,19 +1,19 @@
 $a: 1px;
-// <- css-argument
+// <- scss-variable
 @tailwind utilities;
 // <- keyword
 //        ^^^^^^^^^ css-value
 .b {
   // nota
-//^^^^^^^ comment
+//^^^^^^^ plain-comment
   @apply flex focus:ring-2 #{!important}; // nota
 //^^^^^^ keyword
 //       ^^^^ css-class
 //            ^^^^^ css-pseudo
 //                  ^^^^^^ css-class
 //                         ^^ css-variable
-//                           ^^^^^^^^^^ storage
-//                                        ^^^^^^^ comment
+//                           ^^^^^^^^^^ other-keyword
+//                                        ^^^^^^^ plain-comment
   &:hover { @apply underline; }
 //^ css-tag
 //          ^^^^^^ keyword
@@ -21,7 +21,7 @@ $a: 1px;
   width: theme("spacing.4");
 //^^^^^ css-property
 //       ^^^^^ css-function
-//              ^^^^^^^^^ string
+//              ^^^^^^^^^ quoted-string
   @screen md { top: $a }
 //^^^^^^^ keyword
 //        ^^ css-pseudo

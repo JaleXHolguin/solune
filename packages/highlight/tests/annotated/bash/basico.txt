@@ -1,23 +1,23 @@
 #!/bin/bash
-// <- comment
+// <- plain-comment
 export A="x $B ${C:-d}" # nota
-//     ^ variable
-//        ^^ string
-//          ^^ variable
-//             ^ string
+//     ^ shell-variable
+//        ^^ shell-quoted-index
+//          ^^ shell-string-variable
+//             ^ shell-expansion-brace
 //              ^ shell-expansion-brace
-//               ^ variable
+//               ^ shell-string-variable
 //                ^^ operator
-//                      ^^^^^^ comment
+//                      ^^^^^^ plain-comment
 hola() { echo $1 | grep -v 'x'; }
-// <- function
+// <- function-name
 //       ^^^^ shell-builtin
 //            ^^ parameter
 //               ^ operator
 //                 ^^^^ function
-//                      ^^ constant
+//                      ^^ enum-value
 if [ -z "$A" ]; then
-// <- keyword
+// <- flow-keyword
 //   ^^ operator
-//              ^^^^ keyword
+//              ^^^^ flow-keyword
 fi

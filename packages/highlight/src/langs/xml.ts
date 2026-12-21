@@ -5,10 +5,10 @@ export default defineLanguage({
   aliases: ["svg", "rss", "xsd", "xsl", "plist"],
   states: {
     root: [
-      [/<!--/, "comment", "@comment"],
+      [/<!--/, "plain-comment", "@comment"],
       [/<!\[CDATA\[/, "string", "@cdata"],
       [/(<!)(\w+)/, ["tag-punctuation", "storage"], "@doctype"],
-      [/(<\?|<\/?)([a-zA-Z_\xC0-\u{10FFFF}][\w\xC0-\u{10FFFF}:.-]*)/u, ["tag-punctuation", "tag"], "@tag"],
+      [/(<\?|<\/?)([a-zA-Z_\xC0-\u{10FFFF}][\w\xC0-\u{10FFFF}:.-]*)/u, ["tag-punctuation", "plain-tag"], "@tag"],
       { include: "@entities" },
       [/[^<&]+|[<&]/, ""],
     ],
@@ -29,9 +29,9 @@ export default defineLanguage({
     subset: [[/\]/, "", "@pop"], { include: "@root" }],
 
     entities: [[/&(?:#\d+|#x[\da-fA-F]+|[\w.-]+);/, "entity"]],
-    dvalue: [[/"/, "string-punctuation", "@pop"], { include: "@entities" }, [/[^"&]+|&/, "string"]],
-    svalue: [[/'/, "string-punctuation", "@pop"], { include: "@entities" }, [/[^'&]+|&/, "string"]],
-    comment: [[/-->/, "comment", "@pop"], [/[^-]+|-/, "comment"]],
+    dvalue: [[/"/, "string-punctuation", "@pop"], { include: "@entities" }, [/[^"&]+|&/, "xml-string"]],
+    svalue: [[/'/, "string-punctuation", "@pop"], { include: "@entities" }, [/[^'&]+|&/, "xml-string"]],
+    comment: [[/-->/, "plain-comment", "@pop"], [/[^-]+|-/, "plain-comment"]],
     cdata: [[/\]\]>/, "string", "@pop"], [/[^\]]+|\]/, "string"]],
   },
 });

@@ -1,7 +1,7 @@
 ; nota
-// <- comment
+// <- plain-comment
 [seccion]
 //^^^^^^ config-section
 clave=valor
-// <- storage
+// <- other-keyword
 //    ^^^^^ config-value

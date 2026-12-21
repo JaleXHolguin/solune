@@ -17,13 +17,13 @@ const suma = (a, b = 1) => a + b;
 //                   ^ number
 //                         ^ variable
 if (a) return { clave: a ? b : c };
-// <- keyword
+// <- flow-keyword
 //              ^^^^^ object-key
 //                         ^ variable
 //                           ^ operator
 import { uno as dos } from "modulo";
 // <- import
-//       ^^^ variable
+//       ^^^ import-alias
 //           ^^ import
 //                    ^^^^ import
 //                          ^^^^^^ string

@@ -8,9 +8,9 @@ b = r"\d+" + b'\x00'
 //    ^^^ regex
 //             ^^^^ escape
 c = """doc
-//     ^^^ string
+//     ^^^ docstring
 sigue # no"""
-// <- string
+// <- docstring
 d = lambda y: y * 2
 //  ^^^^^^ storage
 //         ^ parameter

@@ -54,7 +54,7 @@ export default defineLanguage({
       [/=/, "accessor"],
       { include: "@super" },
     ],
-    dvalue: [[/"/, "string-punctuation", "@pop"], [/[^"]+/, "string"]],
-    svalue: [[/'/, "string-punctuation", "@pop"], [/[^']+/, "string"]],
+    dvalue: [[/"/, "string-punctuation", "@pop"], [/[^"]+/, "attribute-value"]],
+    svalue: [[/'/, "string-punctuation", "@pop"], [/[^']+/, "attribute-value"]],
   },
 });

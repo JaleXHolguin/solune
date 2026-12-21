@@ -13,7 +13,7 @@ const a: number = 1 // nota
   <div :class="a" @click="b()">{{ a }}</div>
 // ^^^ tag
 //                ^^^^^^ attribute
-//                        ^^^ string
+//                        ^^^ attribute-value
   <Foo :x="1" v-if="a && 2" />
 // ^^^ tag
 //      ^ attribute
@@ -25,7 +25,7 @@ const a: number = 1 // nota
 <style lang="scss">
 //^^^^ tag
 $b: 1px; .a { top: 0 }
-// <- css-argument
+// <- scss-variable
 //            ^^^ css-property
 </style>
 //^^^^^ tag

@@ -79,7 +79,7 @@ export default defineLanguage({
     linkText: [
       [/(\])(\()([^\s()]*(?:\([^\s()]*\)[^\s()]*)*)(\s+)(".*?"|'.*?')(\))/, ["", "punctuation", "link", "", "string", "punctuation"], "@pop"],
       [/(\])(\()(<?[^\s()]*(?:\([^\s()]*\)[^\s()]*)*>?)(\))/, ["", "punctuation", "link", "punctuation"], "@pop"],
-      [/(\]\[)([^\]]*)(\])/, ["punctuation", "link-text", "punctuation"], "@pop"],
+      [/(\]\[)([^\]]*)(\])/, ["", "link-text", ""], "@pop"],
       [/\[[^[\]]*\](?![([])/, "link-text"],
       [/\]/, "", "@pop"],
       [re`${URL}`, "link-text"],

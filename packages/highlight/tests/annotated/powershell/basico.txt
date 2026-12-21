@@ -1,26 +1,26 @@
 # nota
-// <- comment
+// <- plain-comment
 function Get-Foo {
 // <- storage
 //       ^^^^^^^ function
   param([string]$Nombre = $true)
-//^^^^^ keyword
-//       ^^^^^^ storage
-//              ^^^^^^^ variable
-//                         ^^^^ language-variable
+//^^^^^ flow-keyword
+//       ^^^^^^ storage-type
+//              ^^^^^^^ plain-variable
+//                         ^^^^ language-constant
   Write-Host "hola $Nombre $($x.y)`n" -ForegroundColor Red
 //^^^^^^^^^^ builtin-function
-//            ^^^^ string
-//                 ^^^^^^^ variable
+//            ^^^^ quoted-string
+//                 ^^^^^^^ plain-variable
 //                                ^^ escape
   if ($a -eq 'b') { return 1 }
-//^^ keyword
+//^^ flow-keyword
 //       ^^^ operator
-//            ^ string
-//                  ^^^^^^ keyword
+//            ^ quoted-string
+//                  ^^^^^^ flow-keyword
 //                         ^ number
 }
 <# bloque
-// <- comment
+// <- plain-comment
 fin #>
-// <- comment
+// <- plain-comment

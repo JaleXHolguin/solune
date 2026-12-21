@@ -1,23 +1,23 @@
 # nota
-// <- comment
+// <- plain-comment
 type A implements B {
-// <- storage
+// <- declaration
 //   ^ library-type
-//     ^^^^^^^^^^ storage
+//     ^^^^^^^^^^ declaration
   campo(x: Int = 1): [String!]! @deprecated
 //^^^^^ schema-field
 //      ^ parameter
 //         ^^^ library-type
 //               ^ number
 //                    ^^^^^^ library-type
-//                              ^^^^^^^^^^^ function
+//                              ^^^^^^^^^^^ function-name
 }
 query Q($id: ID) { a(b: $id) { ...F } }
-// <- storage
-//    ^ function
+// <- declaration
+//    ^ function-name
 //                 ^ schema-field
 //                             ^^^ operator
 enum E { UNO DOS }
-// <- storage
+// <- declaration
 //   ^ library-type
 //       ^^^ enum-value

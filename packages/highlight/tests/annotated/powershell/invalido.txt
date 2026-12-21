@@ -1,9 +1,9 @@
 $a = @"
-// <- variable
+// <- plain-variable
 hola $b
-// <- string
-//   ^^ variable
+// <- quoted-string
+//   ^^ plain-variable
 "@
 $c = "sin cerrar
-// <- variable
-//    ^^^^^^^^^^ string
+// <- plain-variable
+//    ^^^^^^^^^^ quoted-string

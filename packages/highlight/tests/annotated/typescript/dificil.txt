@@ -24,10 +24,10 @@ let z = 1;
 const g = <T,>(x: T): x is T => x;
 //    ^ function
 //             ^ parameter
-//                      ^^ storage
+//                      ^^ modifier
 //                              ^ variable
 const w = { abrir: (x) => h(x), 'b-c': 1 };
-//          ^^^^^ function
+//          ^^^^^ function-name
 //                  ^ parameter
 //                        ^ function
 //                          ^ variable
@@ -45,7 +45,7 @@ import {
 //^^^^ import
 //       ^^ import
   e,
-//^ variable
+//^ import-alias
 } from "m";
 const h2 = <T,>({
   dato,

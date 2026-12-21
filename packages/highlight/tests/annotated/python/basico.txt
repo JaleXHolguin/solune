@@ -1,5 +1,5 @@
 # nota
-// <- comment
+// <- plain-comment
 from a import b
 // <- keyword
 //     ^^^^^^ keyword

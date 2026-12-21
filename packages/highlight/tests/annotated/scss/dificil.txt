@@ -1,5 +1,5 @@
 $mapa: (
-// <- css-argument
+// <- scss-variable
   rojo: #f00,
 //^^^^ library-type
 //       ^^^ css-color
@@ -15,7 +15,7 @@ $mapa: (
 }
 .a { color: "sin cerrar
 //   ^^^^^ css-property
-//           ^^^^^^^^^^ string
+//           ^^^^^^^^^^ quoted-string
   top: 1px;
 //^^^ css-property
 }

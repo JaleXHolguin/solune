@@ -1,5 +1,5 @@
 <!-- nota -->
-// <- comment
+// <- plain-comment
 <a href="x&amp;y" data-n=1>hola &lt;</a>
 // <- tag-punctuation
 // ^^^^ attribute

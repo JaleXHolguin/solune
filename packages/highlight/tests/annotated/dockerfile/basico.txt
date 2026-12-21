@@ -1,13 +1,13 @@
 # nota
-// <- comment
+// <- plain-comment
 FROM node:20 AS base
-// <- storage
-//           ^^ storage
+// <- native-type
+//           ^^ native-type
 RUN npm ci \
-// <- storage
+// <- native-type
   && npm test
 COPY . /app
-// <- storage
+// <- native-type
 CMD ["node", "a.js"]
-// <- storage
-//    ^^^^ string
+// <- native-type
+//    ^^^^ quoted-string

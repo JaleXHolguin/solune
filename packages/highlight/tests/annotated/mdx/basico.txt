@@ -1,10 +1,10 @@
 ---
 title: Hola
-//^^^ tag
+//^^^ yaml-key
 ---
 import { A } from "./a";
 //^^^^ import
-//       ^ variable
+//       ^ import-alias
 export const meta = {
 //     ^^^^^ storage
 //           ^^^^ constant-variable
@@ -44,7 +44,7 @@ Texto **b** `c` {1 + 2} <b>hola</b> a < b &nbsp;
 
 - uno {/* nota */}
 //^^^ prose
-//     ^^^^^^^^^^ comment
+//     ^^^^^^^^^^ plain-comment
   import no es código
 //^^^^^^ prose
 

@@ -10,12 +10,12 @@ const body = (quote: string, format: boolean): Rule[] => [
   [/\\(?:x[\da-f]{2}|u[\da-f]{4}|N\{[^}]*\}|[0-7]{1,3}|.)|\\$/, "escape"],
   ...(format ? [[/\{\{|\}\}/, "constant"], [/\{/, "constant", "@format"]] as Rule[]
     : [[/%[-#0 +]*\d*(?:\.\d+)?[a-zA-Z%]|\{[\w.[\]]*(?:![rsa])?(?::[^{}"']*)?\}/, "constant"]] as Rule[]),
-  [new RegExp(`[^\\\\${quote[0]}${format ? "{}" : "%{"}]+|[^]`), "string"],
+  [new RegExp(`[^\\\\${quote[0]}${format ? "{}" : "%{"}]+|[^]`), quote.length === 3 ? "docstring" : "string"],
   ...(quote.length === 1 ? [[/$/, "", "@pop"] as Rule] : []),
 ];
 
 /** Una palabra suelta. Los temas pintan distinto las que van en tipos de parámetros y entre corchetes. */
-const words = (other: "" | "indexed-name" | "call", after = ""): Rule => [new RegExp(ID + after, "u"), { cases: {
+const words = (other: "" | "indexed-name" | "call" | "call-argument", after = ""): Rule => [new RegExp(ID + after, "u"), { cases: {
   "@keywords": "keyword", "@operators": "storage", "@languageVars": "language-variable", "@types": "builtin-type",
   "@functions": "native-function", "@constants": "constant", "@default": other,
 } }];
@@ -48,7 +48,7 @@ export default defineLanguage({
     ],
 
     common: [
-      [/#.*/, "comment"],
+      [/#.*/, "plain-comment"],
       { include: "@strings" },
     ],
     beforeWord: [
@@ -59,11 +59,11 @@ export default defineLanguage({
       [/(?:\d[\d_]*(?:\.[\d_]*)?|\.\d[\d_]*)(?:[eE][+-]?\d+)?[jJ]?/, "number"],
       [/\.{3}/, "constant"],
       // Atributos: nunca son palabras clave
-      [re`(\.)(__\w+__)`, ["punctuation", "builtin-function"]],
-      [re`(\.)(${ID})(?=\s*\()`, ["punctuation", "call"]],
-      [re`(\.)(${ID})(?=\[)`, ["punctuation", "indexed-name"]],
-      [re`(\.)(_*[A-Z\xC0-\xDE][A-Z\xC0-\xDE\d_]+)(?!\w)`, ["punctuation", "python-caps"]],
-      [re`(\.)(${ID})`, ["punctuation", ""]],
+      [re`(\.)(__\w+__)`, ["sign", "builtin-function"]],
+      [re`(\.)(${ID})(?=\s*\()`, ["sign", "call"]],
+      [re`(\.)(${ID})(?=\[)`, ["sign", "indexed-name"]],
+      [re`(\.)(_*[A-Z\xC0-\xDE][A-Z\xC0-\xDE\d_]+)(?!\w)`, ["sign", "python-caps"]],
+      [re`(\.)(${ID})`, ["sign", "plain-text"]],
       [/(?:not|is)\s+(?:in|not)\b/, "storage"],
       // f(nombre=valor)
       [re`(${ID})(?==(?!=))(?<=[(,]\s{0,20}${ID}|^\s{1,20}${ID})`, "parameter"],
@@ -74,63 +74,76 @@ export default defineLanguage({
       [re`${ID}(?=\[)`, { cases: { "@keywords": "keyword", "@operators": "storage", "@languageVars": "language-variable", "@default": "indexed-name" } }],
       words("call", String.raw`(?=\s*\()`),
     ],
+    // f(…): muchos temas dan otro color a los argumentos
+    callOpen: [[/\((?<=[\w)\]]\()/, "sign", "@callArguments"]],
+    callArguments: [
+      [/[)\]}]/, "sign", "@pop"],
+      [/^(?=(?:def|class|import|from)\s)/, "", "@pop"],
+      [/[([{]/, "sign", "@callArguments"],
+      { include: "@beforeWord" },
+      words("call-argument"),
+      { include: "@expression" },
+    ],
     expression: [
+      { include: "@callOpen" },
       { include: "@beforeWord" },
       words(""),
-      [/->/, "punctuation"],
+      [/->/, "sign"],
       [/:=|[-+*/%@&|^~<>=!]+/, "operator"],
-      [/[()[\]{}:,;.]/, "punctuation"],
+      [/[()[\]{}:,;.]/, "sign"],
     ],
 
     // def f(a: int, *args, b=None, **kw)
     signature: [
       { include: "@common" },
-      [/\(/, "punctuation", ["@pop", "@parameters"]],
+      [/\(/, "sign", ["@pop", "@parameters"]],
       [/(?=\S)/, "", "@pop"],
     ],
     parameters: [
       { include: "@common" },
       [/^(?=(?:def|class|import|from)\s)/, "", "@pop"],
-      [/\)/, "punctuation", "@pop"],
-      [/:/, "punctuation", "@default"],
+      [/\)/, "sign", "@pop"],
+      [/:/, "sign", "@default"],
       [/=/, "operator", "@default"],
       [/\*\*?|\//, "type-operator"],
       [re`${ID}`, "function-parameter"],
-      [/,/, "punctuation"],
+      [/,/, "sign"],
     ],
     default: [
       [/(?=[,)])/, "", "@pop"],
       [/^(?=(?:def|class|import|from)\s)/, "", "@pop"],
-      [/[([{]/, "punctuation", "@group"],
+      { include: "@callOpen" },
+      [/[([{]/, "sign", "@group"],
       { include: "@beforeWord" },
       words("indexed-name"),
       { include: "@expression" },
     ],
     group: [
-      [/[)\]}]/, "punctuation", "@pop"],
+      [/[)\]}]/, "sign", "@pop"],
       [/^(?=(?:def|class|import|from)\s)/, "", "@pop"],
-      [/[([{]/, "punctuation", "@group"],
+      { include: "@callOpen" },
+      [/[([{]/, "sign", "@group"],
       { include: "@expression" },
     ],
     lambda: [
-      [/:/, "punctuation", "@pop"],
+      [/:/, "sign", "@pop"],
       [/$/, "", "@pop"],
       [/=/, "operator", "@lambdaDefault"],
       [/\*\*?/, "type-operator"],
       [re`${ID}`, "parameter"],
-      [/,/, "punctuation"],
+      [/,/, "sign"],
     ],
     lambdaDefault: [[/(?=[,:])|$/, "", "@pop"], { include: "@expression" }],
     bases: [
-      [/\(/, "punctuation"],
-      [/\)|:/, "punctuation", "@pop"],
+      [/\(/, "sign"],
+      [/\)|:/, "sign", "@pop"],
       [/^(?=\S)/, "", "@pop"],
       { include: "@common" },
       [re`(${ID})([ \t]{0,20})(=)(?!=)`, ["parameter", "", "operator"], "@default"],
-      [/\[/, "punctuation", "@group"],
+      [/\[/, "sign", "@group"],
       [re`${ID}(?=\[)`, "indexed-name"],
       [re`${ID}`, "type"],
-      [/[,.]/, "punctuation"],
+      [/[,.]/, "sign"],
     ],
 
     strings: [
@@ -163,7 +176,8 @@ export default defineLanguage({
       [/=(?=[ \t]{0,20}[!:}])/, "storage"],
       [UNCLOSED_QUOTE, "", "@pop"],
       [/$/, "", "@pop"],
-      [/[([{]/, "punctuation", "@group"],
+      { include: "@callOpen" },
+      [/[([{]/, "sign", "@group"],
       { include: "@expression" },
     ],
     formatSpec: [
