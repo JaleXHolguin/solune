@@ -1,0 +1,21 @@
+message A {
+// <- other-keyword
+//      ^ scala-class
+  string id = 1 [deprecated = true
+//^^^^^^ storage
+//       ^^ plain-variable
+//            ^ number
+//               ^^^^^^^^^^ support-name
+//                            ^^^^ language-constant
+  int32 n = 2;
+//^^^^^ storage
+//      ^ plain-variable
+//          ^ number
+}
+option go_package = "sin cerrar
+// <- other-keyword
+//     ^^^^^^^^^^ support-name
+//                  ^^^^^^^^^^^ quoted-string
+message B {}
+// <- other-keyword
+//      ^ scala-class

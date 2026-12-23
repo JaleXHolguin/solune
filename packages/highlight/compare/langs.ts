@@ -12,6 +12,7 @@ import elixir from "../src/langs/elixir.ts";
 import go from "../src/langs/go.ts";
 import graphql from "../src/langs/graphql.ts";
 import haskell from "../src/langs/haskell.ts";
+import hcl from "../src/langs/hcl.ts";
 import html from "../src/langs/html.ts";
 import ini from "../src/langs/ini.ts";
 import java from "../src/langs/java.ts";
@@ -21,14 +22,21 @@ import jsonc from "../src/langs/jsonc.ts";
 import jsx from "../src/langs/jsx.ts";
 import kotlin from "../src/langs/kotlin.ts";
 import lua from "../src/langs/lua.ts";
+import makefile from "../src/langs/makefile.ts";
 import markdown from "../src/langs/markdown.ts";
 import mdx from "../src/langs/mdx.ts";
+import nginx from "../src/langs/nginx.ts";
 import php from "../src/langs/php.ts";
 import powershell from "../src/langs/powershell.ts";
+import prisma from "../src/langs/prisma.ts";
+import proto from "../src/langs/proto.ts";
 import python from "../src/langs/python.ts";
+import r from "../src/langs/r.ts";
 import ruby from "../src/langs/ruby.ts";
 import rust from "../src/langs/rust.ts";
+import scala from "../src/langs/scala.ts";
 import scss from "../src/langs/scss.ts";
+import solidity from "../src/langs/solidity.ts";
 import sql from "../src/langs/sql.ts";
 import svelte from "../src/langs/svelte.ts";
 import swift from "../src/langs/swift.ts";
@@ -52,4 +60,12 @@ export const SOLUNE_LANGS: Language[] = [
   zig,
   elixir,
   haskell,
+  hcl,
+  makefile,
+  nginx,
+  prisma,
+  proto,
+  scala,
+  r,
+  solidity,
 ];

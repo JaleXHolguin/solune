@@ -1,0 +1,9 @@
+server_name "sin cerrar;
+// <- declaration
+//          ^^^^^^^^^^^^ string
+listen 80;
+// <- string
+location / {
+// <- string
+    root /var/www;
+//  ^^^^^^^^^^^^^^ string

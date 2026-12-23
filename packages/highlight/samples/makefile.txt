@@ -1,0 +1,38 @@
+# Compila y prueba el proyecto
+CC ?= gcc
+CFLAGS := -O2 -Wall
+SRC = $(wildcard src/*.c)
+OBJ = $(patsubst src/%.c,build/%.o,$(SRC))
+export PATH := $(CURDIR)/bin:$(PATH)
+
+.PHONY: all clean test
+
+all: build/app
+
+build/app: $(OBJ) | build
+	$(CC) $(CFLAGS) -o $@ $^
+
+build/%.o: src/%.c
+	@echo "CC $<"
+	$(CC) $(CFLAGS) -c $< -o $@
+
+build:
+	mkdir -p $@
+
+ifeq ($(OS),Windows_NT)
+  EXE := .exe
+else
+  EXE :=
+endif
+
+define banner
+	@echo "== $(1) =="
+endef
+
+test: all
+	$(call banner,tests)
+	./build/app$(EXE) --self-test
+
+clean:
+	rm -rf build
+include config.mk

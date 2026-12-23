@@ -1,0 +1,13 @@
+name = "sin cerrar
+// <- hcl-key
+//     ^ string-punctuation
+//      ^^^^^^^^^^ string
+count = 2
+// <- hcl-key
+//      ^ number
+value = upper(var.x
+// <- hcl-key
+//      ^^^^^ builtin-function
+//                ^ hcl-key
+enabled = true
+//        ^^^^ language-constant

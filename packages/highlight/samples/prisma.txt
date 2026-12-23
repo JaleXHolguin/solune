@@ -1,0 +1,43 @@
+// Esquema de una tienda
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["fullTextSearch"]
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+/// Cliente registrado
+model User {
+  id        Int       @id @default(autoincrement())
+  email     String    @unique
+  name      String?
+  role      Role      @default(USER)
+  orders    Order[]
+  profile   Profile?
+  createdAt DateTime  @default(now()) @map("created_at")
+  balance   Decimal   @db.Decimal(10, 2)
+
+  @@index([email, role])
+  @@map("users")
+}
+
+model Order {
+  id     String @id @default(uuid())
+  total  Float
+  paid   Boolean @default(false)
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId Int
+}
+
+view Summary {
+  userId Int  @unique
+  spent  Json
+}

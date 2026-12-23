@@ -1,0 +1,154 @@
+package shop.orders
+// <- declaration
+//      ^^^^ package
+//           ^^^^^^ package
+import scala.concurrent.{ExecutionContext, Future}
+// <- declaration
+//     ^^^^^ package
+//           ^^^^^^^^^^ package
+//                       ^^^^^^^^^^^^^^^^ scala-class
+//                                         ^^^^^^ scala-class
+import scala.util.{Try => Attempt}
+// <- declaration
+//     ^^^^^ package
+//           ^^^^ package
+//                 ^^^ scala-class
+//                     ^^ storage
+//                        ^^^^^^^ scala-class
+/** Repositorio de pedidos.
+// <- plain-comment
+  *
+//^ plain-comment
+  * @param db conexión a la base de datos
+//^ plain-comment
+//  ^^^^^^ doc-tag
+//         ^^ parameter
+//            ^^^^^^^^^^^^^^^^^^^^^^^^^^^ plain-comment
+  * @tparam K tipo de la clave
+//^ plain-comment
+//  ^^^^^^^ doc-tag
+//          ^ doc-type
+//            ^^^^^^^^^^^^^^^^ plain-comment
+  * @see [[OrderService]]
+//^ plain-comment
+//  ^^^^ doc-tag
+//       ^^ comment
+//         ^^^^^^^^^^^^ doc-string
+//                     ^^ comment
+  */
+//^^ plain-comment
+final class OrderRepo[K](db: Database)(implicit ec: ExecutionContext) extends Repo[K] with Logging {
+// <- modifier
+//    ^^^^^ declaration
+//          ^^^^^^^^^ scala-class
+//                    ^ scala-class
+//                       ^^ parameter
+//                           ^^^^^^^^ scala-class
+//                                     ^^^^^^^^ modifier
+//                                              ^^ parameter
+//                                                  ^^^^^^^^^^^^^^^^ scala-class
+//                                                                    ^^^^^^^ declaration
+//                                                                            ^^^^ scala-class
+//                                                                                 ^ scala-class
+//                                                                                    ^^^^ declaration
+//                                                                                         ^^^^^^^ scala-class
+  private val cache = scala.collection.mutable.Map.empty[K, Order]
+//^^^^^^^ modifier
+//        ^^^ declaration
+//            ^^^^^ base-variable
+//                                             ^^^ scala-class
+//                                                       ^ scala-class
+//                                                          ^^^^^ scala-class
+  lazy val size: Int = cache.size
+//^^^^ modifier
+//     ^^^ declaration
+//         ^^^^ base-variable
+//               ^^^ scala-class
+  def find(id: K): Future[Option[Order]] =
+//^^^ declaration
+//    ^^^^ function
+//         ^^ parameter
+//             ^ scala-class
+//                 ^^^^^^ scala-class
+//                        ^^^^^^ scala-class
+//                               ^^^^^ scala-class
+    cache.get(id) match {
+//                ^^^^^ keyword
+      case Some(o) => Future.successful(Some(o))
+//    ^^^^ keyword
+//         ^^^^ scala-class
+//                    ^^^^^^ scala-class
+//                                      ^^^^ scala-class
+      case None    => db.query(s"select * from orders where id = $id").map(_.headOption)
+//    ^^^^ keyword
+//         ^^^^ scala-class
+//                             ^ storage
+//                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ string
+    }
+  override def toString: String = s"OrderRepo(${cache.size} en caché)"
+//^^^^^^^^ modifier
+//         ^^^ declaration
+//             ^^^^^^^^ function
+//                       ^^^^^^ scala-class
+//                                ^ storage
+//                                  ^^^^^^^^^^ string
+//                                                          ^^^^^^^^^ string
+}
+sealed trait Status
+// <- modifier
+//     ^^^^^ declaration
+//           ^^^^^^ scala-class
+case object Paid extends Status
+// <- declaration
+//   ^^^^^^ declaration
+//          ^^^^ scala-class
+//               ^^^^^^^ declaration
+//                       ^^^^^^ scala-class
+case class Order(id: Long, total: BigDecimal = 0.0, tags: List[String] = Nil)
+// <- declaration
+//   ^^^^^ declaration
+//         ^^^^^ scala-class
+//               ^^ parameter
+//                   ^^^^ scala-class
+//                         ^^^^^ parameter
+//                                ^^^^^^^^^^ scala-class
+//                                             ^^^ number
+//                                                  ^^^^ parameter
+//                                                        ^^^^ scala-class
+//                                                             ^^^^^^ scala-class
+//                                                                       ^^^ scala-class
+object Order {
+// <- declaration
+//     ^^^^^ scala-class
+  val Empty = new Order(0L)
+//^^^ declaration
+//    ^^^^^ base-variable
+//            ^^^ declaration
+//                ^^^^^ scala-class
+//                      ^^ number
+  def isBig(o: Order): Boolean = o.total > 1000 && !o.tags.isEmpty
+//^^^ declaration
+//    ^^^^^ function
+//          ^ parameter
+//             ^^^^^ scala-class
+//                     ^^^^^^^ scala-class
+//                                         ^^^^ number
+  // Patrón con guardia
+//^^^^^^^^^^^^^^^^^^^^^ plain-comment
+  def label(o: Order) = o match {
+//^^^ declaration
+//    ^^^^^ function
+//          ^ parameter
+//             ^^^^^ scala-class
+//                        ^^^^^ keyword
+    case Order(_, t, _) if t > 100 => "grande"
+//  ^^^^ keyword
+//       ^^^^^ scala-class
+//                      ^^ keyword
+//                             ^^^ number
+//                                     ^^^^^^ quoted-string
+    case _                         => 'x'.toString
+//  ^^^^ keyword
+//                                    ^^^ constant
+  }
+}

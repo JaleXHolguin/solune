@@ -1,0 +1,21 @@
+model User {
+// <- storage
+//    ^^^^ plain-type
+//         ^ prisma-punctuation
+  id Int @id @default(autoincrement(
+//^^ plain-variable
+//   ^^^ builtin
+//       ^^^ function-name
+//           ^^^^^^^^ function-name
+//                   ^ prisma-punctuation
+//                    ^^^^^^^^^^^^^ library-function
+//                                 ^ prisma-punctuation
+  name String
+//^^^^ plain-variable
+//     ^^^^^^ builtin
+}
+// <- prisma-punctuation
+enum Role {
+// <- storage
+//   ^^^^ plain-type
+//        ^ prisma-punctuation

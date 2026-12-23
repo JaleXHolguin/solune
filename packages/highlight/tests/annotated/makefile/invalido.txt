@@ -1,0 +1,18 @@
+A = $(wildcard src
+// <- makefile-name
+//^ accessor
+//  ^^ makefile-punctuation
+//    ^^^^^^^^ library-function
+//             ^^^ string
+B := 1
+// <- makefile-name
+//^^ accessor
+//   ^ makefile-text
+all: dep
+// <- function
+// ^ accessor
+//   ^^^ makefile-prerequisite
+	echo "sin cerrar
+clean:
+// <- function
+//   ^ accessor

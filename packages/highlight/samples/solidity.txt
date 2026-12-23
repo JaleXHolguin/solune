@@ -1,0 +1,49 @@
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+import {IERC20} from "./IERC20.sol";
+
+/// @title Bóveda simple
+/// @notice Guarda tokens por usuario
+contract Vault is Ownable {
+    using SafeMath for uint256;
+
+    event Deposited(address indexed user, uint256 amount);
+    error NotEnough(uint256 available);
+
+    enum State { Open, Closed }
+
+    struct Account {
+        uint256 balance;
+        uint64 updatedAt;
+    }
+
+    IERC20 public immutable token;
+    mapping(address => Account) private accounts;
+    State public state = State.Open;
+    uint256 constant FEE = 1 ether / 100;
+
+    modifier whenOpen() {
+        require(state == State.Open, "cerrada");
+        _;
+    }
+
+    constructor(IERC20 token_) {
+        token = token_;
+    }
+
+    /// @param amount Cantidad a depositar
+    function deposit(uint256 amount) external whenOpen returns (bool) {
+        Account storage acc = accounts[msg.sender];
+        acc.balance += amount - FEE;
+        acc.updatedAt = uint64(block.timestamp);
+        emit Deposited(msg.sender, amount);
+        return true;
+    }
+
+    function hash(bytes memory data) public pure returns (bytes32 h) {
+        assembly {
+            h := keccak256(add(data, 0x20), mload(data))
+        }
+    }
+}

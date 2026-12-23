@@ -1,0 +1,27 @@
+#' Resume una columna por grupo
+#'
+#' @param data Un data frame.
+#' @param col Columna a resumir, con `tidy-select`.
+#' @return Un [tibble][tibble::tibble()].
+#' @examples
+#' resumir(mtcars, mpg)
+#' @export
+resumir <- function(data, col, na.rm = TRUE) {
+  stopifnot(is.data.frame(data))
+  data |>
+    dplyr::group_by(cyl) |>
+    dplyr::summarise(media = mean({{ col }}, na.rm = na.rm), n = dplyr::n())
+}
+
+# Datos de ejemplo
+x <- c(1L, 2.5, 3e2, NA, Inf)
+nombres <- list(a = "uno", `b c` = 'dos', raw = r"(C:\ruta)")
+if (length(x) > 3 && !is.null(nombres)) {
+  for (i in seq_along(x)) print(x[[i]] %% 2)
+} else {
+  warning("pocos datos\n")
+}
+
+cuadrado <- \(v) v^2
+res <- tryCatch(log(-1), warning = function(w) NULL)
+mtcars$mpg[mtcars$cyl == 4] -> eco

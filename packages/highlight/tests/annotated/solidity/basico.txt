@@ -1,0 +1,139 @@
+// SPDX-License-Identifier: MIT
+// <- plain-comment
+pragma solidity ^0.8.20;
+// <- keyword
+//     ^^^^^^^^ plain-tag
+//              ^^^^^^^ plain-constant
+import {IERC20} from "./IERC20.sol";
+// <- keyword
+//      ^^^^^^ type
+//              ^^^^ keyword
+//                   ^^^^^^^^^^^^^^ string
+/// @title Bóveda simple
+// <- plain-comment
+//  ^^^^^^ doc-tag
+//         ^^^^^^^^^^^^^ plain-comment
+/// @notice Guarda tokens por usuario
+// <- plain-comment
+//  ^^^^^^^ doc-tag
+//          ^^^^^^^^^^^^^^^^^^^^^^^^^ plain-comment
+contract Vault is Ownable {
+// <- storage
+//       ^^^^^ plain-type
+//             ^^ storage
+//                ^^^^^^^ plain-type
+    using SafeMath for uint256;
+//  ^^^^^ keyword
+//        ^^^^^^^^ plain-type
+//                 ^^^ keyword
+//                     ^^^^^^^ builtin
+    event Deposited(address indexed user, uint256 amount);
+//  ^^^^^ storage
+//        ^^^^^^^^^ plain-type
+//                  ^^^^^^^ builtin
+//                          ^^^^^^^ storage-type
+//                                  ^^^^ parameter
+//                                        ^^^^^^^ builtin
+//                                                ^^^^^^ parameter
+    error NotEnough(uint256 available);
+//  ^^^^^ storage
+//        ^^^^^^^^^ plain-type
+//                  ^^^^^^^ builtin
+    enum State { Open, Closed }
+//  ^^^^ storage
+//       ^^^^^ plain-type
+//               ^^^^ constant-variable
+//                     ^^^^^^ constant-variable
+    struct Account {
+//  ^^^^^^ storage
+//         ^^^^^^^ plain-type
+        uint256 balance;
+//      ^^^^^^^ builtin
+        uint64 updatedAt;
+//      ^^^^^^ builtin
+    }
+    IERC20 public immutable token;
+//         ^^^^^^ storage
+//                ^^^^^^^^^ storage
+    mapping(address => Account) private accounts;
+//  ^^^^^^^ storage
+//          ^^^^^^^ builtin
+//                              ^^^^^^^ storage
+    State public state = State.Open;
+//        ^^^^^^ storage
+//                            ^ accessor
+    uint256 constant FEE = 1 ether / 100;
+//  ^^^^^^^ builtin
+//          ^^^^^^^^ storage
+//                         ^ number
+//                           ^^^^^ language-constant
+//                                   ^^^ number
+    modifier whenOpen() {
+//  ^^^^^^^^ storage
+//           ^^^^^^^^ function-name
+        require(state == State.Open, "cerrada");
+//      ^^^^^^^ keyword
+//                            ^ accessor
+//                                   ^^^^^^^^^ string
+        _;
+//      ^ constant
+    }
+    constructor(IERC20 token_) {
+//  ^^^^^^^^^^^ storage
+//              ^^^^^^ storage-type
+//                     ^^^^^^ parameter
+        token = token_;
+    }
+    /// @param amount Cantidad a depositar
+//  ^^^ plain-comment
+//      ^^^^^^ doc-tag
+//             ^^^^^^ variable
+//                    ^^^^^^^^^^^^^^^^^^^^ plain-comment
+    function deposit(uint256 amount) external whenOpen returns (bool) {
+//  ^^^^^^^^ storage
+//           ^^^^^^^ function-name
+//                   ^^^^^^^ builtin
+//                           ^^^^^^ parameter
+//                                   ^^^^^^^^ storage-type
+//                                            ^^^^^^^^ function-name
+//                                                     ^^^^^^^ keyword
+//                                                              ^^^^ builtin
+        Account storage acc = accounts[msg.sender];
+//              ^^^^^^^ storage
+//                                     ^^^^^^^^^^ language-variable
+        acc.balance += amount - FEE;
+//         ^ accessor
+        acc.updatedAt = uint64(block.timestamp);
+//         ^ accessor
+//                      ^^^^^^ builtin
+//                             ^^^^^ language-variable
+//                                  ^ accessor
+        emit Deposited(msg.sender, amount);
+//      ^^^^ keyword
+//           ^^^^^^^^^ function-name
+//                     ^^^^^^^^^^ language-variable
+        return true;
+//      ^^^^^^ keyword
+//             ^^^^ constant
+    }
+    function hash(bytes memory data) public pure returns (bytes32 h) {
+//  ^^^^^^^^ storage
+//           ^^^^ function-name
+//                ^^^^^ builtin
+//                      ^^^^^^ storage-type
+//                             ^^^^ parameter
+//                                   ^^^^^^ storage-type
+//                                          ^^^^ storage-type
+//                                               ^^^^^^^ keyword
+//                                                        ^^^^^^^ builtin
+//                                                                ^ parameter
+        assembly {
+//      ^^^^^^^^ keyword
+            h := keccak256(add(data, 0x20), mload(data))
+//               ^^^^^^^^^ library-function
+//                         ^^^ function-name
+//                                   ^^^^ number
+//                                          ^^^^^ function-name
+        }
+    }
+}

@@ -1,0 +1,14 @@
+string s = "sin cerrar;
+// <- builtin
+//         ^^^^^^^^^^^^ string
+uint256 n = 1;
+// <- builtin
+//          ^ number
+function f(uint256 a {
+// <- storage
+//       ^ function-name
+//         ^^^^^^^ builtin
+    return true;
+//  ^^^^^^ keyword
+//         ^^^^ constant
+}

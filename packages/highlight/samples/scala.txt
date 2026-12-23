@@ -1,0 +1,37 @@
+package shop.orders
+
+import scala.concurrent.{ExecutionContext, Future}
+import scala.util.{Try => Attempt}
+
+/** Repositorio de pedidos.
+  *
+  * @param db conexión a la base de datos
+  * @tparam K tipo de la clave
+  * @see [[OrderService]]
+  */
+final class OrderRepo[K](db: Database)(implicit ec: ExecutionContext) extends Repo[K] with Logging {
+  private val cache = scala.collection.mutable.Map.empty[K, Order]
+  lazy val size: Int = cache.size
+
+  def find(id: K): Future[Option[Order]] =
+    cache.get(id) match {
+      case Some(o) => Future.successful(Some(o))
+      case None    => db.query(s"select * from orders where id = $id").map(_.headOption)
+    }
+
+  override def toString: String = s"OrderRepo(${cache.size} en caché)"
+}
+
+sealed trait Status
+case object Paid extends Status
+case class Order(id: Long, total: BigDecimal = 0.0, tags: List[String] = Nil)
+
+object Order {
+  val Empty = new Order(0L)
+  def isBig(o: Order): Boolean = o.total > 1000 && !o.tags.isEmpty
+  // Patrón con guardia
+  def label(o: Order) = o match {
+    case Order(_, t, _) if t > 100 => "grande"
+    case _                         => 'x'.toString
+  }
+}

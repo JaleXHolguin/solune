@@ -1,0 +1,129 @@
+# Red privada con subredes por zona
+// <- plain-comment
+terraform {
+// <- plain-type
+  required_version = ">= 1.5"
+//^^^^^^^^^^^^^^^^ hcl-key
+//                   ^ string-punctuation
+//                    ^^^^^^ string
+//                          ^ string-punctuation
+  required_providers {
+//^^^^^^^^^^^^^^^^^^ plain-type
+    aws = {
+//  ^^^ hcl-key
+      source  = "hashicorp/aws"
+//    ^^^^^^ hcl-key
+//              ^ string-punctuation
+//               ^^^^^^^^^^^^^ string
+//                            ^ string-punctuation
+      version = "~> 5.0"
+//    ^^^^^^^ hcl-key
+//              ^ string-punctuation
+//               ^^^^^^ string
+//                     ^ string-punctuation
+    }
+  }
+}
+variable "azs" {
+// <- plain-type
+//       ^^^^^ enum-member
+  type    = list(string)
+//^^^^ hcl-key
+//          ^^^^ storage
+//               ^^^^^^ storage
+  default = ["us-east-1a", "us-east-1b"]
+//^^^^^^^ hcl-key
+//           ^ string-punctuation
+//            ^^^^^^^^^^ string
+//                      ^ string-punctuation
+//                         ^ string-punctuation
+//                          ^^^^^^^^^^ string
+//                                    ^ string-punctuation
+}
+locals {
+// <- plain-type
+  name = "app-${var.env}"
+//^^^^ hcl-key
+//       ^ string-punctuation
+//        ^^^^ string
+//            ^^ storage
+//              ^^^ hcl-key
+//                  ^^^ hcl-key
+//                     ^ storage
+//                      ^ string-punctuation
+  tags = merge(var.tags, { Name = local.name })
+//^^^^ hcl-key
+//       ^^^^^ builtin-function
+//                 ^^^^ hcl-key
+//                         ^^^^ hcl-key
+}
+resource "aws_subnet" "private" {
+// <- plain-type
+//       ^^^^^^^^^^^^ enum-member
+//                    ^^^^^^^^^ enum-member
+  count             = length(var.azs)
+//^^^^^ hcl-key
+//                    ^^^^^^ builtin-function
+//                               ^^^ hcl-key
+  vpc_id            = aws_vpc.main.id
+//^^^^^^ hcl-key
+//                            ^^^^ hcl-key
+//                                 ^^ hcl-key
+  cidr_block        = cidrsubnet(var.cidr, 8, count.index)
+//^^^^^^^^^^ hcl-key
+//                    ^^^^^^^^^^ builtin-function
+//                                   ^^^^ hcl-key
+//                                         ^ number
+//                                                  ^^^^^ hcl-key
+  availability_zone = var.azs[count.index]
+//^^^^^^^^^^^^^^^^^ hcl-key
+//                        ^^^ hcl-key
+//                            ^^^^^ hcl-key
+//                                  ^^^^^ hcl-key
+  enabled           = true
+//^^^^^^^ hcl-key
+//                    ^^^^ language-constant
+  tags = {
+//^^^^ hcl-key
+    for k, v in local.tags : k => upper(v) if v != null
+//  ^^^ keyword
+//      ^ hcl-key
+//         ^ hcl-key
+//           ^^ keyword
+//              ^^^^^ hcl-key
+//                    ^^^^ hcl-key
+//                           ^ hcl-key
+//                             ^^ storage
+//                                ^^^^^ builtin-function
+//                                         ^^ keyword
+//                                            ^ hcl-key
+//                                                 ^^^^ language-constant
+  }
+}
+output "subnet_ids" {
+// <- plain-type
+//     ^^^^^^^^^^^^ enum-member
+  value     = aws_subnet.private[*].id
+//^^^^^ hcl-key
+//                       ^^^^^^^ hcl-key
+//                                  ^^ hcl-key
+  sensitive = false
+//^^^^^^^^^ hcl-key
+//            ^^^^^ language-constant
+}
+/* Script de arranque */
+// <- plain-comment
+user_data = <<-EOT
+// <- hcl-key
+//             ^^^ keyword
+  #!/bin/bash
+//^^^^^^^^^^^ string
+  echo "hola ${local.name}"
+//^^^^^^^^^^ string
+//           ^^ storage
+//             ^^^^^ hcl-key
+//                   ^^^^ hcl-key
+//                       ^ storage
+//                        ^ string
+EOT
+// <- keyword

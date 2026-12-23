@@ -1,0 +1,91 @@
+# Proxy inverso con caché y HTTPS
+// <- plain-comment
+user www-data;
+// <- declaration
+worker_processes auto;
+// <- declaration
+events {
+// <- declaration
+    worker_connections 1024;
+//  ^^^^^^^^^^^^^^^^^^ declaration
+//                     ^^^^ number
+}
+http {
+// <- declaration
+    include mime.types;
+//  ^^^^^^^ declaration
+    sendfile on;
+//  ^^^^^^^^ declaration
+//           ^^ language-constant
+    gzip on;
+//  ^^^^ declaration
+//       ^^ language-constant
+    gzip_types text/css application/javascript;
+//  ^^^^^^^^^^ declaration
+    upstream backend {
+//  ^^^^^^^^ declaration
+//           ^^^^^^^ package
+        server 127.0.0.1:3000 weight=5;
+//      ^^^^^^ declaration
+//                            ^^^^^^ parameter
+//                                   ^ number
+        server 127.0.0.1:3001 backup;
+//      ^^^^^^ declaration
+    }
+    map $http_upgrade $connection_upgrade {
+//  ^^^ declaration
+//       ^^^^^^^^^^^^ parameter
+//                     ^^^^^^^^^^^^^^^^^^ plain-variable
+        default upgrade;
+//      ^^^^^^^ declaration
+        '' close;
+//         ^^^^^ declaration
+    }
+    server {
+//  ^^^^^^ declaration
+        listen 443 ssl http2;
+//      ^^^^^^ declaration
+//             ^^^ number
+        server_name example.com www.example.com;
+//      ^^^^^^^^^^^ declaration
+        ssl_certificate /etc/ssl/example.pem;
+//      ^^^^^^^^^^^^^^^ declaration
+        client_max_body_size 10m;
+//      ^^^^^^^^^^^^^^^^^^^^ declaration
+//                           ^^^ number
+        location / {
+//      ^^^^^^^^ declaration
+//               ^ package
+            proxy_pass http://backend;
+//          ^^^^^^^^^^ declaration
+            proxy_set_header Host $host;
+//          ^^^^^^^^^^^^^^^^ declaration
+//                                 ^^^^ plain-variable
+            proxy_set_header Upgrade $http_upgrade;
+//          ^^^^^^^^^^^^^^^^ declaration
+//                                    ^^^^^^^^^^^^ plain-variable
+        }
+        location ~* \.(png|jpg|css|js)$ {
+//      ^^^^^^^^ declaration
+//                  ^^^^^^^^^^^^^^^^^^^ regex
+            expires 30d;
+//          ^^^^^^^ declaration
+//                  ^^^ number
+            add_header Cache-Control "public, max-age=2592000";
+//          ^^^^^^^^^^ declaration
+//                                   ^^^^^^^^^^^^^^^^^^^^^^^^^ string
+        }
+        if ($request_method = POST) {
+//      ^^ keyword
+//           ^^^^^^^^^^^^^^ plain-variable
+            return 405;
+//          ^^^^^^ keyword
+//                 ^^^ number
+        }
+        rewrite ^/old/(.*)$ /new/$1 permanent;
+//      ^^^^^^^ declaration
+//              ^^^^^^^^^^^ regex
+//                                ^ plain-variable
+//                                  ^^^^^^^^^ keyword
+    }
+}

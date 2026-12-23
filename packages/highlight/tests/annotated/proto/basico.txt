@@ -1,0 +1,118 @@
+// API de pedidos
+// <- comment
+syntax = "proto3";
+// <- other-keyword
+//       ^^^^^^^^ quoted-string
+package shop.v1;
+// <- other-keyword
+//      ^^^^^^^ string
+import "google/protobuf/timestamp.proto";
+// <- modifier
+//     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ quoted-string
+option go_package = "example.com/shop/v1;shopv1";
+// <- other-keyword
+//     ^^^^^^^^^^ support-name
+//                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ quoted-string
+option java_multiple_files = true;
+// <- other-keyword
+//     ^^^^^^^^^^^^^^^^^^^ support-name
+//                           ^^^^ language-constant
+service OrderService {
+// <- other-keyword
+//      ^^^^^^^^^^^^ scala-class
+  rpc GetOrder(GetOrderRequest) returns (Order);
+//^^^ other-keyword
+//    ^^^^^^^^ function
+//             ^^^^^^^^^^^^^^^ scala-class
+//                              ^^^^^^^ other-keyword
+//                                       ^^^^^ scala-class
+  rpc ListOrders(ListOrdersRequest) returns (stream Order) {
+//^^^ other-keyword
+//    ^^^^^^^^^^ function
+//               ^^^^^^^^^^^^^^^^^ scala-class
+//                                  ^^^^^^^ other-keyword
+//                                           ^^^^^^ other-keyword
+//                                                  ^^^^^ scala-class
+    option (google.api.http) = { get: "/v1/orders" };
+//  ^^^^^^ other-keyword
+//         ^^^^^^^^^^^^^^^^^ support-name
+//                               ^^^ other-keyword
+//                                  ^ accessor
+//                                    ^^^^^^^^^^^^ quoted-string
+  }
+}
+message Order {
+// <- other-keyword
+//      ^^^^^ scala-class
+  string id = 1;
+//^^^^^^ storage
+//       ^^ plain-variable
+//            ^ number
+  repeated Item items = 2;
+//^^^^^^^^ storage
+//         ^^^^ storage
+//              ^^^^^ plain-variable
+//                      ^ number
+  map<string, string> labels = 3;
+//^^^ other-keyword
+//    ^^^^^^ storage
+//            ^^^^^^ storage
+//                    ^^^^^^ plain-variable
+//                             ^ number
+  google.protobuf.Timestamp created_at = 4;
+//^^^^^^^^^^^^^^^^^^^^^^^^^ storage
+//                          ^^^^^^^^^^ plain-variable
+//                                       ^ number
+  Status status = 5 [deprecated = true];
+//^^^^^^ storage
+//       ^^^^^^ plain-variable
+//                ^ number
+//                   ^^^^^^^^^^ support-name
+//                                ^^^^ language-constant
+  oneof payment {
+//^^^^^ other-keyword
+//      ^^^^^^^ plain-variable
+    string card_token = 6;
+//  ^^^^^^ storage
+//         ^^^^^^^^^^ plain-variable
+//                      ^ number
+    int64 credit = 7;
+//  ^^^^^ storage
+//        ^^^^^^ plain-variable
+//                 ^ number
+  }
+  reserved 8, 9;
+//^^^^^^^^ modifier
+//         ^ number
+//            ^ number
+  reserved "legacy";
+//^^^^^^^^ modifier
+//         ^^^^^^^^ quoted-string
+}
+enum Status {
+// <- other-keyword
+//   ^^^^^^ scala-class
+  STATUS_UNSPECIFIED = 0;
+//^^^^^^^^^^^^^^^^^^ plain-variable
+//                     ^ number
+  STATUS_PAID = 1;
+//^^^^^^^^^^^ plain-variable
+//              ^ number
+}
+message Item {
+// <- other-keyword
+//      ^^^^ scala-class
+  optional string sku = 1;
+//^^^^^^^^ storage
+//         ^^^^^^ storage
+//                ^^^ plain-variable
+//                      ^ number
+  double price = 2;
+//^^^^^^ storage
+//       ^^^^^ plain-variable
+//               ^ number
+  bytes payload = 3;
+//^^^^^ storage
+//      ^^^^^^^ plain-variable
+//                ^ number
+}

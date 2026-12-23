@@ -48,6 +48,15 @@ export const EXTENSIONS: Record<string, string[]> = {
   zig: [".zig"],
   elixir: [".ex", ".exs"],
   haskell: [".hs"],
+  hcl: [".tf", ".hcl", ".tfvars"],
+  makefile: ["Makefile", "GNUmakefile", ".mk"],
+  // reverse-proxy-confs guarda las configuraciones como nombre.conf.sample
+  nginx: [".conf", ".sample"],
+  prisma: [".prisma"],
+  proto: [".proto"],
+  scala: [".scala", ".sc"],
+  r: [".R", ".r"],
+  solidity: [".sol"],
 };
 export const LANGS = Object.keys(EXTENSIONS);
 
@@ -119,6 +128,29 @@ export const ONLY: Record<string, string[]> = {
   "haskell/aeson": ["haskell"],
   "koalaman/shellcheck": ["haskell"],
   "jaspervdj/hakyll": ["haskell"],
+  "terraform-aws-modules/terraform-aws-vpc": ["hcl"],
+  "terraform-aws-modules/terraform-aws-eks": ["hcl"],
+  "gruntwork-io/terragrunt": ["hcl"],
+  "cloudposse/build-harness": ["makefile"],
+  "openwrt/packages": ["makefile"],
+  "buildroot/buildroot": ["makefile"],
+  "h5bp/server-configs-nginx": ["nginx"],
+  "linuxserver/reverse-proxy-confs": ["nginx"],
+  "nginx/nginx": ["nginx"],
+  "prisma/prisma-examples": ["prisma"],
+  "prisma/prisma": ["prisma"],
+  "googleapis/googleapis": ["proto"],
+  "grpc/grpc-go": ["proto"],
+  "protocolbuffers/protobuf": ["proto"],
+  "typelevel/cats": ["scala"],
+  "zio/zio": ["scala"],
+  "playframework/playframework": ["scala"],
+  "tidyverse/dplyr": ["r"],
+  "tidyverse/ggplot2": ["r"],
+  "r-lib/devtools": ["r"],
+  "OpenZeppelin/openzeppelin-contracts": ["solidity"],
+  "Uniswap/v4-core": ["solidity"],
+  "transmissions11/solmate": ["solidity"],
 };
 const allows = (repoDir: string, lang: string) => ONLY[repoDir.replace("__", "/")]?.includes(lang) ?? true;
 

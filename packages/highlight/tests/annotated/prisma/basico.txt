@@ -1,0 +1,155 @@
+// Esquema de una tienda
+// <- plain-comment
+datasource db {
+// <- storage
+//         ^^ plain-type
+//            ^ prisma-punctuation
+  provider = "postgresql"
+//^^^^^^^^ plain-variable
+//           ^^^^^^^^^^^ string
+  url      = env("DATABASE_URL")
+//^^^ plain-variable
+//           ^^^ library-function
+//              ^ prisma-punctuation
+//               ^^^^^^^^^^^^^ string
+//                             ^ prisma-punctuation
+}
+generator client {
+// <- storage
+//        ^^^^^^ plain-type
+//               ^ prisma-punctuation
+  provider        = "prisma-client-js"
+//^^^^^^^^ plain-variable
+//                  ^^^^^^^^^^^^^^^^^ string
+  previewFeatures = ["fullTextSearch"]
+//^^^^^^^^^^^^^^^ plain-variable
+//                   ^^^^^^^^^^^^^^^ string
+}
+enum Role {
+// <- storage
+//   ^^^^ plain-type
+//        ^ prisma-punctuation
+  USER
+//^^^^ plain-variable
+  ADMIN
+//^^^^^ plain-variable
+}
+// <- prisma-punctuation
+/// Cliente registrado
+// <- plain-comment
+model User {
+// <- storage
+//    ^^^^ plain-type
+//         ^ prisma-punctuation
+  id        Int       @id @default(autoincrement())
+//^^ plain-variable
+//          ^^^ builtin
+//                    ^^^ function-name
+//                        ^^^^^^^^ function-name
+//                                ^ prisma-punctuation
+//                                 ^^^^^^^^^^^^^ library-function
+//                                              ^^^ prisma-punctuation
+  email     String    @unique
+//^^^^^ plain-variable
+//          ^^^^^^ builtin
+//                    ^^^^^^^ function-name
+  name      String?
+//^^^^ plain-variable
+//          ^^^^^^ builtin
+  role      Role      @default(USER)
+//^^^^ plain-variable
+//          ^^^^ prisma-relation
+//                    ^^^^^^^^ function-name
+//                            ^ prisma-punctuation
+//                             ^^^^ prisma-constant
+//                                 ^ prisma-punctuation
+  orders    Order[]
+//^^^^^^ plain-variable
+//          ^^^^^ prisma-relation
+  profile   Profile?
+//^^^^^^^ plain-variable
+//          ^^^^^^^ prisma-relation
+  createdAt DateTime  @default(now()) @map("created_at")
+//^^^^^^^^^ plain-variable
+//          ^^^^^^^^ builtin
+//                    ^^^^^^^^ function-name
+//                            ^ prisma-punctuation
+//                             ^^^ library-function
+//                                ^^^ prisma-punctuation
+//                                    ^^^^ function-name
+//                                        ^ prisma-punctuation
+//                                         ^^^^^^^^^^^ string
+//                                                     ^ prisma-punctuation
+  balance   Decimal   @db.Decimal(10, 2)
+//^^^^^^^ plain-variable
+//          ^^^^^^^ builtin
+//                    ^^^^^^^^^^^ function-name
+//                               ^ prisma-punctuation
+//                                ^^ number
+//                                    ^ number
+//                                     ^ prisma-punctuation
+  @@index([email, role])
+//^^^^^^^ function-name
+//       ^ prisma-punctuation
+//         ^^^^^ prisma-constant
+//                ^^^^ prisma-constant
+//                     ^ prisma-punctuation
+  @@map("users")
+//^^^^^ function-name
+//     ^ prisma-punctuation
+//      ^^^^^^ string
+//             ^ prisma-punctuation
+}
+// <- prisma-punctuation
+model Order {
+// <- storage
+//    ^^^^^ plain-type
+//          ^ prisma-punctuation
+  id     String @id @default(uuid())
+//^^ plain-variable
+//       ^^^^^^ builtin
+//              ^^^ function-name
+//                  ^^^^^^^^ function-name
+//                          ^ prisma-punctuation
+//                           ^^^^ library-function
+//                               ^^^ prisma-punctuation
+  total  Float
+//^^^^^ plain-variable
+//       ^^^^^ builtin
+  paid   Boolean @default(false)
+//^^^^ plain-variable
+//       ^^^^^^^ builtin
+//               ^^^^^^^^ function-name
+//                       ^ prisma-punctuation
+//                        ^^^^^ constant
+//                             ^ prisma-punctuation
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+//^^^^ plain-variable
+//       ^^^^ prisma-relation
+//              ^^^^^^^^^ function-name
+//                       ^ prisma-punctuation
+//                        ^^^^^^ parameter
+//                                 ^^^^^^ prisma-constant
+//                                          ^^^^^^^^^^ parameter
+//                                                       ^^ prisma-constant
+//                                                            ^^^^^^^^ parameter
+//                                                                      ^^^^^^^ prisma-constant
+//                                                                             ^ prisma-punctuation
+  userId Int
+//^^^^^^ plain-variable
+//       ^^^ builtin
+}
+// <- prisma-punctuation
+view Summary {
+// <- storage
+//   ^^^^^^^ plain-type
+//           ^ prisma-punctuation
+  userId Int  @unique
+//^^^^^^ plain-variable
+//       ^^^ builtin
+//            ^^^^^^^ function-name
+  spent  Json
+//^^^^^ plain-variable
+//       ^^^^ builtin
+}
+// <- prisma-punctuation

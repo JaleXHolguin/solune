@@ -1,0 +1,48 @@
+# Proxy inverso con caché y HTTPS
+user www-data;
+worker_processes auto;
+
+events {
+    worker_connections 1024;
+}
+
+http {
+    include mime.types;
+    sendfile on;
+    gzip on;
+    gzip_types text/css application/javascript;
+
+    upstream backend {
+        server 127.0.0.1:3000 weight=5;
+        server 127.0.0.1:3001 backup;
+    }
+
+    map $http_upgrade $connection_upgrade {
+        default upgrade;
+        '' close;
+    }
+
+    server {
+        listen 443 ssl http2;
+        server_name example.com www.example.com;
+        ssl_certificate /etc/ssl/example.pem;
+        client_max_body_size 10m;
+
+        location / {
+            proxy_pass http://backend;
+            proxy_set_header Host $host;
+            proxy_set_header Upgrade $http_upgrade;
+        }
+
+        location ~* \.(png|jpg|css|js)$ {
+            expires 30d;
+            add_header Cache-Control "public, max-age=2592000";
+        }
+
+        if ($request_method = POST) {
+            return 405;
+        }
+
+        rewrite ^/old/(.*)$ /new/$1 permanent;
+    }
+}

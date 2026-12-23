@@ -1,0 +1,145 @@
+# Compila y prueba el proyecto
+// <- plain-comment
+CC ?= gcc
+// <- makefile-name
+// ^^ accessor
+//    ^^^ makefile-text
+CFLAGS := -O2 -Wall
+// <- makefile-name
+//     ^^ accessor
+//        ^^^^^^^^^ makefile-text
+SRC = $(wildcard src/*.c)
+// <- makefile-name
+//  ^ accessor
+//    ^^ makefile-punctuation
+//      ^^^^^^^^ library-function
+//               ^^^^ string
+//                   ^ number
+//                    ^^ string
+//                      ^ makefile-punctuation
+OBJ = $(patsubst src/%.c,build/%.o,$(SRC))
+// <- makefile-name
+//  ^ accessor
+//    ^^ makefile-punctuation
+//      ^^^^^^^^ library-function
+//               ^^^^ string
+//                   ^ number
+//                    ^^^^^^^^^ string
+//                             ^ number
+//                              ^^^ string
+//                                 ^^ makefile-punctuation
+//                                   ^^^ embedded-variable
+//                                      ^^ makefile-punctuation
+export PATH := $(CURDIR)/bin:$(PATH)
+// <- flow-keyword
+//     ^^^^ makefile-name
+//          ^^ accessor
+//             ^^ makefile-punctuation
+//               ^^^^^^ language-variable
+//                     ^ makefile-punctuation
+//                      ^^^^^ makefile-text
+//                           ^^ makefile-punctuation
+//                             ^^^^ embedded-variable
+//                                 ^ makefile-punctuation
+.PHONY: all clean test
+// <- builtin-function
+//    ^ accessor
+//      ^^^ makefile-prerequisite
+//          ^^^^^ makefile-prerequisite
+//                ^^^^ makefile-prerequisite
+all: build/app
+// <- function
+// ^ accessor
+//   ^^^^^^^^^ makefile-prerequisite
+build/app: $(OBJ) | build
+// <- function
+//       ^ accessor
+//         ^^ makefile-punctuation
+//           ^^^ embedded-variable
+//              ^ makefile-punctuation
+//                ^ makefile-prerequisite
+//                  ^^^^^ makefile-prerequisite
+	$(CC) $(CFLAGS) -o $@ $^
+// ^^ embedded-variable
+//   ^ makefile-punctuation
+//     ^^ makefile-punctuation
+//       ^^^^^^ embedded-variable
+//             ^ makefile-punctuation
+//               ^^ makefile-text
+//                  ^^ language-variable
+//                     ^^ language-variable
+build/%.o: src/%.c
+// <- function
+//    ^ number
+//     ^^ function
+//       ^ accessor
+//         ^^^^ makefile-prerequisite
+//             ^ number
+//              ^^ makefile-prerequisite
+	@echo "CC $<"
+//^^^^^^^^ makefile-text
+//         ^^ language-variable
+//           ^ makefile-text
+	$(CC) $(CFLAGS) -c $< -o $@
+// ^^ embedded-variable
+//   ^ makefile-punctuation
+//     ^^ makefile-punctuation
+//       ^^^^^^ embedded-variable
+//             ^ makefile-punctuation
+//               ^^ makefile-text
+//                  ^^ language-variable
+//                     ^^ makefile-text
+//                        ^^ language-variable
+build:
+// <- function
+//   ^ accessor
+	mkdir -p $@
+//        ^^ language-variable
+ifeq ($(OS),Windows_NT)
+// <- flow-keyword
+//   ^ makefile-text
+//    ^^ makefile-punctuation
+//      ^^ embedded-variable
+//        ^ makefile-punctuation
+//          ^^^^^^^^^^^ makefile-text
+  EXE := .exe
+//^^^ makefile-name
+//    ^^ accessor
+//       ^^^^ makefile-text
+else
+// <- flow-keyword
+  EXE :=
+//^^^ makefile-name
+//    ^^ accessor
+endif
+// <- flow-keyword
+define banner
+// <- flow-keyword
+//     ^^^^^^ makefile-name
+	@echo "== $(1) =="
+//         ^^ makefile-punctuation
+//           ^ embedded-variable
+//            ^ makefile-punctuation
+//              ^^^ makefile-text
+endef
+// <- flow-keyword
+test: all
+// <- function
+//  ^ accessor
+//    ^^^ makefile-prerequisite
+	$(call banner,tests)
+// ^^^^ library-function
+//      ^^^^^^^^^^^^ string
+//                  ^ makefile-punctuation
+	./build/app$(EXE) --self-test
+//          ^^ makefile-punctuation
+//            ^^^ embedded-variable
+//               ^ makefile-punctuation
+//                 ^^^^^^^^^^^ makefile-text
+clean:
+// <- function
+//   ^ accessor
+	rm -rf build
+include config.mk
+// <- flow-keyword
+//      ^^^^^^^^^ makefile-text

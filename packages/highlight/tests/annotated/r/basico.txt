@@ -1,0 +1,130 @@
+#' Resume una columna por grupo
+// <- plain-comment
+#'
+// <- plain-comment
+#' @param data Un data frame.
+// <- plain-comment
+// ^^^^^^ r-keyword
+//        ^^^^ parameter
+//             ^^^^^^^^^^^^^^ plain-comment
+#' @param col Columna a resumir, con `tidy-select`.
+// <- plain-comment
+// ^^^^^^ r-keyword
+//        ^^^ parameter
+//            ^^^^^^^^^^^^^^^^^^^^^^ plain-comment
+//                                   ^^^^^^^^^^^^^ r-roxygen-code
+//                                                ^ plain-comment
+#' @return Un [tibble][tibble::tibble()].
+// <- plain-comment
+// ^^^^^^^ r-keyword
+//         ^^ plain-comment
+//             ^^^^^^ function
+//                     ^^^^^^ base-variable
+//                             ^^^^^^ function
+//                                      ^ plain-comment
+#' @examples
+// <- plain-comment
+// ^^^^^^^^^ r-keyword
+#' resumir(mtcars, mpg)
+// <- plain-comment
+// ^^^^^^^ function
+//         ^^^^^^ base-variable
+//                 ^^^ base-variable
+#' @export
+// <- plain-comment
+// ^^^^^^^ r-keyword
+resumir <- function(data, col, na.rm = TRUE) {
+// <- base-variable
+//         ^^^^^^^^ r-keyword
+//                  ^^^^ parameter
+//                        ^^^ parameter
+//                             ^^^^^ parameter
+//                                     ^^^^ language-constant
+  stopifnot(is.data.frame(data))
+//^^^^^^^^^ function
+//          ^^^^^^^^^^^^^ function
+//                        ^^^^ base-variable
+  data |>
+//^^^^ base-variable
+    dplyr::group_by(cyl) |>
+//  ^^^^^ type
+//         ^^^^^^^^ function
+//                  ^^^ base-variable
+    dplyr::summarise(media = mean({{ col }}, na.rm = na.rm), n = dplyr::n())
+//  ^^^^^ type
+//         ^^^^^^^^^ function
+//                   ^^^^^ parameter
+//                           ^^^^ function
+//                                   ^^^ base-variable
+//                                           ^^^^^ parameter
+//                                                   ^^^^^ base-variable
+//                                                           ^ parameter
+//                                                               ^^^^^ type
+//                                                                      ^ function
+}
+# Datos de ejemplo
+// <- plain-comment
+x <- c(1L, 2.5, 3e2, NA, Inf)
+// <- base-variable
+//   ^ function
+//     ^^ number
+//         ^^^ number
+//              ^^^ number
+//                   ^^ language-constant
+//                       ^^^ language-constant
+nombres <- list(a = "uno", `b c` = 'dos', raw = r"(C:\ruta)")
+// <- base-variable
+//         ^^^^ function
+//              ^ parameter
+//                  ^^^^^ string
+//                         ^^^^^ parameter
+//                                 ^^^^^ string
+//                                        ^^^ parameter
+//                                              ^^^^^^^^^^^^ string
+if (length(x) > 3 && !is.null(nombres)) {
+// <- declaration
+//  ^^^^^^ function
+//         ^ base-variable
+//              ^ number
+//                    ^^^^^^^ function
+//                            ^^^^^^^ base-variable
+  for (i in seq_along(x)) print(x[[i]] %% 2)
+//^^^ declaration
+//     ^ base-variable
+//       ^^ declaration
+//          ^^^^^^^^^ function
+//                    ^ base-variable
+//                        ^^^^^ function
+//                              ^ base-variable
+//                                 ^ base-variable
+//                                        ^ number
+} else {
+//^^^^ declaration
+  warning("pocos datos\n")
+//^^^^^^^ r-keyword
+//        ^^^^^^^^^^^^ string
+//                    ^^ escape
+//                      ^ string
+}
+cuadrado <- \(v) v^2
+// <- base-variable
+//          ^ r-keyword
+//            ^ parameter
+//               ^ base-variable
+//                 ^ number
+res <- tryCatch(log(-1), warning = function(w) NULL)
+// <- base-variable
+//     ^^^^^^^^ r-keyword
+//              ^^^ function
+//                   ^ number
+//                       ^^^^^^^ parameter
+//                                 ^^^^^^^^ r-keyword
+//                                          ^ parameter
+//                                             ^^^^ language-constant
+mtcars$mpg[mtcars$cyl == 4] -> eco
+// <- base-variable
+//     ^^^ base-variable
+//         ^^^^^^ base-variable
+//                ^^^ base-variable
+//                       ^ number
+//                             ^^^ base-variable

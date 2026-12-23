@@ -1,0 +1,43 @@
+// API de pedidos
+syntax = "proto3";
+
+package shop.v1;
+
+import "google/protobuf/timestamp.proto";
+
+option go_package = "example.com/shop/v1;shopv1";
+option java_multiple_files = true;
+
+service OrderService {
+  rpc GetOrder(GetOrderRequest) returns (Order);
+  rpc ListOrders(ListOrdersRequest) returns (stream Order) {
+    option (google.api.http) = { get: "/v1/orders" };
+  }
+}
+
+message Order {
+  string id = 1;
+  repeated Item items = 2;
+  map<string, string> labels = 3;
+  google.protobuf.Timestamp created_at = 4;
+  Status status = 5 [deprecated = true];
+
+  oneof payment {
+    string card_token = 6;
+    int64 credit = 7;
+  }
+
+  reserved 8, 9;
+  reserved "legacy";
+}
+
+enum Status {
+  STATUS_UNSPECIFIED = 0;
+  STATUS_PAID = 1;
+}
+
+message Item {
+  optional string sku = 1;
+  double price = 2;
+  bytes payload = 3;
+}

@@ -1,0 +1,43 @@
+# Red privada con subredes por zona
+terraform {
+  required_version = ">= 1.5"
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = "~> 5.0"
+    }
+  }
+}
+
+variable "azs" {
+  type    = list(string)
+  default = ["us-east-1a", "us-east-1b"]
+}
+
+locals {
+  name = "app-${var.env}"
+  tags = merge(var.tags, { Name = local.name })
+}
+
+resource "aws_subnet" "private" {
+  count             = length(var.azs)
+  vpc_id            = aws_vpc.main.id
+  cidr_block        = cidrsubnet(var.cidr, 8, count.index)
+  availability_zone = var.azs[count.index]
+  enabled           = true
+
+  tags = {
+    for k, v in local.tags : k => upper(v) if v != null
+  }
+}
+
+output "subnet_ids" {
+  value     = aws_subnet.private[*].id
+  sensitive = false
+}
+
+/* Script de arranque */
+user_data = <<-EOT
+  #!/bin/bash
+  echo "hola ${local.name}"
+EOT
