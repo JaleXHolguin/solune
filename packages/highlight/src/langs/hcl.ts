@@ -15,7 +15,9 @@ export default defineLanguage({
       // resource "aws_vpc" "this" {
       [/(?<![\w-])([\w-]+)(?=\s{0,20}(?:"[^"\n]*"\s{0,20}){0,3}\{)/, "plain-type", "@blockHead"],
       [/(?<![\w-])([\w-]+)(\s*)(=)(?![=>])/, ["hcl-key", "", "operator"], "@value"],
-      [/\}/, "punctuation"],
+      // Un trozo suelto de una lista: "us-east-1a",
+      [/"/, "string-punctuation", "@dstring"],
+      [/[}\]),]/, "punctuation"],
     ],
     comments: [
       [/(?:#|\/\/).*/, "plain-comment"],

@@ -19,6 +19,8 @@ const list = (inner: string): Rule[] => [
   [/\]/, "punctuation", "@pop"],
   [/\{/, "punctuation", `@${inner}`],
   [/\[/, "punctuation", inner === "object" ? "@list" : "@nestedList"],
+  // ["a": 1] no es válido, pero sus comillas tienen que cerrarse igual
+  [/"/, "string-punctuation", "@string"],
 ];
 
 export default defineLanguage({
@@ -27,6 +29,8 @@ export default defineLanguage({
   states: {
     root: [
       { include: "@common" },
+      // Un trozo sin llaves, como los que se pegan en una guía: "scripts": { ... }
+      [/"(?=(?:[^"\\]|\\.)*"\s*:)/, "json-key-punctuation", "@key"],
       [/\{/, "punctuation", "@object"],
       [/\[/, "punctuation", "@list"],
       [/[}\]]/, "punctuation"],

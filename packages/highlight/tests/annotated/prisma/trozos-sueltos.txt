@@ -1,0 +1,7 @@
+id    Int @id
+// <- plain-variable
+//    ^^^ builtin
+//        ^^^ function-name
+@@map("route")
+// ^^ function-name
+//     ^^^^^ string

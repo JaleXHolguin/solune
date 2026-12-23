@@ -1,0 +1,10 @@
+"scripts": { "build": "vite" },
+// ^ json-key
+//             ^ json-key
+//                      ^ json-string
+"home": "https://a.dev",
+//         ^^^^^^^^^^^ json-string
+//                    ^ string-punctuation
+//                     ^ terminator
+["a": "https://b.dev"]
+//        ^^^^^^^^^ json-string

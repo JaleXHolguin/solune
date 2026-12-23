@@ -19,6 +19,8 @@ export default defineLanguage({
       [/(query|mutation|subscription|fragment)(\s+)(\w+)/, ["declaration", "", "function-name"], "@operation"],
       [/(?:query|mutation|subscription)(?=\s*[{(])/, "declaration", "@operation"],
       [/\{/, "sign", "@fields"],
+      // Un campo sin su type: id: ID!
+      [/\w+(?=\s{0,10}(?:\([^)\n]{0,300}\)\s{0,10})?:)/, "schema-field"],
       [/\w+/, { cases: { "@declarations": "declaration", "@default": "library-type" } }],
       [/[&=|]/, "operator"],
     ],

@@ -14,6 +14,9 @@ export default defineLanguage({
       [/(model|view|type)(\s+)(\w+)/, ["storage", "", "plain-type"], "@model"],
       [/(namespace)(\s+)(\w+)/, ["storage", "", "plain-type"], "@namespace"],
       [/types\b/, "storage", "@types"],
+      // Campos y atributos sin su model, como en los trozos de una guía
+      { include: "@attributes" },
+      [/(\w+)([ \t]+)(?=[A-Z])/, ["plain-variable", ""], "@fieldType"],
     ],
     namespace: [
       [/\}/, "prisma-punctuation", "@pop"],

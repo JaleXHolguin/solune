@@ -24,6 +24,9 @@ export default defineLanguage({
       { include: "@atRules" },
       [/\{/, "css-bracket", "@block"],
       [/\}/, "css-bracket"],
+      // "color: red;" sin selector: termina en ; y no abre llaves
+      [/(?<![\w-])(--[\w-]+)(\s*)(:)(?=[^{}\n]{0,300};)/, ["css-variable", "", "css-punctuation"], "@value"],
+      [/(?<![\w-])([a-z-]+)(\s*)(:)(?=[^{}\n]{0,300};)/, ["css-property", "", "css-punctuation"], "@value"],
       { include: "@selectors" },
     ],
 

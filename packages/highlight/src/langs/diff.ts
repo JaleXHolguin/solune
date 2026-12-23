@@ -9,7 +9,7 @@ export default defineLanguage({
       [/^\+\+\+ .*/, "diff-to"],
       [/^diff .*/, "diff-header"],
       [/^#.*/, "comment"],
-      [/^(@@)(.*?)(@@)(.*)/, ["punctuation", "", "punctuation", ""]],
+      [/^(@@.*?@@)(.*)/, ["diff-range", ""]],
       [/^[+>].*/, "inserted"],
       [/^[-<].*/, "deleted"],
       [/^!.*/, "language-variable"],

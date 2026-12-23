@@ -1,0 +1,10 @@
+color: red;
+// ^^ css-property
+//     ^^^ css-value
+--gap: 4px;
+// ^^ css-variable
+//     ^ number
+a:hover { margin: 0; }
+// <- css-tag
+// ^^^^ css-pseudo
+//        ^^^^^^ css-property

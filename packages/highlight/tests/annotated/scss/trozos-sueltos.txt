@@ -1,0 +1,5 @@
+color: $brand;
+// ^^ css-property
+//     ^^^^^^ scss-variable
+a:hover { margin: 0; }
+// <- css-tag
