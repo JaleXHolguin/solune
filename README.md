@@ -30,7 +30,7 @@ Solune is a family of small libraries for the web. They ship no runtime dependen
 
 | Package | What it does | |
 |---|---|---|
-| [`@solune/highlight`](packages/highlight) | Syntax highlighter with the Shiki themes as CSS variables. 40 languages, 64 themes, no `await`. | [README](packages/highlight/README.md) · [npm](https://www.npmjs.com/package/@solune/highlight) |
+| [`@solune/highlight`](packages/highlight) | Syntax highlighter with the Shiki themes as CSS variables. 48 languages, 64 themes, no `await`. | [README](packages/highlight/README.md) · [npm](https://www.npmjs.com/package/@solune/highlight) |
 
 ## `@solune/highlight` at a glance
 

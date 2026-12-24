@@ -4,23 +4,71 @@ Este proyecto sigue [SemVer](https://semver.org/lang/es/). La API, los nombres d
 
 ## Sin publicar
 
+### Lenguajes nuevos
+
+- `hcl` (Terraform), `makefile`, `nginx`, `prisma`, `proto` (Protocol Buffers), `scala`, `r` y `solidity`. Ya son 48.
+
+Coincidencia con Shiki en los temas principales (github-light / one-dark-pro / dark-plus / catppuccin-mocha):
+
+| Lenguaje | Coincidencia |
+|---|---|
+| HCL | 100 / 99,8 / 99,8 / 99,1 |
+| Makefile | 99,9 / 99,8 / 99,9 / 99,4 |
+| Nginx | 99,5 / 99,5 / 99,5 / 98,9 |
+| Prisma | 99,6 / 99,6 / 99,6 / 99,7 |
+| Proto | 99,6 / 99,7 / 99,7 / 99,7 |
+| R | 100 / 99,9 / 100 / 99,2 |
+| Scala | 100 / 99,3 / 100 / 99,2 |
+| Solidity | 99,6 / 98,7 / 99,7 / 98,3 |
+
+### Corregido
+
+- JSON: un trozo sin llaves (`"home": "https://a.dev"`) salía sin color, y desde `//` se pintaba como comentario. Ahora se colorea como dentro de un objeto. También afectaba a la 0.2.0.
+- CSS y SCSS: las declaraciones sin selector (`color: red;`) usan los colores de propiedad y valor, no los de etiqueta.
+- GraphQL: los campos sin su `type` (`id: ID!`) usan el color de campo.
+- Diff: la línea `@@ -1,7 +1,8 @@` usa el color que le da el tema (`diff-range`).
+
+### Más parecido a Shiki en todos los temas
+
+Se revisaron los 48 lenguajes con los 64 temas. Sin contar los 5 temas principales ni `mdx`, las combinaciones de lenguaje y tema que no llegan al 90 % pasaron de 422 a 94 (de 2773). La mayoría de las que quedan depende de matices del tema que ningún token puede imitar. Cuando el parecido exacto rompía la armonía, ganó la armonía: los signos que abren y cierran (`()`, `[]`, `{}`) usan el mismo token.
+
+Coincidencia en los temas principales (github-light / one-dark-pro / dark-plus / catppuccin-mocha), antes y después, donde más cambió:
+
+| Lenguaje | Antes | Ahora |
+|---|---|---|
+| Swift | 97,5 / 94,5 / 97,1 / 97,0 | 98,4 / 97,5 / 97,7 / 98,0 |
+| Dart | 99,1 / 98,0 / 99,6 / 96,2 | 99,2 / 99,5 / 99,6 / 99,1 |
+| Elixir | 99,1 / 97,7 / 98,9 / 98,2 | 99,4 / 99,2 / 99,7 / 99,4 |
+| Haskell | 99,8 / 99,9 / 99,0 / 96,2 | 99,9 / 99,9 / 99,8 / 98,6 |
+| SQL | 96,8 / 96,5 / 92,9 / 92,6 | 96,9 / 96,6 / 97,0 / 96,7 |
+| Java | 98,0 / 97,4 / 97,9 / 96,9 | 98,2 / 98,8 / 98,7 / 97,8 |
+| PHP | 96,8 / 98,6 / 98,6 / 96,2 | 98,3 / 98,3 / 98,6 / 96,2 |
+| TypeScript | 99,4 / 97,1 / 98,9 / 94,6 | 99,4 / 98,7 / 98,9 / 95,1 |
+
 ### Tokens nuevos
 
-Algunos temas (one-dark-pro, catppuccin-mocha, dark-plus, GitHub) dan a estas partes un color o una cursiva propios, distintos del token general que usaban antes:
+Los tokens base salen de los scopes de TypeScript, y muchos temas pintan distinto los scopes genéricos de otros lenguajes. Cada token nuevo hereda de uno que ya existía, así que un tema propio que no los defina sigue funcionando.
 
+Muchos fragmentos cambian de clase: por ejemplo, un `if` pasa de `sol-keyword` a `sol-flow-keyword`. Con las variables `--sol-*` casi nunca hay que hacer nada: las nuevas heredan de las que ya usabas. Si tu CSS usa las clases directamente (`.sol-keyword { … }`), añade las nuevas.
+
+- Comentarios: `plain-comment` (bloques, documentación y comentarios con `#`).
+- Palabras clave: `flow-keyword` (`if`, `return`…), `other-keyword`, `declaration` (`def`, `val`, `class`…), `modifier` (`public`, `static`…) y `storage-type`.
+- Nombres: `plain-variable`, `embedded-variable`, `base-variable`, `shell-variable`, `shell-string-variable` (variables dentro de un string de bash), `java-object`, `import-alias`, `call-argument`, `makefile-name`, `scss-variable`, `enum-member`, `plain-constant` y `support-name`.
+- Funciones: `function-name` (al declararla), `library-function`, `go-function`, `csharp-function` y `swift-method`.
+- Tipos: `plain-type`, `dart-class` y `scala-class`.
+- Strings: `plain-string`, `quoted-string`, `interpolated-string`, `xml-string` y `docstring`.
+- Constantes: `language-constant` (`true`, `false`, `null`).
+- Etiquetas y claves: `plain-tag`, `jsx-component`, `yaml-key`, `toml-key` y `hcl-key`.
+- Signos y texto: `sign`, `terminator` y `plain-text`.
 - Swift: `swift-parameter` y `swift-parameter-label` (parámetros de funciones), `swift-property` (`.count`), `swift-self` y `swift-embedded` (código dentro de `\( … )`).
 - Dart: `dart-annotation` (`@override`), `dart-doc-reference` (`[Clase]`) y `dart-doc-code` (código en los comentarios `///`).
 - Elixir: `atom-punctuation` (los dos puntos de `:ok` y de `clave:`).
 - Haskell: `haskell-field` (campos de registro), `haskell-double-colon` (`::` de las firmas), `haskell-preprocessor`, `haskell-pragma` y `haskell-extension` (`{-# LANGUAGE X #-}`).
+- Prisma: `prisma-constant`, `prisma-relation` (tipos de otros modelos) y `prisma-punctuation`.
+- Makefile: `makefile-text` (texto de las recetas), `makefile-prerequisite` y `makefile-punctuation` (`$(` y `)` de las referencias).
+- R: `r-roxygen-code` (código entre comillas invertidas en roxygen) y `r-keyword`.
 
-Coincidencia con Shiki en los temas principales (github-light / one-dark-pro / dark-plus / catppuccin-mocha), antes y después:
-
-| Lenguaje | Antes | Ahora |
-|---|---|---|
-| Swift | 97,5 / 94,5 / 97,1 / 97,0 | 98,4 / 97,3 / 97,7 / 97,9 |
-| Dart | 99,1 / 98,0 / 99,6 / 96,2 | 99,2 / 98,6 / 99,6 / 98,8 |
-| Elixir | 99,1 / 97,7 / 98,9 / 98,2 | 99,4 / 98,8 / 99,7 / 99,4 |
-| Haskell | 99,8 / 99,9 / 99,0 / 96,2 | 99,9 / 99,9 / 99,8 / 98,6 |
+Algunos tokens de 0.2.0 heredan ahora de otro más parecido (por ejemplo, `python-caps` de `rust-constant`). Solo se nota en un tema propio que no los defina.
 
 ### Lenguajes
 
@@ -28,6 +76,9 @@ Coincidencia con Shiki en los temas principales (github-light / one-dark-pro / d
 - Elixir: las plantillas `~H"""` de Phoenix se resaltan como HTML; variables fijadas (`^valor`) y funciones al final de una tubería sin paréntesis (`|> to_string`).
 - Dart: `extension type`, y el `>` de los argumentos de tipo con palabras reservadas (`drain<void>()`) ya no se toma por un operador.
 - Haskell: `()` en las firmas de tipo es una constante, como en las expresiones.
+- GraphQL: una descripción `"""` dentro de un `enum` ya no se corta en la primera línea.
+- SQL: los tipos (`INTEGER`, `TEXT`) y las restricciones (`PRIMARY KEY`, `REFERENCES`) se distinguen del resto de las palabras clave.
+- Python: los argumentos sueltos de una llamada y los docstrings tienen su propio token.
 
 ## 0.2.0 (2026-12-19)
 

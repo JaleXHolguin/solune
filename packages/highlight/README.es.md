@@ -147,7 +147,7 @@ Faltan los temas de Shiki con licencia no permisiva (`aurora-x`). Los avisos de 
 
 ## Lenguajes
 
-`astro`, `bash`, `c`, `cpp`, `csharp`, `css`, `dart`, `diff`, `dockerfile`, `elixir`, `go`, `graphql`, `haskell`, `html`, `ini`, `java`, `javascript`, `json`, `jsonc`, `jsx`, `kotlin`, `lua`, `markdown`, `mdx`, `php`, `powershell`, `python`, `ruby`, `rust`, `scss`, `sql`, `svelte`, `swift`, `toml`, `tsx`, `typescript`, `vue`, `xml`, `yaml`, `zig`.
+`astro`, `bash`, `c`, `cpp`, `csharp`, `css`, `dart`, `diff`, `dockerfile`, `elixir`, `go`, `graphql`, `haskell`, `hcl`, `html`, `ini`, `java`, `javascript`, `json`, `jsonc`, `jsx`, `kotlin`, `lua`, `makefile`, `markdown`, `mdx`, `nginx`, `php`, `powershell`, `prisma`, `proto`, `python`, `r`, `ruby`, `rust`, `scala`, `scss`, `solidity`, `sql`, `svelte`, `swift`, `toml`, `tsx`, `typescript`, `vue`, `xml`, `yaml`, `zig`.
 
 Se importan por nombre: `@solune/highlight/langs/rust`. Cada uno reconoce sus alias habituales (`ts`, `py`, `sh`, `yml`...). `css` y `scss` entienden las directivas de Tailwind.
 
@@ -223,52 +223,60 @@ Porcentaje de caracteres con el mismo color y estilo, sin contar espacios, en c�
 
 | Lenguaje | github-light | one-dark-pro | dark-plus | catppuccin-mocha |
 |---|---|---|---|---|
-| astro | 98,3 | 97,5 | 99,3 | 98,0 |
-| bash | 98,6 | 97,6 | 98,7 | 94,8 |
-| c | 99,6 | 96,9 | 96,7 | 99,1 |
-| cpp | 98,6 | 96,3 | 98,4 | 97,3 |
-| csharp | 99,2 | 98,7 | 97,6 | 98,2 |
+| astro | 98,4 | 98,7 | 99,3 | 98,0 |
+| bash | 98,6 | 97,6 | 98,7 | 95,5 |
+| c | 99,6 | 97,3 | 96,8 | 99,1 |
+| cpp | 98,6 | 96,7 | 98,1 | 97,3 |
+| csharp | 99,3 | 98,8 | 97,6 | 98,3 |
 | css | 98,5 | 98,1 | 99,1 | 97,4 |
-| dart | 99,1 | 98,0 | 99,6 | 96,2 |
-| diff | 97,5 | 100,0 | 100,0 | 98,9 |
+| dart | 99,2 | 99,5 | 99,6 | 99,1 |
+| diff | 100,0 | 100,0 | 100,0 | 98,3 |
 | dockerfile | 100,0 | 97,3 | 99,9 | 99,9 |
-| elixir | 99,1 | 97,7 | 98,9 | 98,2 |
-| go | 98,5 | 97,6 | 97,2 | 99,4 |
-| graphql | 95,9 | 96,4 | 96,0 | 90,2 |
-| haskell | 99,8 | 99,9 | 99,0 | 96,2 |
-| html | 99,8 | 99,3 | 99,8 | 97,4 |
+| elixir | 99,4 | 99,2 | 99,7 | 99,4 |
+| go | 98,5 | 97,9 | 97,2 | 99,4 |
+| graphql | 96,4 | 96,8 | 96,4 | 90,6 |
+| haskell | 99,9 | 99,9 | 99,8 | 98,6 |
+| hcl | 100,0 | 99,8 | 99,8 | 99,1 |
+| html | 99,8 | 99,6 | 99,8 | 97,4 |
 | ini | 100,0 | 100,0 | 100,0 | 96,4 |
-| java | 98,0 | 97,4 | 97,9 | 96,9 |
-| javascript | 99,3 | 98,2 | 99,2 | 97,2 |
+| java | 98,2 | 98,8 | 98,7 | 97,8 |
+| javascript | 99,4 | 99,2 | 99,2 | 97,2 |
 | json | 100,0 | 100,0 | 100,0 | 100,0 |
 | jsonc | 100,0 | 100,0 | 100,0 | 100,0 |
-| jsx | 97,8 | 98,1 | 99,7 | 98,8 |
-| kotlin | 97,3 | 97,6 | 97,8 | 97,6 |
+| jsx | 98,1 | 99,6 | 99,7 | 98,8 |
+| kotlin | 97,7 | 97,9 | 98,1 | 97,9 |
 | lua | 99,0 | 96,3 | 98,8 | 96,5 |
-| markdown | 97,9 | 97,0 | 98,5 | 97,1 |
-| mdx | 81,8 | 75,2 | 82,2 | 77,1 |
-| php | 96,8 | 98,6 | 98,6 | 96,2 |
-| powershell | 99,0 | 96,1 | 97,9 | 98,0 |
+| makefile | 99,9 | 99,8 | 99,9 | 99,4 |
+| markdown | 97,9 | 97,3 | 98,5 | 97,1 |
+| mdx | 81,8 | 75,4 | 82,2 | 77,1 |
+| nginx | 99,5 | 99,5 | 99,5 | 98,9 |
+| php | 98,3 | 98,3 | 98,6 | 96,2 |
+| powershell | 99,0 | 96,7 | 97,9 | 98,0 |
+| prisma | 99,7 | 99,7 | 99,6 | 99,7 |
+| proto | 99,6 | 99,7 | 99,7 | 99,7 |
 | python | 99,6 | 98,9 | 99,4 | 95,8 |
+| r | 100,0 | 99,9 | 100,0 | 99,2 |
 | ruby | 97,9 | 95,8 | 98,1 | 97,5 |
 | rust | 99,9 | 99,7 | 99,8 | 97,3 |
+| scala | 100,0 | 99,3 | 100,0 | 99,2 |
 | scss | 97,0 | 97,2 | 96,4 | 95,1 |
-| sql | 96,8 | 96,5 | 92,9 | 92,6 |
-| svelte | 98,7 | 97,8 | 99,0 | 96,8 |
-| swift | 97,5 | 94,5 | 97,1 | 97,0 |
+| solidity | 99,6 | 98,7 | 99,7 | 98,3 |
+| sql | 96,9 | 96,6 | 97,0 | 96,7 |
+| svelte | 98,7 | 98,5 | 99,0 | 96,8 |
+| swift | 98,4 | 97,5 | 97,7 | 98,0 |
 | toml | 100,0 | 100,0 | 100,0 | 99,9 |
-| tsx | 99,1 | 99,0 | 99,0 | 94,2 |
-| typescript | 99,4 | 97,1 | 98,9 | 94,6 |
-| vue | 98,2 | 97,9 | 98,5 | 96,9 |
+| tsx | 99,2 | 99,5 | 99,0 | 94,2 |
+| typescript | 99,4 | 98,7 | 98,9 | 95,1 |
+| vue | 98,3 | 98,6 | 98,5 | 96,9 |
 | xml | 99,9 | 99,9 | 99,9 | 99,9 |
 | yaml | 99,9 | 99,9 | 99,9 | 99,9 |
 | zig | 100,0 | 100,0 | 99,9 | 99,0 |
 
-- **Excepciones:** en `catppuccin-mocha`, siete lenguajes (javascript, typescript, jsx, tsx, bash, graphql y scss) tienen una meta de 90 %. Ese tema usa matices que dependen del contexto. En `one-dark-pro`, `swift` tiene una meta de 93 %: el tema pone los parámetros en cursiva y con el color de las funciones, y ningún token tiene esa combinación.
+- **Excepciones:** en `catppuccin-mocha`, siete lenguajes (javascript, typescript, jsx, tsx, bash, graphql y scss) tienen una meta de 90 %. Ese tema usa matices que dependen del contexto.
 - **`mdx`:** la diferencia es intencional. En `.mdx`, Shiki pinta la negrita y la cursiva como texto normal, y los enlaces como strings. Solune resalta ese texto igual que en `.md`.
 - **`sql`:** también es intencional. Shiki deja sin color `true`, `false` y lo que va dentro de `ARRAY[...]`, y Solune lo resalta.
-- **Con archivos que no se usaron al escribir las reglas** el resultado es parecido en casi todos. Los más bajos son `scss` en `catppuccin-mocha` (90 a 92 %) y `sql` (93 a 95 %).
-- **Otros temas:** la mayoría pasa del 90 %. Los menos fieles son `night-owl`, `night-owl-light`, `everforest-*`, `poimandres` y `tokyo-night`, que en algunos lenguajes bajan mucho más.
+- **Con archivos que no se usaron al escribir las reglas** el resultado es parecido en casi todos. Los más bajos son `scss` en `catppuccin-mocha` (90 a 92 %) y `sql` (94 a 95 %).
+- **Otros temas:** sin contar `mdx`, el 97 % de las combinaciones de lenguaje y tema llega al 90 %. Los menos fieles son `night-owl`, `night-owl-light`, `everforest-*`, `synthwave-84`, `poimandres` y `tokyo-night`, que en algunos lenguajes bajan mucho más.
 
 ## Licencia
 
